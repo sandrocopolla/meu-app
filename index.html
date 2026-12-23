@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entre Lágrimas</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<meta name="claude:search" content="Entre Lágrimas é um espaço cristão para acolher quem está de luto, por morte ou por qualquer outra perda (separação, traição, abandono, violência), e ensinar sobre o luto à luz da Bíblia. Tem um botão Impacto com áudio guiado de respiração para o momento da notícia. A pessoa assiste a oito devocionais em vídeo com narração e legendas, ora com um roteiro de lamento inspirado nos Salmos, segue uma trilha diária para os primeiros 30 dias, lê palavras de acolhimento para cada tipo de perda e encontra contatos de ajuda. Visual de amanhecer sobre colinas, em tons de rosa, dourado e oliva; parecido com um devocional ou estudo bíblico guiado.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2e3a22">
+<meta name="description" content="Um espaço cristão para acolher quem chora: luto, separação, traição, abandono, solidão e outras perdas.">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Entre Lágrimas">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/fraunces.woff2) format('woff2')}
+@font-face{font-family:'Nunito Sans';font-style:normal;font-weight:200 1000;font-display:swap;src:url(fonts/nunito-sans.woff2) format('woff2')}
+</style>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16181a);--card:light-dark(#f5f2ec,#212427);--ink:light-dark(#23201d,#efebe4);
+--soft:light-dark(#5f5952,#b5aea4);--line:light-dark(#e2dcd2,#34383c);--ol:light-dark(#4f6132,#b8cc8f);
+--olbg:light-dark(#e9eedd,#262d1c);--rose:light-dark(#b5675a,#e0a092);--deep:light-dark(#2e3a22,#0f120c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1;margin:0 0 .45em}
+h1{font-size:clamp(34px,5vw,50px)}h2{font-size:clamp(26px,3.4vw,34px)}h3{font-size:21px}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--ol)}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+header{background:var(--deep);color:#f3efe6;position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;gap:12px;padding:8px max(5vw,16px);flex-wrap:wrap}
+.logo{font-family:Fraunces,serif;font-size:24px;margin-right:auto;color:#f3efe6;text-decoration:none}
+nav{display:flex;gap:4px;overflow-x:auto;max-width:100%}
+nav a{color:#dfe5d2;text-decoration:none;padding:10px 14px;border-radius:99px;white-space:nowrap;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center;flex-shrink:0}
+nav a[aria-current]{background:#f3efe6;color:#2e3a22}
+@media(max-width:760px){nav{-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent);padding-right:40px}}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+section.view{display:none}section.view.on{display:block}
+.hero{position:relative;color:#2a221c;padding:0;overflow:hidden;background:#f6d9c4}
+.hero svg{display:block;width:100%;height:clamp(300px,52vh,480px)}
+.hero .txt{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-start;padding:clamp(22px,4vw,48px) max(5vw,16px)}
+.hero .txt>div{max-width:620px}
+.hero p{font-size:18px}
+.verse{font-family:Fraunces,serif;font-size:clamp(20px,2.4vw,24px);line-height:1.35}
+cite{display:block;font-style:normal;font-weight:700;font-size:15px;color:var(--soft);margin-top:6px}
+.hero cite{color:#5b4636}
+button{font:inherit;font-weight:700;border:0;border-radius:99px;padding:10px 20px;min-height:44px;cursor:pointer;background:var(--ol);color:var(--bg)}
+button.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+button.dark{background:#2e3a22;color:#f3efe6}
+button:disabled{opacity:.5;cursor:default}
+input,textarea{font:inherit;font-size:16px;width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+label{font-weight:700;display:block;margin:14px 0 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.card{background:var(--card);border-radius:22px;padding:clamp(18px,3vw,28px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.chips button{background:var(--bg);color:var(--ink);font-weight:600;font-size:15px;border:2px solid var(--line);text-align:left;border-radius:14px}
+.chips button[aria-pressed=true]{background:var(--ol);color:var(--bg);border-color:var(--ol)}
+.bars{display:flex;align-items:flex-end;gap:6px;height:110px;margin-top:10px}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;font-size:13px;color:var(--soft);height:100%}
+.bars span{display:block;width:100%;max-width:34px;border-radius:8px 8px 3px 3px;background:var(--ol)}
+.muted{color:var(--soft);font-size:15px}
+.reply{background:var(--olbg);border-radius:16px;padding:14px 18px;margin-top:12px}
+/* trilha */
+.path{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:760px){.path{grid-template-columns:minmax(0,1fr)}}
+.steps{display:grid;gap:8px}
+.steps button{display:flex;gap:12px;align-items:center;text-align:left;background:var(--card);color:var(--ink);border-radius:16px;padding:12px 14px;font-weight:600}
+.steps button b{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:2px solid var(--line);font-size:14px}
+.steps button.done b{background:var(--ol);border-color:var(--ol);color:var(--bg)}
+.steps button[aria-current]{outline:2px solid var(--ol)}
+.prog{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin:6px 0 16px}
+.prog span{display:block;height:100%;background:var(--ol);border-radius:9px}
+.lesson blockquote{margin:18px 0;padding:14px 18px;border-radius:16px;background:var(--olbg)}
+.lesson blockquote p{margin:0;font-family:Fraunces,serif;font-size:19px;line-height:1.4}
+.lesson .q{border:2px dashed var(--line);border-radius:16px;padding:14px 18px;margin-top:18px}
+.dv{width:100%;aspect-ratio:16/9;border-radius:16px;background:#1f2a17;display:block;margin:6px 0 14px}
+.tx summary{cursor:pointer;font-weight:700;color:var(--ol);min-height:44px;display:flex;align-items:center}
+.lesson ul{padding-left:1.2em;max-width:68ch}
+/* lamento */
+.lam{counter-reset:s}
+.lam .st{background:var(--card);border-radius:18px;padding:16px 18px;margin-bottom:12px}
+.lam .st h3{margin-bottom:.2em}
+.entry{background:var(--card);border-radius:18px;padding:16px 20px}
+.entry .meta{font-size:14px;color:var(--soft);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.entry dl{margin:.4em 0 0}.entry dt{font-weight:700;font-size:14px;color:var(--soft);margin-top:8px}.entry dd{margin:0;white-space:pre-wrap}
+.entry button{padding:4px 12px;min-height:36px;font-size:14px;background:transparent;color:var(--soft);border:1px solid var(--line)}
+.list{display:grid;gap:14px;margin-top:14px}
+/* trilha 30 dias */
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.days button{aspect-ratio:1;min-height:40px;padding:0;border-radius:50%;background:var(--card);color:var(--ink);border:2px solid var(--line);font-weight:700;font-size:15px}
+.days button.done{background:var(--ol);border-color:var(--ol);color:var(--bg)}
+.days button.today{border-color:var(--rose)}
+.days button[aria-current]{outline:3px solid var(--ol);outline-offset:2px}
+.days .wk{grid-column:1/-1;font-size:13px;font-weight:700;color:var(--soft);margin-top:6px;text-transform:uppercase;letter-spacing:.04em}
+.day .step{background:var(--olbg);border-radius:16px;padding:14px 18px;margin-top:16px}
+.day .listen{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 14px;padding:10px 14px;border-radius:16px;background:var(--olbg)}
+.day .listen strong{font-size:.95rem}
+.day .listen audio{flex:1;min-width:220px;height:40px}
+.day .pray{font-style:italic;margin-top:16px;padding-left:14px;border-left:3px solid var(--line)}
+.day blockquote{margin:16px 0;padding:14px 18px;border-radius:16px;background:var(--olbg)}
+.day blockquote p{font-family:Fraunces,serif;font-size:20px;margin:0 0 6px}
+/* ajuda */
+.sos{background:var(--rose);color:#fff}
+.sos a{color:#fff}
+.big{font-family:Fraunces,serif;font-size:clamp(40px,7vw,60px);line-height:1}
+.contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:18px}
+.contacts div{background:#ffffff2a;border-radius:18px;padding:16px}
+.tips{display:grid;gap:10px;margin-top:12px}
+.tips div{background:var(--card);border-radius:16px;padding:14px 18px}
+.tips.no div{border-left:4px solid var(--rose)}.tips.yes div{border-left:4px solid var(--ol)}
+/* SOS */
+.sosbtn{background:#d9534a;color:#fff;font-weight:800;letter-spacing:.02em;padding:8px 18px}
+.soscard{background:#fbe3df;color:#3a1714;border-radius:22px;padding:clamp(18px,3vw,28px);display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+:root[data-theme=dark] .soscard{background:#3a1d1a;color:#fbe3df}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .soscard{background:#3a1d1a;color:#fbe3df}}
+.soscard h2{margin:0 0 .2em}.soscard p{margin:0}
+.soscard button{background:#d9534a;color:#fff;font-size:20px;padding:16px 34px;min-height:60px;box-shadow:0 6px 0 #a8352e}
+.ov{position:fixed;inset:0;z-index:50;background:#1f2a17;color:#f3efe6;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:max(16px,env(safe-area-inset-top)) max(5vw,16px) max(16px,env(safe-area-inset-bottom));overflow-y:auto;text-align:center}
+.ov header{all:unset;display:flex;justify-content:space-between;align-items:center;width:100%;max-width:760px}
+.ov .stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;width:100%;max-width:760px;padding:16px 0}
+.ov .orb{width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff4d8,#e6c98f 60%,#c9a35c);box-shadow:0 0 70px #e6c98f66;transition:transform 4s ease-in-out;flex:none;margin:40px 0}
+.ov .orb.big{transform:scale(1.8)}
+.ov .cap{font-family:Fraunces,Georgia,serif;font-size:clamp(20px,3vw,26px);line-height:1.4;max-width:34em;min-height:4.2em;white-space:pre-line}
+.ov .ctrl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.ov .ctrl button{background:#e6c98f;color:#1f2a17}
+.ov .ctrl button.ghost{background:transparent;color:#f3efe6;border:2px solid #ffffff44}
+.ov .help{font-size:15px;color:#d6dcc8;max-width:760px}
+.ov .help strong{color:#fff;font-size:18px}
+.ov .pdots{display:flex;gap:6px}.ov .pdots i{width:28px;height:5px;border-radius:3px;background:#ffffff2a}.ov .pdots i.on{background:#e6c98f}
+.ov .after{text-align:left;max-width:520px;display:grid;gap:10px}
+.ov .after div{background:#ffffff14;border-radius:14px;padding:12px 16px}
+@media(prefers-reduced-motion:reduce){.ov .orb{transition:none}}
+footer{padding:24px max(5vw,16px);color:var(--soft);font-size:14px;text-align:center}
+.ltypes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin-top:14px}
+.ltypes a{display:block;background:var(--card);color:var(--ink);text-decoration:none;font-weight:700;border-radius:16px;padding:14px 18px;border-left:4px solid var(--ol)}
+.ltypes a:hover{background:var(--olbg)}
+.safe{background:var(--rose);color:#fff;border-radius:18px;padding:16px 20px;margin:4px 0 18px}
+.safe h3{margin:0 0 8px;color:#fff}.safe a{color:#fff}
+.safe ul{margin:0;padding-left:20px}.safe li{margin:4px 0}
+.loss h3{margin-top:20px}
+.loss .listen{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 14px;padding:10px 14px;border-radius:16px;background:var(--olbg)}
+.loss .listen strong{font-size:.95rem}.loss .listen audio{flex:1;min-width:220px;height:40px}
+.btnl{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border-radius:99px;font-weight:700;text-decoration:none;background:var(--ol);color:var(--bg)}
+.btnl.gh{background:transparent;color:var(--ink);border:2px solid var(--line)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#inicio">Entre Lágrimas</a>
+  <button class="sosbtn" id="sosTop" type="button" aria-label="Impacto: acabei de receber uma notícia difícil">Impacto</button>
+  <nav id="nav">
+    <a href="#inicio">Hoje</a>
+    <a href="#perdas">Suas lágrimas</a>
+    <a href="#aprender">Devocionais</a>
+    <a href="#lamento">Orar</a>
+    <a href="#trilha">30 dias</a>
+    <a href="#ajuda">Ajuda</a>
+  </nav>
+</div></header>
+
+<main>
+<!-- HOJE -->
+<section class="view" id="v-inicio">
+  <div class="hero">
+    <svg viewBox="0 0 1200 480" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Amanhecer sobre colinas">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dccb"/><stop offset=".7" stop-color="#f7c9a3"/><stop offset="1" stop-color="#f4b27f"/></linearGradient>
+        <radialGradient id="sun"><stop offset="0" stop-color="#fff4d8"/><stop offset=".45" stop-color="#ffe0a3" stop-opacity=".9"/><stop offset="1" stop-color="#ffd08a" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="1200" height="480" fill="url(#sky)"/>
+      <circle cx="880" cy="350" r="230" fill="url(#sun)"/>
+      <circle cx="880" cy="350" r="62" fill="#fff1d2"/>
+      <path d="M0 330 C180 290 320 300 470 320 S760 300 900 312 1100 290 1200 300 V480 H0Z" fill="#c9a68f" opacity=".75"/>
+      <path d="M0 365 C150 335 300 345 430 360 S700 350 840 362 1060 340 1200 352 V480 H0Z" fill="#9aa27a"/>
+      <path d="M0 405 C200 372 360 388 520 400 S820 384 980 398 1120 390 1200 394 V480 H0Z" fill="#6f7f4b"/>
+      <path d="M0 448 C220 420 420 436 620 444 S980 428 1200 438 V480 H0Z" fill="#4c5c30"/>
+      <path d="M690 455 c12 -20 28 -20 40 0 z M760 450 c8 -14 20 -14 28 0z" fill="#3c4a24"/>
+    </svg>
+    <div class="txt"><div>
+      <h1>Há consolo para quem chora</h1>
+      <p class="verse">“O choro pode persistir uma noite, mas de manhã irrompe a alegria.”<cite>Salmo 30.5</cite></p>
+    </div></div>
+  </div>
+
+  <div class="band" style="padding-bottom:0"><div class="wrap soscard">
+    <div><h2>Acabou de receber a notícia?</h2><p>Aperte o botão. Uma voz calma vai respirar com você e conduzir seu coração a Cristo. Cerca de 3 minutos. Se puder, use fones.</p></div>
+    <button type="button" id="sosHome">Impacto</button>
+  </div></div>
+  <div class="band" style="padding-bottom:0"><div class="wrap">
+    <h2>Que perda você está vivendo?</h2>
+    <p class="muted">Toda perda é luto: a morte, mas também a separação, a traição, o abandono e a violência. Escolha a sua.</p>
+    <div class="ltypes" id="homeLoss"></div>
+  </div></div>
+  <div class="band"><div class="wrap grid">
+    <div class="card">
+      <h2>Como está o seu coração hoje?</h2>
+      <p class="muted">Não existe resposta certa. Chorar não é falta de fé.</p>
+      <div class="chips" id="moods"></div>
+      <label for="moodNote">Quer escrever algo? (opcional)</label>
+      <textarea id="moodNote" placeholder="Hoje senti…"></textarea>
+      <p style="margin-top:12px"><button id="saveMood" disabled>Registrar</button></p>
+      <p class="muted storeNote" style="font-size:14px;margin:8px 0 0"></p>
+      <div class="reply" id="moodReply" hidden></div>
+    </div>
+    <div class="card">
+      <h2>Palavra para hoje</h2>
+      <p class="verse" id="dv"></p>
+      <cite id="dr"></cite>
+      <p style="margin-top:14px" id="dm"></p>
+      <h3 style="margin-top:22px">Seus últimos dias</h3>
+      <p class="muted" id="histTxt">Seus registros aparecem aqui.</p>
+      <div class="bars" id="bars" hidden></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- PERDAS -->
+<section class="view" id="v-perdas">
+  <div class="band"><div class="wrap">
+    <h1>Suas lágrimas</h1>
+    <p>O luto não vem só com a morte. Quem foi deixado, traído, abandonado ou ferido por quem deveria proteger também está de luto. Escolha o que você está vivendo. Deus vê cada uma dessas dores.</p>
+    <div class="path">
+      <div><div class="steps" id="lsteps"></div></div>
+      <article class="card lesson loss" id="loss" aria-live="polite"></article>
+    </div>
+  </div></div>
+</section>
+
+<!-- APRENDER -->
+<section class="view" id="v-aprender">
+  <div class="band"><div class="wrap">
+    <h1>Devocionais para o coração enlutado</h1>
+    <p>Oito momentos curtos com a Palavra, para ver com calma, quando você puder. Não é uma aula: é um lugar para ser acolhido e lembrar quem Deus é. Cada um termina com uma oração e uma pergunta para levar no coração. Foram escritos pensando em quem perdeu alguém pela morte, mas muito do que dizem consola em qualquer perda. Para separação, traição, abandono ou violência, veja também <a href="#perdas">Suas lágrimas</a>.</p>
+    <div class="path">
+      <div>
+        <div class="muted" id="progTxt"></div>
+        <div class="prog"><span id="progBar" style="width:0"></span></div>
+        <div class="steps" id="steps"></div>
+      </div>
+      <article class="card lesson" id="lesson" aria-live="polite"></article>
+    </div>
+  </div></div>
+</section>
+
+<!-- LAMENTO -->
+<section class="view" id="v-lamento">
+  <div class="band"><div class="wrap">
+    <h1>Orar com lamento</h1>
+    <p>Muitos Salmos são lamentos: o salmista leva a dor diretamente a Deus, com sinceridade, e termina firmando a confiança nele. Use este roteiro para escrever a sua oração. Só você vê o que escrever aqui.</p>
+    <div class="grid" style="align-items:start">
+      <form class="lam" id="lamForm">
+        <div class="st"><h3>Volte-se para Deus</h3><p class="muted">“Até quando, Senhor?” (Sl 13.1). Comece falando com ele, pelo nome.</p>
+          <label for="l1">Senhor…</label><textarea id="l1" placeholder="Pai, eu venho a ti…"></textarea></div>
+        <div class="st"><h3>Apresente a sua dor</h3><p class="muted">Diga com honestidade o que dói, o que você não entende, o que pesa.</p>
+          <label for="l2">O que está pesando</label><textarea id="l2"></textarea></div>
+        <div class="st"><h3>Peça</h3><p class="muted">Peça consolo, força para hoje, paz, alguém para estar perto.</p>
+          <label for="l3">O que eu peço</label><textarea id="l3"></textarea></div>
+        <div class="st"><h3>Escolha confiar</h3><p class="muted">“Eu, porém, confio em teu amor” (Sl 13.5). Lembre algo verdadeiro sobre quem Deus é.</p>
+          <label for="l4">Ainda assim, eu confio que…</label><textarea id="l4"></textarea></div>
+        <p><button id="saveLam">Guardar oração</button> <span class="muted" id="lamMsg"></span></p>
+        <p class="muted storeNote" style="font-size:14px;margin:6px 0 0"></p>
+      </form>
+      <div>
+        <h2>Suas orações</h2>
+        <p class="muted" id="noLam">Nenhuma oração guardada ainda. Uma frase sincera já é uma oração.</p>
+        <div class="list" id="lams"></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- SALMO 23 -->
+<section class="view" id="v-trilha">
+  <div class="band"><div class="wrap">
+    <h1>Os primeiros 30 dias</h1>
+    <p>Um passo por dia para o começo do luto: um versículo, uma reflexão curta, um passo simples e uma oração. Leva cerca de cinco minutos. Se perder um dia, tudo bem: continue de onde parou. O luto não termina em 30 dias; esta trilha é só uma companhia para o começo. Ela fala da morte de alguém querido; para outras perdas, veja <a href="#perdas">Suas lágrimas</a>.</p>
+    <div class="path">
+      <div>
+        <div class="muted" id="trTxt"></div>
+        <div class="prog"><span id="trBar" style="width:0"></span></div>
+        <div class="days" id="days"></div>
+        <p id="trStartBox" style="margin-top:16px"></p>
+      </div>
+      <article class="card day lesson" id="day" aria-live="polite"></article>
+    </div>
+  </div></div>
+</section>
+
+<!-- AJUDA -->
+<section class="view" id="v-ajuda">
+  <div class="band"><div class="wrap">
+    <h1>Procure uma igreja bíblica e cristã</h1>
+    <p>Deus não quer que você atravesse este vale sozinho. Ele nos deu a igreja para chorar com os que choram (Rm 12.15) e para levar as cargas uns dos outros (Gl 6.2). Este app pode acompanhar você, mas não substitui uma igreja local.</p>
+    <div class="tips yes">
+      <div>Uma igreja onde a Bíblia é pregada com fidelidade, e Jesus Cristo, crucificado e ressuscitado, está no centro.</div>
+      <div>Onde o batismo e a Ceia do Senhor são ministrados como Cristo ordenou, e há pastores e presbíteros que cuidam das pessoas.</div>
+      <div>Onde você é acolhido na sua dor, sem promessas de prosperidade nem culpa por “falta de fé”.</div>
+    </div>
+    <p style="margin-top:14px">Se você já tem uma igreja, procure hoje o seu pastor e conte como você está. Se ainda não tem, peça a um amigo cristão que indique uma e vá ao próximo culto. Você não precisa chegar forte; só precisa chegar.</p>
+  </div></div>
+  <div class="band sos"><div class="wrap">
+    <h2>Se você pensa em tirar a própria vida</h2>
+    <p>Sua vida é preciosa para Deus. Não fique sozinho com esse pensamento. Peça ajuda agora.</p>
+    <div class="contacts">
+      <div><div class="big">192</div><strong>SAMU</strong><br>Ligue agora. Atende 24 horas, de graça, também em crise emocional.</div>
+      <div><div class="big">190</div><strong>Polícia</strong><br>Se houver perigo imediato.</div>
+      <div><div class="big">✆</div><strong>Seu pastor</strong><br>Ligue para ele ou para alguém de confiança e não fique sozinho agora.</div>
+    </div>
+    <h2 style="margin-top:28px">Se você ou uma criança sofre violência</h2>
+    <p>Não é culpa sua, e pedir ajuda não é falta de fé.</p>
+    <div class="contacts">
+      <div><div class="big">180</div><strong>Central de Atendimento à Mulher</strong><br>24h, gratuito e sigiloso. Orienta e encaminha.</div>
+      <div><div class="big">100</div><strong>Disque Direitos Humanos</strong><br>Denúncia de violência contra crianças, adolescentes, idosos e pessoas com deficiência. Pode ser anônima.</div>
+      <div><div class="big">190</div><strong>Polícia</strong><br>Se a agressão está acontecendo ou vai acontecer agora.</div>
+    </div>
+    <p style="margin-top:14px">Você também pode procurar a Delegacia da Mulher ou o Conselho Tutelar da sua cidade.</p>
+  </div></div>
+  <div class="band"><div class="wrap grid">
+    <div>
+      <h2>Não carregue isso sozinho</h2>
+      <p>Deus nos deu a igreja para chorar com os que choram (Rm 12.15). Procure seu pastor ou os presbíteros da sua igreja e conte como você está.</p>
+      <div class="tips yes">
+        <div>Se a tristeza, meses depois, ainda impede você de dormir, comer ou trabalhar, procure também um médico. Cuidar do corpo também é mordomia.</div>
+        <div>Se você se isolou de todos ou perdeu o interesse por tudo, peça ajuda a alguém de confiança hoje.</div>
+        <div>Se surgirem pensamentos de morrer ou de “ir junto”, ligue 192 (SAMU) agora e avise alguém próximo e o seu pastor.</div>
+      </div>
+    </div>
+    <div>
+      <h2>Para quem quer ajudar</h2>
+      <p>Evite frases que machucam, ainda que bem-intencionadas:</p>
+      <div class="tips no">
+        <div>“Deus precisava de mais um anjo.” Pessoas não se tornam anjos, e a frase faz Deus parecer cruel.</div>
+        <div>“Você precisa ser forte” ou “já está na hora de superar.” O luto tem seu tempo (Ec 3.4).</div>
+        <div>“Tudo acontece por um motivo”, dito como resposta pronta. A verdade da providência consola, mas não deve calar o choro.</div>
+        <div>Para quem foi traído ou abandonado: “o que você fez para isso acontecer?”. O pecado é de quem o cometeu.</div>
+        <div>Para quem sofre violência: “ore mais e aguente” ou “volte para casa e se submeta”. Primeiro, ajude a pessoa a ficar em segurança.</div>
+      </div>
+      <p style="margin-top:14px">Prefira:</p>
+      <div class="tips yes">
+        <div>Estar presente em silêncio, como os amigos de Jó nos primeiros sete dias (Jó 2.13).</div>
+        <div>“Eu sinto muito. Estou orando por você.” E ore de verdade.</div>
+        <div>Ajuda concreta: uma refeição, uma carona, lembrar das datas difíceis.</div>
+      </div>
+    </div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>Sua privacidade</h2>
+    <p class="storeNote"></p>
+  </div></div>
+</section>
+</main>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovT" hidden>
+  <header><strong id="ovT" style="font-family:Fraunces,serif;font-size:20px">Respire. Você não está sozinho.</strong><button class="ghost" id="ovX" type="button" style="color:#f3efe6;border:2px solid #ffffff44;background:transparent">Fechar</button></header>
+  <div class="stage">
+    <div class="pdots" id="pdots"></div>
+    <div class="orb" id="sorb"></div>
+    <p class="cap" id="cap" aria-live="polite"></p>
+    <div class="after" id="after" hidden>
+      <div>Beba um copo de água e sente-se num lugar seguro.</div>
+      <div>Chame alguém agora: um familiar, um amigo ou o seu pastor.</div>
+      <div>Quando conseguir, ore com o <a href="#lamento" data-close style="color:#e6c98f">roteiro de lamento</a> ou siga a trilha dos <a href="#trilha" data-close style="color:#e6c98f">primeiros 30 dias</a>.</div>
+    </div>
+    <div class="ctrl"><button type="button" id="ovP">Pausar</button><button type="button" class="ghost" id="ovS">Pular</button></div>
+  </div>
+  <p class="help">Se a dor ficar grande demais, chame agora <strong>alguém da sua família, um amigo ou o seu pastor</strong>.</p>
+</div>
+
+<footer>Citações bíblicas: Nova Versão Internacional (NVI). Entre Lágrimas não substitui o cuidado pastoral nem o acompanhamento médico. Em emergência, ligue 192 (SAMU) ou 190 (Polícia).</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmt=t=>new Date(t).toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'});
+
+/* ---------- navegação ---------- */
+const views=['inicio','perdas','aprender','lamento','trilha','ajuda'];
+function route(){
+  const hv=location.hash.slice(1).split('/')[0],v=views.includes(hv)?hv:'inicio';
+  views.forEach(x=>$('v-'+x).classList.toggle('on',x===v));
+  document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));
+}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+
+/* ---------- armazenamento privado (db), com reserva local ---------- */
+let db=null,uid=null,entries=[];
+const LS='consolo-entries';
+const local={load(){try{return JSON.parse(localStorage.getItem(LS)||'[]')}catch(e){return[]}},
+  save(){try{localStorage.setItem(LS,JSON.stringify(entries))}catch(e){}}};
+entries=local.load();
+async function put(e){
+  entries=entries.filter(x=>x.id!==e.id).concat(e);render();
+  if(db&&uid){try{await db.doc('data/users/'+uid+'/'+e.id).set(e)}catch(err){local.save()}}else local.save();
+}
+async function del(id){
+  entries=entries.filter(x=>x.id!==id);render();
+  if(db&&uid){try{await db.doc('data/users/'+uid+'/'+id).delete()}catch(e){}}else local.save();
+}
+function storeNote(remote){
+  const t=remote?'O que você escreve aqui (orações e como está se sentindo) fica guardado de forma privada na sua conta. Nem quem criou este app consegue ler.'
+    :'O que você escreve aqui (orações e como está se sentindo) fica guardado só neste aparelho e navegador. Ninguém mais consegue ler. Se limpar os dados do navegador ou trocar de aparelho, essas anotações não vão junto.';
+  document.querySelectorAll('.storeNote').forEach(x=>x.textContent=t);
+}
+storeNote(false);
+(async()=>{
+  try{
+    const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);
+    if(!d||!u)return;
+    const id=await u.id();if(!id)return;
+    // só usa a conta se esta pessoa puder mesmo gravar ali; senão, continua no aparelho
+    try{await d.doc('data/users/'+id+'/_ok').set({at:Date.now()})}catch(e){return}
+    db=d;uid=id;storeNote(true);
+    let migrated=false;
+    db.collection('data/users/'+uid).onSnapshot(async s=>{
+      const remote=s.docs.filter(x=>x.id!=='_ok').map(x=>x.data());
+      if(s.metadata?.fromCache){if(remote.length){entries=remote;render()}return}
+      entries=remote;
+      if(!migrated){
+        migrated=true;
+        const pend=local.load().filter(l=>!remote.some(r=>r.id===l.id));
+        if(pend.length){
+          entries=remote.concat(pend);
+          let ok=true;
+          for(const p of pend){try{await db.doc('data/users/'+uid+'/'+p.id).set(p)}catch(e){ok=false}}
+          if(ok)try{localStorage.removeItem(LS)}catch(e){}
+        }
+      }
+      render();
+    },()=>{});
+  }catch(e){}
+})();
+
+/* ---------- versículos ---------- */
+const VERSES=[
+['O Senhor está perto dos que têm o coração quebrantado e salva os de espírito abatido.','Salmo 34.18','Deus não está distante da sua dor. Ele se aproxima justamente de quem está quebrado.'],
+['Bem-aventurados os que choram, pois serão consolados.','Mateus 5.4','O choro não é esquecido por Deus. Há uma promessa de consolo para quem chora.'],
+['Jesus chorou.','João 11.35','Diante do túmulo de Lázaro, sabendo que iria ressuscitá-lo, Jesus chorou. Suas lágrimas não são pecado.'],
+['Mesmo quando eu andar por um vale de trevas e morte, não temerei perigo algum, pois tu estás comigo.','Salmo 23.4','O vale continua escuro, mas você não o atravessa sozinho.'],
+['Graças ao grande amor do Senhor é que não somos consumidos, pois as suas misericórdias são inesgotáveis. Renovam-se cada manhã.','Lamentações 3.22-23','Hoje basta a graça de hoje. Amanhã haverá misericórdia nova.'],
+['Por que você está assim tão triste, ó minha alma? Por que está assim tão perturbada dentro de mim? Ponha a sua esperança em Deus! Pois ainda o louvarei.','Salmo 42.5','O salmista conversa com a própria alma e a chama de volta à esperança.'],
+['Ele enxugará dos seus olhos toda lágrima. Não haverá mais morte, nem tristeza, nem choro, nem dor.','Apocalipse 21.4','O luto não terá a última palavra. Deus mesmo enxugará as lágrimas do seu povo.'],
+['Eu sou a ressurreição e a vida. Aquele que crê em mim, ainda que morra, viverá.','João 11.25','Cristo venceu a morte. Nele, a morte não é o fim.'],
+['Lancem sobre ele toda a sua ansiedade, porque ele tem cuidado de vocês.','1 Pedro 5.7','Você pode entregar a Deus o que não consegue carregar.']];
+const v=VERSES[Math.floor(Date.now()/864e5)%VERSES.length];
+$('dv').textContent='“'+v[0]+'”';$('dr').textContent=v[1];$('dm').textContent=v[2];
+
+/* ---------- humor ---------- */
+const MOODS=[['Muito difícil',1],['Pesado',2],['Oscilando',3],['Um pouco melhor',4],['Com paz',5]];
+const REPLY={
+1:['Sinto muito que hoje esteja tão pesado. O Salmo 13 começa com “Até quando, Senhor?”. Você pode orar assim também.','#lamento','Orar com lamento'],
+2:['Dias pesados fazem parte do luto. Que tal o passo de hoje da trilha dos 30 dias? Leva poucos minutos.','#trilha','Abrir a trilha'],
+3:['O luto vem em ondas. Isso é normal e não é falta de fé. A lição 1 fala disso.','#aprender','Ver lição'],
+4:['Graças a Deus por um dia um pouco mais leve. Se a tristeza voltar amanhã, tudo bem.','#aprender','Continuar as lições'],
+5:['Que bom. A paz que vem de Deus pode conviver com a saudade (Fp 4.7).','#ajuda','Como ajudar outros']};
+let mood=0;
+$('moods').innerHTML=MOODS.map(([t,x])=>`<button type="button" data-v="${x}" aria-pressed="false">${t}</button>`).join('');
+$('moods').onclick=e=>{const b=e.target.closest('button');if(!b)return;mood=+b.dataset.v;
+  [...$('moods').children].forEach(x=>x.setAttribute('aria-pressed',x===b));$('saveMood').disabled=false};
+$('saveMood').onclick=()=>{
+  if(!mood)return;
+  put({id:'m-'+today(),type:'mood',day:today(),v:mood,note:$('moodNote').value.trim(),at:Date.now()});
+  const [t,h,l]=REPLY[mood];
+  $('moodReply').hidden=false;$('moodReply').innerHTML=`<p style="margin:0 0 8px">${t}</p><a href="${h}">${l}</a>`;
+  $('moodNote').value='';
+};
+
+/* ---------- lições ---------- */
+const LESSONS=[
+{t:'Jesus chorou',video:'video/devocional-1.mp4',poster:'video/devocional-1.jpg',m:'1min16',v:['Jesus chorou.','João 11.35'],
+s:['Talvez você esteja aqui porque a saudade apertou de novo. Ou porque alguém disse que você precisa ser forte… e você não consegue. Respire. Aqui, você não precisa ser forte.',
+'Quando Lázaro morreu, Jesus foi até Betânia. Ele sabia que, em poucos minutos, chamaria o amigo para fora do túmulo. Ainda assim, diante da dor de Marta e de Maria, a Bíblia diz apenas isto: “Jesus chorou.”',
+'O Filho eterno de Deus se fez verdadeiramente homem. Ele não fingiu ter um corpo, nem fingiu sentir. Ele conheceu o cansaço, a amizade… e o luto. Por isso, a Escritura nos diz que não temos um sumo sacerdote que não possa compadecer-se das nossas fraquezas (Hb 4.15).',
+'As suas lágrimas não são falta de fé. A morte é uma inimiga (1Co 15.26), e chorar diante dela é reconhecer que o mundo não deveria ser assim. Jesus chorou com quem chorava. E ele não está distante das suas lágrimas hoje.',
+'Senhor Jesus, tu conheces as lágrimas por dentro. Recebe as minhas. Ensina-me a chorar na tua presença, e não longe de ti. Amém.'],
+b:[
+'Muitos cristãos sentem culpa por estarem tristes, como se chorar fosse falta de fé. Mas, diante do túmulo de Lázaro, Jesus se comoveu profundamente e chorou, mesmo sabendo que o ressuscitaria minutos depois.',
+'A morte é uma inimiga (1Co 15.26). Ela entrou no mundo pelo pecado (Rm 5.12) e não fazia parte da boa criação de Deus. Por isso a perda dói tanto: estamos sentindo o peso de algo que está errado no mundo.',
+'O luto não segue uma linha reta. Tristeza, saudade, cansaço, raiva e até alívio podem aparecer no mesmo dia, e dias bons podem ser seguidos de dias difíceis.'],
+q:'Onde você tem escondido a sua tristeza, achando que precisava ser forte?'},
+{t:"Lamentar também é orar",video:'video/devocional-2.mp4',poster:'video/devocional-2.jpg',m:'1min23',v:["Até quando, Senhor? Para sempre te esquecerás de mim? Até quando esconderás de mim o teu rosto?", "Salmo 13.1"],
+s:["Há dias em que orar parece impossível. As palavras bonitas não vêm, e tudo o que sobra é uma pergunta: até quando? Se é assim que você está, saiba que isso também pode ser levado a Deus.", "Davi orou assim: “Até quando, Senhor? Para sempre te esquecerás de mim? Até quando esconderás de mim o teu rosto?” Essas palavras estão na Bíblia. Deus mesmo as colocou ali, para nos ensinar a orar quando dói.", "Lamentar não é reclamar contra Deus. É reclamar a Deus. É continuar falando com ele, mesmo sem entender. O silêncio amargo nos afasta; o lamento honesto nos mantém perto. E repare: o mesmo salmo que começa com “até quando” termina dizendo: “Eu, porém, confio em teu amor.”", "Cristo também lamentou. Na cruz, ele clamou com as palavras de um salmo: “Meu Deus! Meu Deus! Por que me abandonaste?” Porque ele foi abandonado em nosso lugar, nós nunca seremos. A sua oração mais crua é ouvida por causa dele.", "Pai, eu não tenho palavras bonitas hoje. Até quando vai doer assim? Mesmo sem entender, eu trago esta dor a ti. Eu escolho confiar no teu amor. Em nome de Jesus. Amém."],
+q:"Se você pudesse escrever hoje o seu próprio “até quando, Senhor”, o que diria?"},
+{t:"Soberano e bom",video:'video/devocional-3.mp4',poster:'video/devocional-3.jpg',m:'1min19',v:["Aquele que não poupou o seu próprio Filho, mas o entregou por todos nós, como não nos dará juntamente com ele, e de graça, todas as coisas?", "Romanos 8.32"],
+s:["Talvez a pergunta que não sai da sua cabeça seja: por quê? Por que agora? Por que com quem eu amava? Não tenha medo dessa pergunta. Deus não se ofende com ela.", "Jesus disse que nem um pardal cai no chão sem o consentimento do Pai. A Bíblia ensina que Deus governa todas as coisas, até as que nos ferem. Isso não quer dizer que ele seja indiferente. Quer dizer que a sua perda não caiu num vazio sem sentido, nem escapou das mãos de quem te ama.", "Jó perdeu quase tudo, e nunca recebeu a explicação. Mas recebeu algo maior: o próprio Deus falando com ele. Às vezes não teremos o porquê. Mas temos o quem: um Pai que não poupou o próprio Filho, mas o entregou por nós.", "Se ele nos deu Cristo, podemos confiar nele no que não entendemos. A soberania de Deus não é uma resposta fria para calar o choro. É um lugar seguro para descansar enquanto choramos.", "Pai, eu não entendo os teus caminhos. Dói não saber o porquê. Mas eu sei que tu és bom, porque não poupaste o teu Filho por mim. Ajuda-me a descansar nas tuas mãos. Amém."],
+q:"Que pergunta você gostaria de entregar a Deus hoje, mesmo sem receber a resposta?"},
+{t:"Onde está quem partiu",video:'video/devocional-4.mp4',poster:'video/devocional-4.jpg',m:'1min19',v:["Temos, pois, confiança e preferimos estar ausentes do corpo e habitar com o Senhor.", "2 Coríntios 5.8"],
+s:["Quando alguém que amamos parte, surgem perguntas difíceis. Onde ele está agora? Ela está bem? Será que ainda me vê?", "A Bíblia nos dá uma esperança firme sobre quem morre em Cristo. Paulo escreveu que deixar o corpo é habitar com o Senhor. A alma do crente não fica vagando, nem se torna um anjo. Ela vai imediatamente para a presença de Jesus, e o corpo descansa, esperando a ressurreição.", "Por isso não procuramos falar com os mortos, nem buscar sinais deles. Deus nos chama a falar com ele: o Deus vivo, que guarda os que lhe pertencem. Podemos contar a ele a nossa saudade, e agradecer pela vida de quem partiu.", "E se você não tem certeza de como estava a fé de quem morreu, não precisa carregar esse peso sozinho. Entregue-o ao Deus que é justo e cheio de misericórdia. Abraão perguntou: “Não agirá com justiça o Juiz de toda a terra?” Você pode descansar no caráter dele.", "Senhor, eu sinto tanta falta. Obrigado pela vida que me deste para amar. Guarda o meu coração nas perguntas que não sei responder, e firma a minha esperança em ti. Amém."],
+q:"Pelo que, na vida de quem partiu, você pode agradecer a Deus hoje?"},
+{t:"Uma tristeza com esperança",video:'video/devocional-5.mp4',poster:'video/devocional-5.jpg',m:'1min10',v:["Irmãos, não queremos que vocês sejam ignorantes quanto aos que dormem, para que não se entristeçam como os outros que não têm esperança.", "1 Tessalonicenses 4.13"],
+s:["O cristão chora. Mas chora de um jeito diferente. Não porque dói menos, mas porque olha para a frente.", "Paulo escreveu: “Não queremos que vocês se entristeçam como os outros que não têm esperança.” Ele não proibiu a tristeza. Ele deu a ela um horizonte. Jesus morreu e ressuscitou. O túmulo dele está vazio, e isso muda tudo.", "Os que morreram em Cristo ressuscitarão. O corpo que foi sepultado com lágrimas será levantado em glória, sem dor e sem morte. E Paulo diz: assim estaremos com o Senhor para sempre. A despedida não é a última palavra. Haverá reencontro.", "Na vida e na morte, nós não pertencemos a nós mesmos, mas ao nosso fiel Salvador, Jesus Cristo. Esse é o nosso único consolo. E ele basta para hoje.", "Senhor Jesus, tu venceste a morte. Quando a saudade apertar, levanta os meus olhos para o dia da ressurreição. Ensina-me a chorar com esperança. Amém."],
+q:"Como seria, hoje, chorar olhando para a frente?"},
+{t:"Não chore sozinho",video:'video/devocional-6.mp4',poster:'video/devocional-6.jpg',m:'1min18',v:["Alegrem-se com os que se alegram; chorem com os que choram.", "Romanos 12.15"],
+s:["O luto tem um jeito de nos isolar. A gente não quer incomodar, não quer explicar, não quer que vejam a nossa fraqueza. Mas você não foi feito para atravessar este vale sozinho.", "Deus não nos salvou para sermos ilhas. Ele nos uniu num corpo, a igreja. A Bíblia diz: “Chorem com os que choram.” E também: quando um membro sofre, todos os outros sofrem com ele. A sua dor é também da sua igreja.", "Deixe-se ser cuidado. Aceite a refeição, a visita, a oração. Conte ao seu pastor como você está. E quando conseguir, volte à mesa do Senhor, e ouça a Palavra junto com os irmãos. Deus usa esses meios simples para sustentar o coração cansado.", "Receber amor também é um ato de fé. É admitir que precisamos de graça, e que Deus a envia, muitas vezes, pelas mãos de outras pessoas.", "Pai, eu tenho vontade de me esconder. Dá-me coragem para deixar outros perto de mim. Obrigado pela tua igreja. Usa os meus irmãos para me consolar. Amém."],
+q:"Quem você poderia procurar esta semana para contar como realmente está?"},
+{t:"Quando a saudade volta",video:'video/devocional-7.mp4',poster:'video/devocional-7.jpg',m:'1min10',v:["Tempo de chorar e tempo de rir, tempo de prantear e tempo de dançar.", "Eclesiastes 3.4"],
+s:["Às vezes você está bem, e de repente uma música, um cheiro, uma data… e a saudade volta com toda a força. Parece que tudo começou de novo.", "Não é retrocesso. É amor. O luto vem em ondas, e as datas especiais costumam trazer as maiores. A Bíblia diz que há tempo de chorar e tempo de rir. Os dois cabem numa mesma vida. Às vezes, num mesmo dia.", "Quando uma data difícil se aproximar, não espere que ela simplesmente passe. Prepare-se. Combine de estar com alguém. Separe um tempo para orar. Lembre com gratidão a vida de quem partiu, agradecendo a Deus, o doador de todo bem.", "E lembre: as misericórdias do Senhor se renovam a cada manhã. Haverá graça para aquele dia também, quando ele chegar. Não antes. Mas no dia certo.", "Senhor, tu conheces as datas que me doem. Quando elas chegarem, chega antes. Dá-me a graça daquele dia, e pessoas para estar comigo. Amém."],
+q:"Qual é a próxima data difícil para você, e com quem gostaria de passá-la?"},
+{t:"Consolados para consolar",video:'video/devocional-8.mp4',poster:'video/devocional-8.jpg',m:'1min19',v:["Ele nos consola em todas as nossas tribulações, para que, com a consolação que recebemos de Deus, possamos consolar os que estão passando por tribulações.", "2 Coríntios 1.4"],
+s:["Talvez você ainda esteja no meio do vale. Então ouça isto só como uma semente, para mais tarde. Um dia, a sua dor poderá se tornar um abraço para outra pessoa.", "Paulo escreveu que Deus nos consola em todas as nossas tribulações, para que, com a consolação que recebemos dele, possamos consolar os que estão sofrendo. O consolo de Deus não termina em nós. Ele passa por nós.", "Quem já atravessou o luto sabe o que ajuda: estar presente, falar pouco, orar junto, levar uma refeição, lembrar da pessoa meses depois, quando todos já esqueceram. Os amigos de Jó acertaram nos primeiros sete dias, em silêncio. Erraram quando começaram a explicar.", "Jesus é o grande consolador. Ele não nos explicou a dor de longe. Ele veio, ficou, e carregou o nosso sofrimento. Quando consolamos alguém, somos apenas pequenas mãos dele.", "Pai de misericórdias, obrigado por me consolar. No teu tempo, usa a minha história para acolher outros que choram. Faz de mim um lugar de descanso para alguém. Amém."],
+q:"Há alguém perto de você que também está de luto, e precisa da sua presença?"}];
+let cur=0;
+const doneSet=()=>new Set(entries.filter(e=>e.type==='lesson').map(e=>e.n));
+function drawSteps(){
+  const d=doneSet();
+  $('steps').innerHTML=LESSONS.map((l,i)=>`<button type="button" data-i="${i}" class="${d.has(i)?'done':''}" ${i===cur?'aria-current="true"':''}><b>${d.has(i)?'✓':i+1}</b>${esc(l.t)}</button>`).join('');
+  $('progTxt').textContent=`${d.size} de ${LESSONS.length} devocionais concluídos`;
+  $('progBar').style.width=(d.size/LESSONS.length*100)+'%';
+}
+let drawn='';
+function drawLesson(){
+  const l=LESSONS[cur],d=doneSet().has(cur),key=cur+':'+d;
+  if(key===drawn)return;
+  const mk=$('markDone');
+  if(drawn.split(':')[0]===String(cur)&&mk){drawn=key;mk.className=d?'ghost':'';mk.textContent=d?'Concluído':'Marcar como concluído';return}
+  drawn=key;
+  const body=l.s?`<blockquote><p>“${esc(l.v[0])}”</p><cite>${esc(l.v[1])}</cite></blockquote>${l.s.map(p=>`<p>${esc(p)}</p>`).join('')}`
+    :`<blockquote><p>“${esc(l.v[0])}”</p><cite>${esc(l.v[1])}</cite></blockquote>${l.b.map(p=>`<p>${esc(p)}</p>`).join('')}`;
+  $('lesson').innerHTML=`<p class="muted" style="margin:0 0 4px">Devocional ${cur+1} de ${LESSONS.length}${l.m?' · '+l.m:''}</p><h2>${esc(l.t)}</h2>
+  ${l.video?`<video class="dv" controls playsinline preload="metadata" poster="${l.poster}" src="${l.video}"></video><details class="tx"><summary>Ler o texto do devocional</summary>${body}</details>`:body}
+  <div class="q"><strong>Para levar no coração</strong><p style="margin:6px 0 0">${esc(l.q)}</p></div>
+  <p style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+   <button type="button" id="markDone" ${d?'class="ghost"':''}>${d?'Concluído':'Marcar como concluído'}</button>
+   ${cur<LESSONS.length-1?'<button type="button" class="ghost" id="nextL">Próximo devocional</button>':''}</p>`;
+}
+$('steps').onclick=e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;drawSteps();drawLesson();if(innerWidth<760)$('lesson').scrollIntoView({behavior:'smooth'})};
+$('lesson').onclick=e=>{
+  if(e.target.id==='markDone'){const id='l-'+cur;if(doneSet().has(cur))del(id);else put({id,type:'lesson',n:cur,at:Date.now()})}
+  if(e.target.id==='nextL'){cur++;drawSteps();drawLesson();$('lesson').scrollIntoView({behavior:'smooth'})}
+};
+
+
+
+/* ---------- tipos de perda ---------- */
+const LOSSES=[{"id": "morte", "t": "A morte de alguém que eu amava", "v": ["Jesus chorou.", "João 11.35"], "s": ["A morte separa o que Deus criou para estar junto. Por isso dói tanto. Chorar não é falta de fé: diante do túmulo de um amigo, o próprio Jesus chorou.", "Para quem morreu em Cristo, a Bíblia dá uma esperança firme: deixar o corpo é habitar com o Senhor (2Co 5.8), e um dia haverá ressurreição. Ainda assim, a saudade é real, e você pode levá-la a Deus quantas vezes precisar.", "Isso vale também para perdas que muitas vezes ninguém vê, como a de um bebê na gestação. Aquele filho era uma pessoa, e a sua dor é luto de verdade."], "yes": ["Assistir aos 8 devocionais e seguir a trilha dos 30 dias, que foram escritos pensando nesta perda.", "Falar com Deus sobre a pessoa e sobre a saudade, e com o seu pastor sobre as datas difíceis."], "no": ["Falar com quem partiu, escrever cartas para ele ou acender velas. A Bíblia nos convida a levar a saudade a Deus, não aos mortos (Dt 18.10-12)."], "p": "Senhor, tu conheces a minha saudade. Guarda o meu coração e firma a minha esperança na ressurreição. Amém.", "go": ["#aprender", "Ver os devocionais"]}, {"id": "separacao", "t": "Separação ou divórcio", "v": ["Graças ao grande amor do Senhor é que não somos consumidos, pois as suas misericórdias são inesgotáveis. Renovam-se cada manhã.", "Lamentações 3.22-23"], "s": ["O fim de um casamento é a morte de um sonho, de uma rotina, às vezes de uma família inteira como você a conhecia. É luto, mesmo sem velório, e muitas vezes vem misturado com vergonha, raiva e medo do futuro.", "Deus criou o casamento para ser para a vida toda, e por isso a ruptura fere tanto. Mas a sua identidade não está no seu estado civil. Em Cristo, você continua sendo filho amado do Pai, e as misericórdias dele se renovam a cada manhã, inclusive nesta.", "Se há filhos, eles também estão de luto. Eles precisam ouvir que não foram a causa e que continuam sendo amados."], "yes": ["Contar ao seu pastor e aos presbíteros o que está acontecendo, e deixar a igreja cuidar de você.", "Adiar grandes decisões enquanto a dor ainda está à flor da pele.", "Procurar orientação jurídica sobre guarda e bens, se for o caso."], "no": ["Carregar sozinho a culpa pelo pecado de outra pessoa.", "Usar os filhos como mensageiros ou como apoio emocional do adulto."], "p": "Pai, o que eu construí desabou. Sustenta-me hoje, cuida dos meus filhos, e não deixa a amargura criar raiz em mim. Amém."}, {"id": "traicao", "t": "Traição", "v": ["Se um inimigo me insultasse, eu poderia suportar; […] mas logo você, meu colega, meu companheiro, meu amigo chegado.", "Salmo 55.12-13"], "s": ["Ser traído por quem você amava é uma das dores mais fundas que existem. Davi conheceu essa dor e não a escondeu: ele a orou. Você também pode dizer a Deus exatamente o que sente.", "Jesus foi traído por um amigo com um beijo. Ele sabe o que é isso por dentro. Ele não pede que você finja que não aconteceu.", "Perdoar é entregar a Deus o direito de vingança (Rm 12.19). Não é dizer que não foi grave, nem voltar a confiar de imediato. A confiança se reconstrói com arrependimento verdadeiro e com o tempo, e às vezes não se reconstrói. Se houve adultério, as decisões sobre o casamento não precisam ser tomadas hoje: busque os seus pastores."], "yes": ["Dizer a verdade a Deus num lamento sincero, na aba Orar.", "Procurar o seu pastor e alguém maduro na fé para caminhar com você."], "no": ["Achar que a culpa da traição é sua. O pecado é de quem o cometeu.", "Expor a outra pessoa nas redes sociais ou buscar vingança."], "p": "Senhor, eu fui ferido por quem eu amava. Tu também foste traído. Guarda o meu coração da vingança e cura esta ferida no teu tempo. Amém.", "go": ["#lamento", "Escrever um lamento"]}, {"id": "abandono", "t": "Abandono", "v": ["Ainda que me abandonem pai e mãe, o Senhor me acolherá.", "Salmo 27.10"], "s": ["Talvez alguém tenha ido embora: um cônjuge, um pai, uma mãe, um amigo de muitos anos. Ou talvez você tenha sido deixado de lado quando mais precisava. O abandono fere a pergunta mais funda que temos: eu tenho valor?", "A resposta de Deus não depende de quem ficou ou de quem foi. Ele mesmo disse: “Nunca o deixarei, nunca o abandonarei” (Hb 13.5). Na cruz, Jesus foi abandonado para que quem está nele nunca seja abandonado pelo Pai.", "O seu valor não é definido por quem foi embora. Você foi feito à imagem de Deus e, em Cristo, é recebido como filho."], "yes": ["Deixar que pessoas da igreja se aproximem, mesmo que confiar de novo dê medo.", "Se o abandono foi do cônjuge, conversar com o seu pastor sobre o que a Bíblia diz para essa situação (1Co 7.15)."], "no": ["Repetir para si mesmo que “ninguém fica”. É a dor falando, não a verdade de Deus."], "p": "Pai, eu me sinto deixado para trás. Lembra-me de que tu não me abandonas. Ensina-me a descansar no teu amor. Amém."}, {"id": "violencia", "t": "Violência ou maus-tratos", "safe": 1, "v": ["Este foi o nome que ela deu ao Senhor, que lhe havia falado: “Tu és o Deus que me vê”.", "Gênesis 16.13"], "s": ["Se alguém está machucando você, ameaçando, humilhando ou controlando a sua vida, ouça isto primeiro: não é culpa sua. A violência é pecado de quem a pratica, e Deus a odeia. Ele defende o oprimido, “a fim de que o homem, que é pó, já não cause terror” (Sl 10.18).", "Agar fugiu de maus-tratos, e Deus foi ao encontro dela no deserto. Ela o chamou de “o Deus que me vê”. Ele vê você também.", "Buscar segurança não é falta de fé nem desobediência. Davi fugiu de Saul, e Paulo desceu o muro num cesto para escapar de quem queria matá-lo (At 9.25). “O prudente percebe o perigo e busca refúgio” (Pv 22.3). A Bíblia nunca pede que uma esposa ou um filho aceite ser agredido em nome da submissão ou do perdão. Perdoar não obriga você a continuar em perigo, nem a desistir de uma denúncia. As autoridades existem para proteger você (Rm 13.4)."], "yes": ["Contar a alguém de confiança e, se puder, aos seus pastores. Uma igreja fiel deve proteger você.", "Guardar provas: mensagens, fotos, laudos.", "Se o seu celular é vigiado, apagar o histórico depois de usar este app."], "no": ["Ouvir conselhos de “ore mais e aguente calado”. Isso não é bíblico.", "Esperar ter certeza para pedir ajuda quando a vítima é uma criança. Uma suspeita já basta para ligar para o Disque 100 ou o Conselho Tutelar."], "p": "Senhor, tu és o Deus que me vê. Protege-me, dá-me coragem para pedir ajuda e coloca pessoas seguras no meu caminho. Amém."}, {"id": "filhos", "t": "Feridas da infância", "v": ["Deixem vir a mim as crianças, não as impeçam; pois o Reino de Deus pertence aos que são semelhantes a elas.", "Marcos 10.14"], "s": ["Talvez a dor venha de longe: um pai ausente, uma mãe que machucava com palavras, um abuso que você nunca contou. Ou talvez você seja pai ou mãe e descobriu que o seu filho foi maltratado.", "Jesus se indignou quando quiseram afastar as crianças dele, e advertiu com dureza quem faz um pequenino tropeçar (Mt 18.6). O que fizeram com aquela criança importa para Deus.", "O que aconteceu na infância não foi culpa da criança, nunca. Não é fraqueza ainda sentir o peso disso hoje. A cura costuma ser lenta, e Deus é paciente com esse caminho."], "yes": ["Procurar ajuda pastoral e, se as memórias pesam muito, um psicólogo sério.", "Se uma criança está em risco hoje, denunciar pelo Disque 100 ou ao Conselho Tutelar."], "no": ["Ouvir que “é coisa do passado, esquece”. Feridas precisam ser cuidadas, não escondidas."], "p": "Pai, cuida da criança que eu fui e das crianças que estão perto de mim. Cura o que foi ferido e faz justiça. Amém."}, {"id": "solidao", "t": "Solidão", "v": ["Volta-te para mim e tem misericórdia de mim, pois estou só e aflito.", "Salmo 25.16"], "s": ["Às vezes a dor não tem nome de perda. É a casa em silêncio, o celular que não toca, a sensação de que ninguém percebe se você está bem. A solidão também é luto: pela companhia que faltou, pelo abraço que não veio.", "Davi orou exatamente assim: “estou só e aflito”. Jesus também conheceu isso. No Getsêmani, pediu aos amigos que vigiassem com ele, e eles dormiram. Paulo escreveu: “ninguém apareceu para me apoiar; todos me abandonaram. Mas o Senhor permaneceu ao meu lado” (2Tm 4.16-17).", "Deus não criou você para viver isolado. Ele mesmo disse que não é bom que o homem esteja só (Gn 2.18), e ele “dá um lar aos solitários” (Sl 68.6). Em Cristo, você ganhou uma família: a igreja. Ela tem falhas, mas foi pensada por Deus para que ninguém atravesse o vale sozinho."], "yes": ["Dar um passo pequeno hoje: mandar uma mensagem para uma pessoa, aceitar um convite, ficar alguns minutos depois do culto.", "Procurar um pequeno grupo da sua igreja e contar ao seu pastor que você tem se sentido só."], "no": ["Concluir que ninguém se importa. A solidão fala alto, mas nem sempre fala a verdade.", "Se a solidão trouxer pensamentos de não querer viver, não espere: ligue 192 (SAMU) e avise alguém de confiança e o seu pastor."], "p": "Senhor, eu me sinto sozinho. Obrigado porque tu permaneces ao meu lado. Coloca pessoas no meu caminho e dá-me coragem para me aproximar delas. Amém."}, {"id": "fe", "t": "Quando a fé parece faltar", "v": ["Creio, ajude-me a vencer a minha incredulidade!", "Marcos 9.24"], "s": ["Talvez você esteja com vergonha de admitir: orar ficou difícil, a Bíblia parece seca, Deus parece em silêncio. Talvez a dor tenha trazido perguntas que você nunca teve. Isso não faz de você um falso cristão.", "Um pai desesperado disse a Jesus: “Creio, ajude-me a vencer a minha incredulidade!”. Jesus não o mandou embora; ele curou o filho daquele homem. Os Salmos estão cheios de gente que perguntou “até quando?” e “por que te escondes?”. Asafe quase escorregou, até entrar no santuário de Deus (Sl 73).", "A sua salvação não depende da força da sua fé, mas da força de Cristo, em quem você crê. A fé é um dom de Deus (Ef 2.8), e ele não apaga o pavio que ainda fumega (Is 42.3). Aquele que começou a boa obra em você vai completá-la (Fp 1.6). Nos dias em que você não consegue segurar Deus, ele segura você."], "yes": ["Continuar nos meios que Deus usa para fortalecer a fé, mesmo sem sentir nada: a Palavra, a oração, a Ceia, o culto com a igreja.", "Ler um Salmo de lamento por dia, como o 13, o 42 ou o 77, e orar com as palavras dele.", "Contar ao seu pastor sobre as suas dúvidas. Ele não vai se escandalizar."], "no": ["Pensar que sofrer é sinal de falta de fé. Jó, Davi e o próprio Jesus sofreram.", "Esconder as perguntas por medo. Leve-as a Deus; ele aguenta a sua honestidade."], "p": "Senhor, eu creio. Ajuda-me a vencer a minha incredulidade. Quando eu não conseguir te segurar, segura-me tu. Amém."}, {"id": "outras", "t": "Outras perdas", "v": ["Ainda assim eu exultarei no Senhor e me alegrarei no Deus da minha salvação.", "Habacuque 3.18"], "s": ["Um diagnóstico difícil. O emprego que acabou. Um sonho que não aconteceu. A infertilidade. A casa, a cidade ou o ministério que você precisou deixar. Uma amizade que se desfez. Tudo isso também é luto.", "Habacuque viu tudo faltar: a figueira sem flores, o campo sem colheita. E ainda assim escolheu se alegrar em Deus. Não porque a perda não doía, mas porque Deus continuava sendo dele.", "Não compare a sua dor com a de ninguém. Se pesa para você, pesa para Deus, e você pode trazê-la a ele."], "yes": ["Dar nome à perda, numa oração sincera.", "Contar a alguém da igreja o que você está atravessando."], "no": ["Dizer para si mesmo “não tenho direito de sofrer, tem gente pior”."], "p": "Senhor, eu perdi algo que era importante para mim. Tu és a minha porção. Ensina-me a esperar em ti. Amém."}];
+const SAFE=`<div class="safe" role="note"><h3>Primeiro, a sua segurança</h3><ul>
+<li>Perigo agora: ligue <strong>190</strong>.</li>
+<li>Violência contra a mulher: <strong>180</strong>, 24h, gratuito e sigiloso.</li>
+<li>Violência contra criança ou adolescente: <strong>100</strong>, ou o Conselho Tutelar.</li></ul></div>`;
+let lcur=0;
+const lossAud=document.createElement('audio');lossAud.controls=true;lossAud.preload='none';
+lossAud.setAttribute('aria-label','Ouvir este texto, na voz do Sandro');
+addEventListener('hashchange',()=>{if(!location.hash.startsWith('#perdas'))lossAud.pause()});
+function drawLoss(){
+  const id=location.hash.split('/')[1],k=LOSSES.findIndex(x=>x.id===id);
+  if(k>=0)lcur=k;
+  const L=LOSSES[lcur];
+  $('lsteps').innerHTML=LOSSES.map((x,i)=>`<button type="button" data-i="${i}" ${i===lcur?'aria-current="true"':''}><b>${i+1}</b>${esc(x.t)}</button>`).join('');
+  const li=a=>a.map(t=>`<div>${esc(t)}</div>`).join('');
+  $('loss').innerHTML=`<h2>${esc(L.t)}</h2><div class="listen" id="lossListen"><strong>Ouvir</strong></div>${L.safe?SAFE:''}
+  <blockquote><p>“${esc(L.v[0])}”</p><cite>${esc(L.v[1])}</cite></blockquote>${L.s.map(p=>`<p>${esc(p)}</p>`).join('')}
+  <h3>O que pode ajudar</h3><div class="tips yes">${li(L.yes)}</div>
+  <h3>Cuidado com</h3><div class="tips no">${li(L.no)}</div>
+  <div class="q"><strong>Ore comigo</strong><p style="margin:6px 0 0">${esc(L.p)}</p></div>
+  <p style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">${L.go?`<a class="btnl" href="${L.go[0]}">${esc(L.go[1])}</a>`:''}
+  <a class="btnl gh" href="#lamento">Escrever um lamento</a></p>`;
+  const src='audio/perdas/'+L.id+'.mp3';
+  if(lossAud.dataset.src!==src){lossAud.pause();lossAud.dataset.src=src;lossAud.src=src}
+  $('lossListen').appendChild(lossAud);
+}
+$('homeLoss').innerHTML=LOSSES.map(x=>`<a href="#perdas/${x.id}">${esc(x.t)}</a>`).join('');
+$('lsteps').onclick=e=>{const b=e.target.closest('button');if(!b)return;history.replaceState(null,'','#perdas/'+LOSSES[+b.dataset.i].id);drawLoss();if(innerWidth<760)$('loss').scrollIntoView({behavior:'smooth'})};
+addEventListener('hashchange',()=>{if(location.hash.startsWith('#perdas'))drawLoss()});
+drawLoss();
+
+/* ---------- trilha dos 30 dias ---------- */
+const DAYS=[{"t": "Respire. Deus está perto", "v": ["O Senhor está perto dos que têm o coração quebrantado e salva os de espírito abatido.", "Salmo 34.18"], "r": "Talvez tudo pareça irreal hoje. Não é preciso entender nada agora, nem reagir “do jeito certo”. A Palavra não diz que Deus se aproxima de quem está bem, mas de quem está quebrado. Ele está aí, neste exato momento.", "a": "Hoje, só o essencial: beba água, coma alguma coisa e descanse quando puder. Se uma onda de dor vier forte, toque no botão SOS e respire com ele.", "o": "Senhor, eu não sei o que sentir nem o que dizer. Fica perto de mim. Amém."}, {"t": "Você não precisa ser forte", "v": ["Jesus chorou.", "João 11.35"], "r": "Diante do túmulo de Lázaro, mesmo sabendo que o ressuscitaria, Jesus chorou. As lágrimas não são falta de fé. O Filho de Deus não teve vergonha delas, e você também não precisa ter.", "a": "Deixe as lágrimas virem, se vierem. E diga a uma pessoa de confiança, com sinceridade: “Não estou bem”.", "o": "Senhor Jesus, tu choraste também. Recebe as minhas lágrimas. Amém.", "link": ["#aprender", 0, "Assistir ao devocional “Jesus chorou”"]}, {"t": "Um dia de cada vez", "v": ["Portanto, não se preocupem com o amanhã, pois o amanhã trará as suas próprias preocupações. Basta a cada dia o seu próprio mal.", "Mateus 6.34"], "r": "Pensar em meses ou anos sem quem você ama pode ser esmagador. Jesus nos ensina a viver só o dia de hoje. A graça de Deus vem em porções diárias, como o maná no deserto: suficiente para hoje.", "a": "Pense só nas próximas horas. Escolha três coisas necessárias para hoje e deixe o resto para depois.", "o": "Pai, dá-me a graça só para hoje. O amanhã eu entrego a ti. Amém."}, {"t": "Cuidar do corpo também é fé", "v": ["O anjo do Senhor voltou, tocou nele e disse: “Levante-se e coma, pois a sua viagem será muito longa”.", "1 Reis 19.7"], "r": "Quando Elias chegou ao fim das forças, Deus não lhe deu um sermão. Deu comida e sono. O luto pesa também no corpo: cansaço, falta de apetite, noites ruins. Cuidar do corpo que Deus lhe deu é um ato de humildade, não de egoísmo.", "a": "Faça uma refeição de verdade, caminhe dez minutos ao ar livre e tente deitar mais cedo esta noite.", "o": "Senhor, cuida de mim por inteiro, corpo e alma. Dá-me descanso esta noite. Amém."}, {"t": "O Pastor que cuida", "v": ["O Senhor é o meu pastor; de nada terei falta.", "Salmo 23.1"], "r": "Davi escreveu este salmo conhecendo perigos e perdas. O Pastor não promete um caminho sem vales, mas promete ir junto: “Mesmo quando eu andar por um vale de trevas e morte, não temerei perigo algum, pois tu estás comigo”. Em Cristo, o bom Pastor que deu a vida pelas ovelhas, esse salmo é seu.", "a": "Leia o Salmo 23 inteiro, devagar, em voz alta se puder. Pare no versículo que mais tocar você e repita-o ao longo do dia.", "o": "Bom Pastor, conduz-me por este vale. Eu não consigo sozinho. Amém."}, {"t": "Deixe-se ser cuidado", "v": ["Levem os fardos pesados uns dos outros e, assim, cumpram a lei de Cristo.", "Gálatas 6.2"], "r": "Muitos de nós preferimos ajudar a ser ajudados. Mas Deus planejou que o seu povo carregasse os fardos juntos. Aceitar ajuda não é fraqueza: é deixar a igreja ser o que Cristo a chamou para ser.", "a": "Aceite uma ajuda hoje. Quando alguém perguntar “precisa de algo?”, responda com algo concreto: uma refeição, uma carona, companhia.", "o": "Pai, ensina-me a receber. Obrigado pelas pessoas que enviaste para cuidar de mim. Amém."}, {"t": "Quando não há palavras para orar", "v": ["Da mesma forma o Espírito nos ajuda em nossa fraqueza, pois não sabemos como orar, mas o próprio Espírito intercede por nós com gemidos inexprimíveis.", "Romanos 8.26"], "r": "Há dias em que a oração não sai. Isso não afasta você de Deus. O próprio Espírito Santo ora por você, com gemidos que não cabem em palavras. Um suspiro dirigido a Deus também é oração.", "a": "Se não conseguir orar mais do que isso, diga apenas: “Senhor, tem misericórdia de mim”. Repita quantas vezes precisar.", "o": "Senhor, tem misericórdia de mim. Amém."}, {"t": "Derrame o coração", "v": ["Confiem nele em todos os momentos, ó povo; derramem diante dele o coração, pois ele é o nosso refúgio.", "Salmo 62.8"], "r": "Deus não pede que você chegue arrumado. Ele convida a derramar o coração: a tristeza, a saudade, o medo, a confusão. Ele é refúgio justamente para quem chega assim.", "a": "Use a aba Orar e escreva um lamento com as quatro partes: voltar-se para Deus, contar o que pesa, pedir e confiar.", "o": "Senhor, aqui está o meu coração, do jeito que ele está. Amém.", "link": ["#lamento", -1, "Abrir o roteiro de lamento"]}, {"t": "Até quando?", "v": ["Até quando, Senhor? Para sempre te esquecerás de mim? Até quando esconderás de mim o teu rosto?", "Salmo 13.1"], "r": "Esta pergunta está na Bíblia. Deus mesmo deu ao seu povo palavras para reclamar a ele. O mesmo salmo termina dizendo: “Eu, porém, confio em teu amor”. O lamento é o caminho da dor até a confiança.", "a": "Assista ao devocional “Lamentar também é orar”.", "o": "Até quando, Senhor? Mesmo sem entender, eu escolho confiar no teu amor. Amém.", "link": ["#aprender", 1, "Assistir ao devocional 2"]}, {"t": "Nenhuma lágrima se perde", "v": ["Registra, tu mesmo, o meu lamento; recolhe as minhas lágrimas em teu odre; acaso não estão anotadas em teu livro?", "Salmo 56.8"], "r": "Talvez pareça que ninguém vê o quanto você chora. Deus vê. A imagem é de alguém que guarda cada lágrima com cuidado. Nenhuma delas é esquecida por ele.", "a": "Não esconda o choro de Deus. Hoje, quando as lágrimas vierem, diga: “Senhor, tu estás vendo”.", "o": "Pai, tu vês cada lágrima. Obrigado por não esqueceres a minha dor. Amém."}, {"t": "A alma abatida", "v": ["Por que você está assim tão triste, ó minha alma? Por que está assim tão perturbada dentro de mim? Ponha a sua esperança em Deus! Pois ainda o louvarei; ele é o meu Salvador e o meu Deus.", "Salmo 42.5"], "r": "O salmista conversa com a própria alma. Ele não nega a tristeza, mas a lembra de para onde olhar. Às vezes precisamos pregar a nós mesmos aquilo que ainda não sentimos.", "a": "Escolha uma verdade sobre Deus e repita-a para você mesmo hoje, em voz alta: “Ele é o meu Salvador e o meu Deus”.", "o": "Senhor, a minha alma está abatida. Ensina-me a esperar em ti. Amém."}, {"t": "Raiva e perguntas", "v": ["“Quando vocês ficarem irados, não pequem.” Apaguem a sua ira antes que o sol se ponha.", "Efésios 4.26"], "r": "A raiva aparece no luto com mais frequência do que se imagina: contra a doença, contra um médico, contra alguém da família, contra si mesmo e, às vezes, até contra Deus. Sentir não é pecado. O perigo é guardar a raiva até ela virar amargura.", "a": "Diga a Deus, com honestidade, o que tem deixado você com raiva. Se houver uma mágoa com alguém, converse sobre isso com o seu pastor.", "o": "Senhor, tu conheces a raiva que existe em mim. Não deixa que ela vire amargura. Amém."}, {"t": "E se eu tivesse...?", "v": ["Como um pai tem compaixão de seus filhos, assim o Senhor tem compaixão dos que o temem; pois ele sabe do que somos formados; lembra-se de que somos pó.", "Salmo 103.13-14"], "r": "“E se eu tivesse chegado antes? E se tivesse percebido?” Essas perguntas são comuns e doem muito. Deus conhece os seus limites: você não via o futuro. E se houver culpa real, em Cristo há perdão completo. Já não há condenação para os que estão nele (Rm 8.1).", "a": "Entregue cada “e se...” a Deus em oração, um por um. Se a culpa não sair do seu peito, procure o seu pastor e fale sobre isso.", "o": "Pai, tu sabes que eu sou pó. Tira de mim o peso que não é meu, e perdoa o que for meu. Amém."}, {"t": "Venha cansado", "v": ["Venham a mim, todos os que estão cansados e sobrecarregados, e eu lhes darei descanso.", "Mateus 11.28"], "r": "O luto cansa: o corpo, a mente e a fé. Jesus não diz “venham quando estiverem melhores”. Ele chama justamente os cansados. O descanso que ele oferece começa na sua própria presença.", "a": "Separe vinte minutos hoje para descansar sem culpa. Sem tela, se possível. Só silêncio diante de Deus.", "o": "Senhor Jesus, eu venho cansado. Dá-me o teu descanso. Amém."}, {"t": "Um homem de dores", "v": ["Foi desprezado e rejeitado pelos homens, um homem de dores e experimentado no sofrimento.", "Isaías 53.3"], "r": "Jesus não é um Salvador distante. Ele conheceu a dor por dentro: a traição, a solidão, a morte de um amigo, a cruz. Ele entende o que você sente, e é por isso que podemos chegar a ele com confiança (Hb 4.15-16).", "a": "Hoje, quando a dor apertar, lembre-se: “Jesus sabe o que é isto”.", "o": "Jesus, homem de dores, tu me entendes. Fica comigo na minha dor. Amém."}, {"t": "Deus não é indiferente", "v": ["O Senhor vê com pesar a morte de seus fiéis.", "Salmo 116.15"], "r": "A morte não é algo pequeno para Deus. Ele vê com pesar a morte dos seus. A morte é uma inimiga (1Co 15.26) e não fazia parte da boa criação. A sua tristeza não é exagero: ela concorda com o coração de Deus sobre a morte.", "a": "Se alguém disse que você deveria “aceitar logo”, lembre-se hoje de que até Deus vê a morte com pesar.", "o": "Senhor, obrigado porque a morte de quem eu amo também importa para ti. Amém."}, {"t": "Soberano e bom", "v": ["Sabemos que Deus age em todas as coisas para o bem daqueles que o amam, dos que foram chamados de acordo com o seu propósito.", "Romanos 8.28"], "r": "Este versículo não diz que a perda é boa. Diz que Deus age em todas as coisas, até nas que nos ferem, para o bem dos seus. A soberania de Deus não é uma resposta fria para calar o choro. É um lugar firme para descansar enquanto choramos.", "a": "Assista ao devocional “Soberano e bom”.", "o": "Pai, eu não entendo os teus caminhos, mas confio que és bom. Amém.", "link": ["#aprender", 2, "Assistir ao devocional 3"]}, {"t": "Nada pode nos separar", "v": ["Pois estou convencido de que nem morte nem vida, nem anjos nem demônios, nem o presente nem o futuro, nem quaisquer poderes, nem altura nem profundidade, nem qualquer outra coisa na criação será capaz de nos separar do amor de Deus que está em Cristo Jesus, nosso Senhor.", "Romanos 8.38-39"], "r": "A morte separou você de quem você ama, por um tempo. Mas há uma separação que a morte não consegue fazer: a dos que estão em Cristo e o amor de Deus. Nem a morte, nem o futuro que assusta, nada.", "a": "Leia o versículo de hoje devagar e, a cada “nem...”, pare e agradeça.", "o": "Senhor, obrigado porque nada pode me separar do teu amor em Cristo. Amém."}, {"t": "Onde está quem partiu", "v": ["Temos, pois, confiança e preferimos estar ausentes do corpo e habitar com o Senhor.", "2 Coríntios 5.8"], "r": "A Bíblia ensina que quem morre em Cristo vai imediatamente para a presença do Senhor, e o corpo descansa, esperando a ressurreição. Não vira anjo nem fica entre nós, e não buscamos falar com os mortos. Falamos com o Deus vivo. Se você não tem certeza da fé de quem partiu, entregue esse peso ao Juiz de toda a terra, que é justo e misericordioso (Gn 18.25).", "a": "Assista ao devocional “Onde está quem partiu”.", "o": "Senhor, guarda o meu coração nas perguntas que eu não sei responder. Amém.", "link": ["#aprender", 3, "Assistir ao devocional 4"]}, {"t": "Eu sou a ressurreição", "v": ["Disse-lhe Jesus: “Eu sou a ressurreição e a vida. Aquele que crê em mim, ainda que morra, viverá”.", "João 11.25"], "r": "Jesus disse isto a Marta, que estava de luto, antes de ressuscitar Lázaro. A esperança cristã não é uma ideia vaga de “lugar melhor”. É uma pessoa: Jesus, que venceu a morte e voltou do túmulo.", "a": "Responda hoje à pergunta que Jesus fez a Marta logo depois: “Você crê nisso?” (Jo 11.26).", "o": "Senhor Jesus, tu és a ressurreição e a vida. Eu creio; ajuda-me na minha falta de fé. Amém."}, {"t": "Onde está, ó morte?", "v": ["Onde está, ó morte, a sua vitória? Onde está, ó morte, o seu aguilhão?", "1 Coríntios 15.55"], "r": "Hoje a morte parece ter vencido. Mas Paulo fala dela como uma inimiga derrotada, que perdeu o veneno. Por causa da cruz e do túmulo vazio, a morte não tem a última palavra sobre os que estão em Cristo.", "a": "Leia 1 Coríntios 15.51-58. Anote a frase que mais der esperança a você.", "o": "Graças a ti, Deus, que nos dás a vitória por meio de Jesus Cristo. Amém."}, {"t": "Uma tristeza com esperança", "v": ["Irmãos, não queremos que vocês sejam ignorantes quanto aos que dormem, para que não se entristeçam como os outros que não têm esperança.", "1 Tessalonicenses 4.13"], "r": "Paulo não proíbe a tristeza. Ele dá a ela um horizonte. O cristão chora, mas chora olhando para a frente: para a volta de Cristo e o reencontro dos que morreram nele.", "a": "Assista ao devocional “Uma tristeza com esperança”.", "o": "Senhor, ensina-me a chorar com esperança. Amém.", "link": ["#aprender", 4, "Assistir ao devocional 5"]}, {"t": "Com os irmãos", "v": ["Alegrem-se com os que se alegram; chorem com os que choram.", "Romanos 12.15"], "r": "Voltar à igreja depois de uma perda pode ser difícil: as músicas, os abraços, os olhares. Mas Deus nos sustenta pelos meios simples: a Palavra, a oração, a Ceia e a comunhão dos irmãos. Você pode ir no seu ritmo, e sentar no fundo, se precisar.", "a": "Se puder, vá ao culto no próximo domingo. E conte ao seu pastor como você está de verdade.", "o": "Pai, obrigado pela tua igreja. Dá-me coragem de voltar e de deixar os irmãos chorarem comigo. Amém.", "link": ["#aprender", 5, "Assistir ao devocional 6"]}, {"t": "Lembrar com gratidão", "v": ["Agradeço a meu Deus toda vez que me lembro de vocês.", "Filipenses 1.3"], "r": "Lembrar dói, mas também pode ser um ato de louvor. A vida de quem você ama foi um presente de Deus. Agradecer ao Doador pelo presente que ele deu é diferente de falar com quem partiu: nossa gratidão sobe a Deus.", "a": "Escreva três coisas pelas quais você agradece a Deus na vida de quem partiu. Leia em voz alta como oração.", "o": "Pai, obrigado pela vida que me deste para amar. Recebe a minha gratidão, misturada com saudade. Amém."}, {"t": "As ondas da saudade", "v": ["Tempo de chorar e tempo de rir, tempo de prantear e tempo de dançar.", "Eclesiastes 3.4"], "r": "O luto vem em ondas. Uma música, um cheiro ou uma data podem trazer tudo de volta. Isso não é retrocesso: é amor. As datas especiais costumam trazer as maiores ondas, e vale se preparar para elas.", "a": "Anote as próximas datas difíceis (aniversário, festas de fim de ano, o dia da morte) e pense com quem gostaria de passar cada uma.", "o": "Senhor, tu conheces as datas que me doem. Quando elas chegarem, chega antes. Amém.", "link": ["#aprender", 6, "Assistir ao devocional 7"]}, {"t": "As preocupações práticas", "v": ["Não andem ansiosos por coisa alguma, mas em tudo, pela oração e súplicas, e com ação de graças, apresentem seus pedidos a Deus. E a paz de Deus, que excede todo o entendimento, guardará o coração e a mente de vocês em Cristo Jesus.", "Filipenses 4.6-7"], "r": "Junto com a dor vêm os papéis, as contas, as decisões sobre a casa e os pertences. Tudo isso pesa. Deus se importa também com as coisas práticas. Não é preciso resolver tudo agora, nem sozinho.", "a": "Liste as pendências práticas. Escolha uma só para esta semana e peça ajuda a alguém de confiança para as outras. Decisões grandes podem esperar.", "o": "Pai, eu te apresento cada pendência. Guarda o meu coração com a tua paz. Amém."}, {"t": "De onde me vem o socorro?", "v": ["Levanto os meus olhos para os montes e pergunto: De onde me vem o socorro? O meu socorro vem do Senhor, que fez os céus e a terra.", "Salmo 121.1-2"], "r": "Quando tudo ao redor parece instável, o salmista levanta os olhos. O socorro não vem das próprias forças nem de respostas prontas. Vem do Criador, que não cochila nem dorme, e guarda a sua vida.", "a": "Leia o Salmo 121 inteiro. Antes de dormir, lembre-se: “Aquele que me guarda não dorme”.", "o": "Senhor, o meu socorro vem de ti. Guarda a minha saída e a minha chegada. Amém."}, {"t": "Nunca o deixarei", "v": ["Nunca o deixarei, nunca o abandonarei.", "Hebreus 13.5"], "r": "O luto pode trazer uma solidão profunda, mesmo cercado de gente. A promessa de Deus é firme: ele nunca deixa os seus. Pessoas se afastam e a saudade fica, mas ele permanece.", "a": "Escreva esta promessa num papel e deixe-a onde você a veja todos os dias.", "o": "Senhor, obrigado porque tu nunca me deixas. Amém."}, {"t": "Toda lágrima", "v": ["Ele enxugará dos seus olhos toda lágrima. Não haverá mais morte, nem tristeza, nem choro, nem dor, pois a antiga ordem já passou.", "Apocalipse 21.4"], "r": "Esta é a última palavra sobre o seu choro. Um dia, o próprio Deus enxugará cada lágrima. A morte, que hoje parece tão forte, deixará de existir. Até lá choramos, mas não sem esperança.", "a": "Pense em como seria esse dia. Agradeça a Deus porque o seu choro tem fim marcado.", "o": "Vem, Senhor Jesus. Até lá, sustenta-me. Amém."}, {"t": "Consolados para consolar", "v": ["Ele nos consola em todas as nossas tribulações, para que, com a consolação que recebemos de Deus, possamos consolar os que estão passando por tribulações.", "2 Coríntios 1.4"], "r": "Você chegou ao fim destes 30 dias, mas o luto não termina aqui, e está tudo bem. Ele vai mudando com o tempo. Um dia, talvez, a sua história sirva de abraço para outra pessoa que chora. Continue caminhando com Deus, com a igreja e, se precisar, com ajuda profissional.", "a": "Assista ao último devocional. E se, depois de alguns meses, a tristeza ainda impedir você de dormir, comer ou trabalhar, procure também um médico.", "o": "Pai de misericórdias, obrigado por me consolar até aqui. Continua comigo nos próximos dias. Amém.", "link": ["#aprender", 7, "Assistir ao devocional 8"]}];
+const WEEKS=[[1,'Semana 1 · Os primeiros dias'],[8,'Semana 2 · Lamentar com honestidade'],[15,'Semana 3 · Verdades firmes'],[22,'Semana 4 · Caminhar com esperança']];
+let dcur=null,ddrawn='';
+const dayAud=document.createElement('audio');dayAud.controls=true;dayAud.preload='none';
+dayAud.setAttribute('aria-label','Ouvir a leitura do dia, na voz do Sandro');
+addEventListener('hashchange',()=>dayAud.pause());
+const dayDone=()=>new Set(entries.filter(e=>e.type==='day').map(e=>e.n));
+const trStart=()=>entries.find(e=>e.id==='t-start');
+function dayToday(){const s=trStart();if(!s)return 0;const n=Math.floor((new Date(today()+'T12:00')-new Date(s.day+'T12:00'))/864e5)+1;return Math.max(1,Math.min(30,n))}
+function drawTrail(){
+  const d=dayDone(),td=dayToday();
+  if(dcur===null)dcur=td?td-1:0;
+  $('trTxt').textContent=td?`Hoje é o dia ${td} · ${d.size} de 30 concluídos`:`${d.size} de 30 dias concluídos`;
+  $('trBar').style.width=(d.size/30*100)+'%';
+  $('days').innerHTML=DAYS.map((x,i)=>{const w=WEEKS.find(w=>w[0]===i+1);
+    return (w?`<div class="wk">${w[1]}</div>`:'')+`<button type="button" data-i="${i}" class="${d.has(i)?'done':''} ${td===i+1?'today':''}" ${i===dcur?'aria-current="true"':''} aria-label="Dia ${i+1}: ${esc(x.t)}${d.has(i)?', concluído':''}">${d.has(i)?'✓':i+1}</button>`}).join('');
+  $('trStartBox').innerHTML=trStart()?`<span class="muted" style="font-size:14px">Você começou em ${esc(fmt(new Date(trStart().day+'T12:00')))}. <button type="button" class="ghost" id="trReset" style="min-height:36px;padding:4px 12px;font-size:14px">Recomeçar a contagem</button></span>`
+    :`<button type="button" id="trBegin">Começar hoje</button><br><span class="muted" style="font-size:14px">O app vai mostrar qual é o dia de hoje na trilha.</span>`;
+  drawDay();
+}
+function drawDay(){
+  const i=dcur,x=DAYS[i],done=dayDone().has(i),key=i+':'+done;
+  if(key===ddrawn)return;ddrawn=key;
+  const wk=[...WEEKS].reverse().find(w=>w[0]<=i+1)[1];
+  $('day').innerHTML=`<p class="muted" style="margin:0 0 4px">Dia ${i+1} de 30 · ${esc(wk.split(' · ')[1])}</p><h2>${esc(x.t)}</h2>
+  <div class="listen" id="dayListen"><strong>Ouvir o dia</strong></div>
+  <blockquote><p>“${esc(x.v[0])}”</p><cite>${esc(x.v[1])}</cite></blockquote>
+  <p>${esc(x.r)}</p>
+  <div class="step"><strong>Passo de hoje</strong><p style="margin:6px 0 0">${esc(x.a)}</p>${x.link?`<p style="margin:10px 0 0"><a href="${x.link[0]}" data-lesson="${x.link[1]}">${esc(x.link[2])}</a></p>`:''}</div>
+  <p class="pray"><strong style="font-style:normal">Ore comigo.</strong> ${esc(x.o)}</p>
+  <p style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+   <button type="button" id="dayDone" ${done?'class="ghost"':''}>${done?'Dia concluído ✓':'Concluir o dia'}</button>
+   ${i<29?'<button type="button" class="ghost" id="dayNext">Próximo dia</button>':''}</p>`;
+  const src='audio/trilha/dia'+String(i+1).padStart(2,'0')+'.mp3';
+  if(dayAud.dataset.src!==src){dayAud.pause();dayAud.dataset.src=src;dayAud.src=src}
+  $('dayListen').appendChild(dayAud);
+}
+$('days').onclick=e=>{const b=e.target.closest('button[data-i]');if(!b)return;dcur=+b.dataset.i;drawTrail();if(innerWidth<760)$('day').scrollIntoView({behavior:'smooth'})};
+$('trStartBox').onclick=e=>{
+  if(e.target.id==='trBegin'){put({id:'t-start',type:'trail',day:today(),at:Date.now()});dcur=0}
+  if(e.target.id==='trReset'&&confirm('Recomeçar a contagem a partir de hoje? Os dias que você já concluiu continuam marcados.')){put({id:'t-start',type:'trail',day:today(),at:Date.now()});dcur=0}
+};
+$('day').onclick=e=>{
+  if(e.target.id==='dayDone'){const id='d-'+dcur;if(dayDone().has(dcur))del(id);else put({id,type:'day',n:dcur,at:Date.now()})}
+  if(e.target.id==='dayNext'){dcur++;drawTrail();$('day').scrollIntoView({behavior:'smooth'})}
+  const a=e.target.closest('a[data-lesson]');if(a&&+a.dataset.lesson>=0){cur=+a.dataset.lesson;drawSteps();drawLesson()}
+};
+
+/* ---------- lamento ---------- */
+const LAM=[['l1','Senhor'],['l2','O que pesa'],['l3','O que eu peço'],['l4','Ainda assim, eu confio']];
+$('lamForm').onsubmit=e=>{
+  e.preventDefault();
+  const p={};LAM.forEach(([k])=>p[k]=$(k).value.trim());
+  if(!Object.values(p).some(Boolean)){$('lamMsg').textContent='Escreva ao menos uma parte.';return}
+  put({id:'o-'+Date.now(),type:'lament',...p,at:Date.now()});
+  LAM.forEach(([k])=>$(k).value='');$('lamMsg').textContent='Oração guardada.';
+};
+$('lams').onclick=e=>{const b=e.target.closest('button[data-del]');if(!b)return;
+  if(b.dataset.sure)del(b.dataset.del);else{b.dataset.sure=1;b.textContent='Confirmar apagar'}};
+
+/* ---------- Salmo 23 ---------- */
+
+
+/* ---------- desenho ---------- */
+function render(){
+  const moods=entries.filter(e=>e.type==='mood').sort((a,b)=>a.day<b.day?-1:1).slice(-14);
+  $('bars').hidden=!moods.length;
+  $('bars').innerHTML=moods.map(m=>{const d=new Date(m.day+'T12:00');
+    return `<div title="${esc(MOODS[m.v-1]?.[0]||'')}"><span style="height:${m.v*20}%"></span>${d.getDate()}/${d.getMonth()+1}</div>`}).join('');
+  $('histTxt').textContent=moods.length?'Barras mais altas são dias mais leves. Os dias difíceis também fazem parte.':'Seus registros aparecem aqui.';
+  const ls=entries.filter(e=>e.type==='lament').sort((a,b)=>b.at-a.at);
+  $('noLam').hidden=!!ls.length;
+  $('lams').innerHTML=ls.map(o=>`<article class="entry"><div class="meta"><span>${esc(fmt(o.at))}</span><button type="button" data-del="${esc(o.id)}">Apagar</button></div><dl>${LAM.filter(([k])=>o[k]).map(([k,t])=>`<dt>${t}</dt><dd>${esc(o[k])}</dd>`).join('')}</dl></article>`).join('');
+  drawSteps();drawLesson();drawTrail();
+}
+addEventListener('claude:export',e=>e.detail.setRows('#lams',entries.filter(x=>x.type==='lament').map(o=>({Data:fmt(o.at),Senhor:o.l1||'','O que pesa':o.l2||'','O que eu peço':o.l3||'','Eu confio':o.l4||''}))));
+
+/* ---------- SOS ---------- */
+const SEQ=[
+{a:'audio/1-acolher.mp3',d:40,t:'Você não precisa entender nada agora. Não precisa ser forte, nem encontrar as palavras certas. Apenas fique.\nSe puder, sente-se. Apoie os pés no chão e deixe os ombros descansarem.\nJesus Cristo, o homem de dores, não olha para a sua dor de longe. Ele entrou nela. Ele está aqui. (Is 53.3)'},
+{b:2},
+{a:'audio/2-sentir.mp3',d:32,t:'Não tenha medo do que você sente. A sua dor não assusta Deus.\nDiante do túmulo do seu amigo, Jesus chorou (Jo 11.35). Não temos um Salvador que não possa compadecer-se das nossas fraquezas (Hb 4.15).\nVocê pode chorar na presença dele. Ele não vai embora.'},
+{b:2},
+{a:'audio/3-organizar.mp3',d:45,t:'Vamos cuidar do coração:\n1. Entregue a ele o que sente: “Senhor, está doendo. Eu não entendo.”\n2. Você não precisa carregar o amanhã. Cristo carrega você hoje. Pense só na próxima hora.\n3. Deixe-se ser cuidado: chame alguém da família, um amigo, o seu pastor.'},
+{b:2},
+{a:'audio/4-orar.mp3',d:50,t:'Nada, nem mesmo a morte, poderá separar você do amor de Deus que está em Cristo Jesus (Rm 8.38-39).\n\nSenhor Jesus, tu conheces esta dor melhor do que eu. Fica comigo agora. Segura o meu coração quando eu não consigo segurá-lo. Dá-me fôlego para a próxima hora, e coloca pessoas perto de mim. Eu descanso em ti. Amém.'}];
+const PH=[['Inspire…',4000,true,'audio/inspire.mp3'],['Segure…',2000,true,'audio/segure.mp3'],['Solte devagar…',6000,false,'audio/solte.mp3']];
+const au=new Audio();au.preload='auto';
+const bg=new Audio('audio/fundo.mp3');bg.loop=true;bg.volume=.22;
+function bgFade(to,ms=1500){const from=bg.volume,t0=performance.now();(function f(n){const k=Math.min(1,(n-t0)/ms);bg.volume=from+(to-from)*k;if(k<1)requestAnimationFrame(f);else if(to===0)bg.pause()})(t0)}
+let si=0,ph=0,cyc=0,tm=null,paused=false,lastFocus=null;
+const ov=$('ov'),orb=$('sorb');
+$('pdots').innerHTML=SEQ.map(()=>'<i></i>').join('');
+function dots(){[...$('pdots').children].forEach((d,k)=>d.classList.toggle('on',k<=si))}
+function play(src){au.src=src;return au.play()}
+function run(){
+  clearTimeout(tm);dots();
+  const s=SEQ[si];if(!s){finish();return}
+  if(s.a){
+    $('cap').textContent=s.t;orb.style.transitionDuration='3s';orb.classList.remove('big');
+    au.onended=()=>{si++;run()};
+    play(s.a).catch(()=>{au.onended=null;tm=setTimeout(()=>{si++;run()},s.d*1000)});
+  }else{ph=0;cyc=0;bstep()}
+}
+function bstep(){
+  const [t,ms,big,a]=PH[ph];au.onended=null;
+  $('cap').textContent=t+'\n'+'Respiração '+(cyc+1)+' de '+SEQ[si].b;
+  orb.style.transitionDuration=(ph===1?0.3:ms/1000)+'s';orb.classList.toggle('big',big);
+  play(a).catch(()=>{});
+  tm=setTimeout(()=>{ph++;if(ph===3){ph=0;cyc++;if(cyc>=SEQ[si].b){si++;run();return}}bstep()},ms);
+}
+function finish(){
+  clearTimeout(tm);au.pause();orb.classList.remove('big');
+  $('cap').textContent='Você pode voltar aqui sempre que precisar. Agora, um passo de cada vez:';
+  bgFade(0,6000);
+  $('after').hidden=false;$('ovP').textContent='Ouvir de novo';$('ovS').hidden=true;si=SEQ.length;
+}
+function openSOS(){
+  lastFocus=document.activeElement;ov.hidden=false;document.body.style.overflow='hidden';
+  si=0;paused=false;$('after').hidden=true;$('ovS').hidden=false;$('ovP').textContent='Pausar';
+  bg.currentTime=0;bg.volume=0;bg.play().then(()=>bgFade(.22)).catch(()=>{});
+  run();$('ovX').focus();
+}
+function closeSOS(){clearTimeout(tm);au.pause();bg.pause();au.onended=null;ov.hidden=true;document.body.style.overflow='';lastFocus?.focus?.()}
+$('sosTop').onclick=openSOS;$('sosHome').onclick=openSOS;$('ovX').onclick=closeSOS;
+ov.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeSOS()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)closeSOS()});
+$('ovP').onclick=()=>{
+  if(si>=SEQ.length){openSOS();return}
+  if(!paused){paused=true;clearTimeout(tm);au.pause();bg.pause();$('ovP').textContent='Continuar'}
+  else{paused=false;$('ovP').textContent='Pausar';bg.play().catch(()=>{});if(SEQ[si].a){au.play().catch(()=>{si++;run()})}else bstep()}
+};
+$('ovS').onclick=()=>{clearTimeout(tm);au.pause();paused=false;$('ovP').textContent='Pausar';si++;run()};
+
+route();render();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#moodNote,#l1,#l2,#l3,#l4').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script>
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+</script>
+</body>
+</html>
