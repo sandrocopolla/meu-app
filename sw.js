@@ -1,6 +1,6 @@
 // Entre Lágrimas: funciona sem internet depois da primeira visita.
 // Ao mudar algo no app, aumente a versão abaixo para os aparelhos baixarem a nova.
-const V = 'el-v8';
+const V = 'el-v9';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest',
   'fonts/fraunces.woff2', 'fonts/nunito-sans.woff2',
