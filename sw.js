@@ -1,10 +1,9 @@
 // Entre Lágrimas: funciona sem internet depois da primeira visita.
 // Ao mudar algo no app, aumente a versão abaixo para os aparelhos baixarem a nova.
 const V = 'el-v13';
-// Vídeos, áudios, imagens e Bíblia: não muda com a versão, para ninguém ter de baixar tudo de novo.
+// Vídeos, áudios, imagens: não muda com a versão, para ninguém ter de baixar tudo de novo.
 // Se trocar o conteúdo de um desses arquivos, dê a ele um nome novo.
 const M = 'el-midia-1';
-const BIBLIA = 'gn ex lv nm dt js jz rt 1sm 2sm 1rs 2rs 1cr 2cr ed ne et jo sl pv ec ct is jr lm ez dn os jl am ob jn mq na hc sf ag zc ml mt mc lc joao at rm 1co 2co gl ef fp cl 1ts 2ts 1tm 2tm tt fm hb tg 1pe 2pe 1jo 2jo 3jo jd ap'.split(' ').map(b => 'biblia/' + b + '.json');
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest',
   'fonts/fraunces.woff2', 'fonts/nunito-sans.woff2', 'fonts/literata.woff2',
@@ -16,8 +15,6 @@ const SHELL = [
 ];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
-  // a Bíblia vem junto; se algum livro falhar, ele é guardado quando a pessoa abrir
-  e.waitUntil(caches.open(M).then(c => Promise.allSettled(BIBLIA.map(async b => { if (!await c.match(b)) await c.add(b); }))));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k !== M).map(k => caches.delete(k)))).then(() => self.clients.claim()));
@@ -36,7 +33,7 @@ self.addEventListener('fetch', e => {
       .catch(() => caches.match('index.html')));
     return;
   }
-  if (u.pathname.includes('/audio/') || u.pathname.includes('/biblia/') || /\.(jpg|png|woff2)$/.test(u.pathname)) {
+  if (u.pathname.includes('/audio/') || /\.(jpg|png|woff2)$/.test(u.pathname)) {
     // áudios e imagens: guarda depois do primeiro uso
     e.respondWith(caches.match(r).then(hit => hit || fetch(r).then(res => {
       if (res.ok && res.status === 200) { const c = res.clone(); caches.open(M).then(x => x.put(r, c)); }
