@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Entre Lágrimas</title>
 <link rel="artifact-thumbnail" href="thumb.jpg">
-<meta name="claude:search" content="Entre Lágrimas é um espaço cristão para acolher quem está de luto, por morte ou por qualquer outra perda (separação, traição, abandono, violência), e ensinar sobre o luto à luz da Bíblia. Tem um botão Impacto com áudio guiado de respiração para o momento da notícia. A pessoa assiste a oito devocionais em vídeo com narração e legendas, ora com um roteiro de lamento inspirado nos Salmos, segue uma trilha diária para os primeiros 30 dias, lê palavras de acolhimento para cada tipo de perda e encontra contatos de ajuda. Visual de amanhecer sobre colinas, em tons de rosa, dourado e oliva; parecido com um devocional ou estudo bíblico guiado.">
+<meta name="claude:search" content="Entre Lágrimas é um espaço cristão para acolher quem está de luto, por morte ou por qualquer outra perda (separação, traição, abandono, violência), e ensinar sobre o luto à luz da Bíblia. Tem um botão Impacto com áudio guiado de respiração para o momento da notícia. A pessoa acompanha vinte devocionais em vídeo e áudio, escreve num diário, ora com um roteiro de lamento inspirado nos Salmos, segue uma trilha diária para os primeiros 30 dias, lê palavras de acolhimento para cada tipo de perda, tem um modo noite para dormir e encontra contatos de ajuda. Visual de amanhecer sobre colinas, em tons de rosa, dourado e oliva; parecido com um devocional ou estudo bíblico guiado.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2e3a22">
 <meta name="description" content="Um espaço cristão para acolher quem chora: luto, separação, traição, abandono, solidão e outras perdas.">
@@ -73,6 +73,7 @@ label{font-weight:700;display:block;margin:14px 0 6px}
 .path{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;align-items:start}
 @media(max-width:760px){.path{grid-template-columns:minmax(0,1fr)}}
 .steps{display:grid;gap:8px}
+.steps .wk{font-size:13px;font-weight:700;color:var(--soft);margin-top:8px}
 .steps button{display:flex;gap:12px;align-items:center;text-align:left;background:var(--card);color:var(--ink);border-radius:16px;padding:12px 14px;font-weight:600}
 .steps button b{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:2px solid var(--line);font-size:14px}
 .steps button.done b{background:var(--ol);border-color:var(--ol);color:var(--bg)}
@@ -167,8 +168,8 @@ footer{padding:24px max(5vw,16px);color:var(--soft);font-size:14px;text-align:ce
 .safe h3{margin:0 0 8px;color:#fff}.safe a{color:#fff}
 .safe ul{margin:0;padding-left:20px}.safe li{margin:4px 0}
 .loss h3{margin-top:20px}
-.loss .listen{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 14px;padding:10px 14px;border-radius:16px;background:var(--olbg)}
-.loss .listen strong{font-size:.95rem}.loss .listen audio{flex:1;min-width:220px;height:40px}
+.loss .listen,.lesson .listen{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 14px;padding:10px 14px;border-radius:16px;background:var(--olbg)}
+.loss .listen strong,.lesson .listen strong{font-size:.95rem}.loss .listen audio,.lesson .listen audio{flex:1;min-width:220px;height:40px}
 .btnl{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border-radius:99px;font-weight:700;text-decoration:none;background:var(--ol);color:var(--bg)}
 .btnl.gh{background:transparent;color:var(--ink);border:2px solid var(--line)}
 </style>
@@ -265,7 +266,7 @@ footer{padding:24px max(5vw,16px);color:var(--soft);font-size:14px;text-align:ce
 <section class="view" id="v-aprender">
   <div class="band"><div class="wrap">
     <h1>Devocionais para o coração enlutado</h1>
-    <p>Oito momentos curtos com a Palavra, para ver com calma, quando você puder. Não é uma aula: é um lugar para ser acolhido e lembrar quem Deus é. Cada um termina com uma oração e uma pergunta para levar no coração. Foram escritos pensando em quem perdeu alguém pela morte, mas muito do que dizem consola em qualquer perda. Para separação, traição, abandono ou violência, veja também <a href="#perdas">Suas lágrimas</a>.</p>
+    <p>Vinte momentos curtos com a Palavra, oito em vídeo e doze em áudio, para ver ou ouvir com calma, quando você puder. Não é uma aula: é um lugar para ser acolhido e lembrar quem Deus é. Cada um termina com uma oração e uma pergunta para levar no coração. Alguns falam da morte de alguém querido; muitos consolam em qualquer perda. Para separação, traição, abandono ou violência, veja também <a href="#perdas">Suas lágrimas</a>.</p>
     <div class="path">
       <div>
         <div class="muted" id="progTxt"></div>
@@ -590,12 +591,50 @@ s:["Às vezes você está bem, e de repente uma música, um cheiro, uma data… 
 q:"Qual é a próxima data difícil para você, e com quem gostaria de passá-la?"},
 {t:"Consolados para consolar",video:'video/devocional-8.mp4',poster:'video/devocional-8.jpg',m:'1min19',v:["Ele nos consola em todas as nossas tribulações, para que, com a consolação que recebemos de Deus, possamos consolar os que estão passando por tribulações.", "2 Coríntios 1.4"],
 s:["Talvez você ainda esteja no meio do vale. Então ouça isto só como uma semente, para mais tarde. Um dia, a sua dor poderá se tornar um abraço para outra pessoa.", "Paulo escreveu que Deus nos consola em todas as nossas tribulações, para que, com a consolação que recebemos dele, possamos consolar os que estão sofrendo. O consolo de Deus não termina em nós. Ele passa por nós.", "Quem já atravessou o luto sabe o que ajuda: estar presente, falar pouco, orar junto, levar uma refeição, lembrar da pessoa meses depois, quando todos já esqueceram. Os amigos de Jó acertaram nos primeiros sete dias, em silêncio. Erraram quando começaram a explicar.", "Jesus é o grande consolador. Ele não nos explicou a dor de longe. Ele veio, ficou, e carregou o nosso sofrimento. Quando consolamos alguém, somos apenas pequenas mãos dele.", "Pai de misericórdias, obrigado por me consolar. No teu tempo, usa a minha história para acolher outros que choram. Faz de mim um lugar de descanso para alguém. Amém."],
-q:"Há alguém perto de você que também está de luto, e precisa da sua presença?"}];
+q:"Há alguém perto de você que também está de luto, e precisa da sua presença?"},
+// em áudio
+{t:"O Deus que me vê",audio:'audio/devocional/09.mp3',m:'56 segundos',v:["Este foi o nome que ela deu ao Senhor, que lhe havia falado: “Tu és o Deus que me vê”.", "Gênesis 16.13"],
+s:["Há dores que ninguém percebe. Você sorri, responde que está tudo bem, e volta para casa carregando um peso que ninguém viu.", "Hagar conheceu essa solidão. Maltratada, grávida e sozinha, ela fugiu para o deserto. Não estava procurando Deus. Mas o Senhor a encontrou junto a uma fonte, chamou-a pelo nome e ouviu a sua aflição.", "Foi ali que ela disse: “Tu és o Deus que me vê.” O deserto ainda era deserto. Mas ela já não estava sozinha nele.", "Em Jesus, Deus chegou ainda mais perto. Ele parou por quem a multidão ignorava. Ele vê o que você esconde, e não se afasta. Hoje, você não precisa explicar nada. Ele já sabe.", "Senhor, tu me vês. Vês o que eu não consigo contar a ninguém. Encontra-me neste deserto e fica comigo. Amém."],
+q:"O que você gostaria que alguém visse na sua dor, e ainda não viu?"},
+{t:"Quando o corpo também sofre",audio:'audio/devocional/10.mp3',m:'1min06',v:["O anjo do Senhor voltou, tocou nele e disse: “Levante-se e coma, pois a sua viagem será muito longa”.", "1 Reis 19.7"],
+s:["O luto não mora só no coração. Ele aparece no cansaço que não passa, na comida sem gosto, na noite mal dormida. Talvez o seu corpo esteja pedindo cuidado.", "Elias chegou ao fim das suas forças. Deitou-se debaixo de uma árvore e disse a Deus que não aguentava mais. E Deus não respondeu com uma bronca. Mandou um anjo com pão e água. Deixou que ele dormisse. E depois o alimentou de novo.", "Antes de falar com Elias, Deus cuidou do corpo de Elias. Ele sabe do que somos feitos. Comer, descansar e aceitar ajuda também é receber a bondade dele.", "O próprio Filho de Deus teve um corpo que sentiu fome e cansaço. Ele não despreza a sua fraqueza. Por hoje, talvez o passo de fé seja simples: um copo de água, uma refeição, um pouco de descanso.", "Pai, o meu corpo está cansado de sofrer. Dá-me o pão de hoje e o descanso de hoje. Ensina-me a receber o teu cuidado. Amém."],
+q:"Que cuidado simples o seu corpo está pedindo hoje?"},
+{t:"O peso dos “e se...”",audio:'audio/devocional/11.mp3',m:'59 segundos',v:["Como um pai tem compaixão de seus filhos, assim o Senhor tem compaixão dos que o temem; pois ele sabe do que somos formados; lembra-se de que somos pó.", "Salmo 103.13-14"],
+s:["E se eu tivesse chegado antes? E se eu tivesse falado diferente? E se eu tivesse percebido? A mente volta à mesma cena, muitas vezes, tentando mudar o final.", "Esses pensamentos costumam nascer do amor. Mas eles cobram de você algo que só Deus tem: saber tudo e poder tudo. Você não via o que hoje consegue ver.", "A Bíblia diz que o Senhor se lembra de que somos pó. Ele conhece os seus limites, e olha para eles com compaixão de pai.", "E se houver uma culpa verdadeira, há também um lugar para levá-la. Na cruz, Jesus carregou o pecado de quem confia nele. Você pode confessar, ser perdoado e parar de se castigar. O castigo já foi levado por outro.", "Pai, eu te entrego cada “e se”. O que foi limite, acolhe. O que foi pecado, perdoa, por causa de Jesus. Dá descanso à minha consciência. Amém."],
+q:"Qual “e se...” você precisa entregar a Deus hoje?"},
+{t:"A raiva que ninguém conta",audio:'audio/devocional/12.mp3',m:'1min05',v:["Confiem nele em todos os momentos, ó povo; derramem diante dele o coração, pois ele é o nosso refúgio.", "Salmo 62.8"],
+s:["Pouca gente fala disso, mas o luto também pode trazer raiva. Raiva da doença, das pessoas, de si mesmo. Às vezes, até de Deus. E, logo depois, vem a culpa por sentir assim.", "O salmo não diz: arrume o coração e depois venha. Diz: derramem o coração. Tudo o que está dentro, do jeito que está. Os salmistas levaram a Deus até as palavras mais duras.", "A raiva guardada em silêncio vai se tornando amargura. A raiva levada a Deus encontra um refúgio, e ali pode, aos poucos, virar choro, e depois descanso.", "Deus não se assusta com você. Jesus se indignou diante do mal, e nunca pecou. Ele sabe separar a sua dor do seu pecado, e cuida dos dois com verdade e misericórdia.", "Senhor, tu sabes que há raiva em mim. Eu não quero escondê-la nem ser dominado por ela. Recebe o meu coração e guarda-me da amargura. Amém."],
+q:"O que tem deixado você com raiva, e que ainda não foi dito a Deus?"},
+{t:"Ferido por quem estava perto",audio:'audio/devocional/13.mp3',m:'1min03',v:["Se um inimigo me insultasse, eu poderia suportar; […] mas logo você, meu colega, meu companheiro, meu amigo chegado.", "Salmo 55.12-13"],
+s:["Há uma dor que vem justamente de quem deveria proteger. Quem conhecia a sua casa, a sua história, os seus medos. E, por isso, dói num lugar mais fundo.", "Davi conheceu essa ferida. Ele escreveu que, se fosse um inimigo, poderia suportar. Mas era um amigo chegado. A Bíblia não diminui a traição. Ela dá nome a ela.", "Jesus também passou por isso. Foi entregue por alguém que comia à sua mesa, e abandonado pelos amigos na pior noite. Quando você ora sobre a traição, ora a alguém que a conhece por dentro.", "Entregar a justiça a Deus não é dizer que não foi nada. O perdão pode ser um caminho longo, e não obriga você a voltar para uma situação de perigo. Procure ajuda, e caminhe um passo de cada vez.", "Senhor Jesus, tu sabes o que é ser traído. Cuida desta ferida. Guarda-me do ódio, e põe perto de mim pessoas em quem eu possa confiar. Amém."],
+q:"O que essa ferida levou de você, e o que você quer pedir a Deus?"},
+{t:"O Pai que acolhe",audio:'audio/devocional/14.mp3',m:'1min01',v:["Ainda que me abandonem pai e mãe, o Senhor me acolherá.", "Salmo 27.10"],
+s:["Quando alguém vai embora, uma pergunta costuma ficar: será que o problema sou eu? O abandono tem esse jeito cruel de falar sobre o nosso valor.", "O salmista imagina a perda mais profunda: ser deixado por pai e mãe. Ele não finge que isso não doeria. Mas afirma algo mais firme do que a dor: “o Senhor me acolherá.”", "Quem decide o seu valor não é quem partiu. Você foi criado à imagem de Deus. E todo aquele que recebe a Cristo é recebido na família do Pai, não por merecer, mas por graça.", "Na cruz, Jesus foi desamparado para que os seus nunca fossem. Por isso, quem está nele pode ter uma certeza: há uma porta que não vai se fechar, e um Pai que não vai embora.", "Pai, eu tenho medo de ser deixado outra vez. Acolhe-me em Cristo. Ensina o meu coração a morar no teu amor, que não vai embora. Amém."],
+q:"Que mentira o abandono contou sobre você? O que Deus diz?"},
+{t:"Só o dia de hoje",audio:'audio/devocional/15.mp3',m:'1min01',v:["Portanto, não se preocupem com o amanhã, pois o amanhã trará as suas próprias preocupações. Basta a cada dia o seu próprio mal.", "Mateus 6.34"],
+s:["Às vezes, o que mais pesa não é o dia de hoje. É imaginar todos os outros que vêm depois. Como vai ser o mês que vem? E o próximo ano?", "Jesus não disse que o amanhã seria fácil. Ele disse que o amanhã não precisa ser carregado hoje. Basta a cada dia o seu próprio mal. É uma palavra honesta: o dia tem o seu mal. Mas tem também a sua graça.", "No deserto, Deus deu o maná uma porção por dia. Quem tentava guardar para depois via estragar. O povo aprendeu a acordar e encontrar, de novo, o cuidado de Deus.", "Você não recebeu hoje a força para o ano inteiro. Recebeu a força para hoje. E o Pai que cuidou de você até aqui já está no amanhã que você teme.", "Pai, o futuro me assusta. Ajuda-me a viver só este dia. Dá-me o pão de hoje, a força de hoje, e descanso para esta noite. Amém."],
+q:"Que preocupação de amanhã você pode deixar com Deus, só por hoje?"},
+{t:"Quando faltam as palavras",audio:'audio/devocional/16.mp3',m:'1min02',v:["Da mesma forma o Espírito nos ajuda em nossa fraqueza, pois não sabemos como orar, mas o próprio Espírito intercede por nós com gemidos inexprimíveis.", "Romanos 8.26"],
+s:["Talvez você tenha parado de orar. Não por falta de vontade, mas porque as palavras acabaram. Você se ajoelha, ou se deita, e só vem o silêncio.", "Paulo não escreve como quem dá uma bronca. Ele se inclui: “não sabemos como orar.” Até um apóstolo conhecia essa fraqueza. E é justamente ali, na fraqueza, que o Espírito nos ajuda.", "Pense nisto: quando você só consegue suspirar, o próprio Espírito intercede por você. E a Bíblia diz ainda que Cristo, à direita do Pai, também intercede pelos seus. A sua oração não depende da força da sua voz.", "Por isso, o silêncio diante de Deus não é uma oração que falhou. Fique ali. Um suspiro serve. Uma lágrima serve. Se quiser, empreste as palavras de um salmo.", "Espírito Santo, eu não sei o que dizer. Ora por mim. Pai, ouve o que eu não consigo falar. Em nome de Jesus. Amém."],
+q:"Se a sua oração de hoje fosse uma só palavra, qual seria?"},
+{t:"Fé pequena, Salvador grande",audio:'audio/devocional/17.mp3',m:'59 segundos',v:["Creio, ajude-me a vencer a minha incredulidade!", "Marcos 9.24"],
+s:["A perda pode abalar coisas que pareciam firmes. Você ainda crê, mas agora com perguntas. E talvez tenha vergonha de contar isso a alguém.", "Um pai desesperado levou o filho a Jesus. Ele queria crer, mas estava cansado de sofrer. E fez uma das orações mais sinceras da Bíblia: “Creio, ajude-me a vencer a minha incredulidade!”", "Repare no que Jesus fez. Não o mandou embora até a fé crescer. Não pediu que voltasse quando tivesse certeza. Ele atendeu aquele homem, com a fé misturada que ele tinha.", "O que nos sustenta não é o tamanho da nossa fé. É quem segura a nossa mão. Uma fé fraca, agarrada a um Salvador forte, está segura. Leve a ele as suas dúvidas, e converse também com o seu pastor.", "Senhor Jesus, eu creio. Ajuda-me na minha incredulidade. Quando eu não conseguir segurar em ti, segura tu em mim. Amém."],
+q:"Que dúvida você tem vergonha de contar, e pode levar a Jesus?"},
+{t:"Um lugar vazio à mesa",audio:'audio/devocional/18.mp3',m:'1min03',v:["O Senhor está perto dos que têm o coração quebrantado e salva os de espírito abatido.", "Salmo 34.18"],
+s:["Há datas em que a falta aparece mais. A mesa posta, as fotos, as músicas, todos falando em alegria. E, no meio de tudo, um lugar vazio.", "Você não precisa fingir festa. Pode participar um pouco e sair mais cedo. Pode chorar no meio do jantar. Pode dizer: este ano está difícil. A saudade não estraga a data. Ela conta o quanto foi importante.", "O Natal, a Páscoa, as festas da igreja não existem para quem está com a vida em ordem. Elas anunciam que Deus veio até um mundo que chora. Jesus nasceu numa noite comum, entre gente cansada, para ser Deus conosco.", "Por isso, o Senhor não espera por você do lado da alegria. Ele está perto dos que têm o coração quebrantado. Perto da mesa. Perto do lugar vazio.", "Senhor, esta data dói. Senta-te comigo à mesa. Dá-me liberdade para chorar, e olhos para ver que tu estás perto. Amém."],
+q:"O que tornaria a próxima data um pouco mais leve para você?"},
+{t:"Venha como está",audio:'audio/devocional/19.mp3',m:'1min01',v:["Venham a mim, todos os que estão cansados e sobrecarregados, e eu lhes darei descanso.", "Mateus 11.28"],
+s:["Sofrer cansa. Cansa explicar, cansa ser forte, cansa responder que está melhorando. Talvez você esteja cansado até de estar cansado.", "Jesus olha para gente assim e diz: “Venham a mim.” Ele não disse: melhorem primeiro. Não disse: venham os fortes. Chamou todos os cansados e sobrecarregados.", "E o que ele promete não é uma lista de tarefas. É descanso. Logo depois, Jesus diz que é manso e humilde de coração. É assim que ele recebe você: sem pressa e sem dureza.", "Descansar nele não quer dizer que a dor acabou. Quer dizer que você não precisa mais provar nada, nem carregar tudo. O que era preciso para sermos aceitos pelo Pai, Jesus já fez.", "Senhor Jesus, eu venho como estou. Cansado, sem força e sem respostas. Recebe-me, e dá-me o teu descanso. Amém."],
+q:"Que peso você está carregando e que não foi feito para carregar sozinho?"},
+{t:"Misericórdia para amanhã",audio:'audio/devocional/20.mp3',m:'1min02',v:["Graças ao grande amor do Senhor é que não somos consumidos, pois as suas misericórdias são inesgotáveis. Renovam-se cada manhã.", "Lamentações 3.22-23"],
+s:["Essas palavras tão conhecidas não nasceram num dia bonito. Foram escritas no meio das ruínas de uma cidade destruída, por alguém que tinha chorado muito.", "O livro se chama Lamentações. Antes de falar de esperança, ele fala de lágrimas, de fome e de solidão. O autor não pulou a dor. Mas, no meio dela, decidiu lembrar de uma coisa.", "“As suas misericórdias são inesgotáveis. Renovam-se cada manhã.” Ele não diz que os problemas se foram. Diz que o amor de Deus não acabou durante a noite.", "Amanhã, quando você acordar e se lembrar de tudo outra vez, a misericórdia já estará ali. Não porque você se esforçou, mas porque Deus é fiel. Jesus ressuscitou numa manhã assim, quando os seus ainda choravam.", "Pai, obrigado porque o teu amor não se gastou ontem. Eu te entrego esta noite, e espero pela tua misericórdia amanhã. Amém."],
+q:"Onde você percebeu, mesmo que pequena, a misericórdia de Deus nesta semana?"}];
 let cur=0;
+addEventListener('hashchange',()=>document.querySelectorAll('#lesson audio,#lesson video').forEach(m=>m.pause()));
 const doneSet=()=>new Set(entries.filter(e=>e.type==='lesson').map(e=>e.n));
 function drawSteps(){
   const d=doneSet();
-  $('steps').innerHTML=LESSONS.map((l,i)=>`<button type="button" data-i="${i}" class="${d.has(i)?'done':''}" ${i===cur?'aria-current="true"':''}><b>${d.has(i)?'✓':i+1}</b>${esc(l.t)}</button>`).join('');
+  $('steps').innerHTML=LESSONS.map((l,i)=>`${i===0?'<div class="wk">Em vídeo</div>':i===8?'<div class="wk">Em áudio</div>':''}<button type="button" data-i="${i}" class="${d.has(i)?'done':''}" ${i===cur?'aria-current="true"':''}><b>${d.has(i)?'✓':i+1}</b>${esc(l.t)}</button>`).join('');
   $('progTxt').textContent=`${d.size} de ${LESSONS.length} devocionais concluídos`;
   $('progBar').style.width=(d.size/LESSONS.length*100)+'%';
 }
@@ -609,7 +648,7 @@ function drawLesson(){
   const body=l.s?`<blockquote><p>“${esc(l.v[0])}”</p><cite>${esc(l.v[1])}</cite></blockquote>${l.s.map(p=>`<p>${esc(p)}</p>`).join('')}`
     :`<blockquote><p>“${esc(l.v[0])}”</p><cite>${esc(l.v[1])}</cite></blockquote>${l.b.map(p=>`<p>${esc(p)}</p>`).join('')}`;
   $('lesson').innerHTML=`<p class="muted" style="margin:0 0 4px">Devocional ${cur+1} de ${LESSONS.length}${l.m?' · '+l.m:''}</p><h2>${esc(l.t)}</h2>
-  ${l.video?`<video class="dv" controls playsinline preload="metadata" poster="${l.poster}" src="${l.video}"></video><details class="tx"><summary>Ler o texto do devocional</summary>${body}</details>`:body}
+  ${l.video?`<video class="dv" controls playsinline preload="metadata" poster="${l.poster}" src="${l.video}"></video><details class="tx"><summary>Ler o texto do devocional</summary>${body}</details>`:`${l.audio?`<div class="listen"><strong>Ouvir</strong><audio controls preload="none" src="${l.audio}" aria-label="Ouvir o devocional, na voz do Sandro"></audio></div>`:''}${body}`}
   <div class="q"><strong>Para levar no coração</strong><p style="margin:6px 0 0">${esc(l.q)}</p>${ansBox('l',cur,l.q)}</div>
   <p style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
    <button type="button" id="markDone" ${d?'class="ghost"':''}>${d?'Concluído':'Marcar como concluído'}</button>
@@ -715,15 +754,17 @@ function pickLoss(k){
   if(entries.find(e=>e.id==='loss')?.k!==k)put({id:'loss',type:'loss',k,at:Date.now()});
 }
 // a trilha e alguns devocionais falam da morte de alguém; para outras perdas, só os que servem a todos
-const ANYLOSS=[0,1,2,5,7];
+const ANYLOSS=[0,8,1,14,15,9,18,2,11,5,10,16,17,19,7];
+// "Ferido por quem estava perto" e "O Pai que acolhe" vêm logo no início para quem viveu estas perdas
+const BETRAYED=['separacao','traicao','abandono'];
 function nextStep(){
-  const days=dayDone(),less=doneSet(),death=entries.find(e=>e.id==='loss')?.k==='morte',trail=death||days.size>0||!!trStart();
+  const days=dayDone(),less=doneSet(),k=entries.find(e=>e.id==='loss')?.k,death=k==='morte',trail=death||days.size>0||!!trStart();
   if(trail){
     const i=DAYS.findIndex((x,n)=>!days.has(n));
     if(i>=0)return{go:'trilha',n:i,h:`Dia ${i+1}: ${DAYS[i].t}`,p:'Um versículo, uma reflexão curta e uma oração. Se preferir ouvir, é cerca de 1 minuto.',b:`Abrir o dia ${i+1}`};
   }
-  const n=(trail?LESSONS.map((x,i)=>i):ANYLOSS).find(n=>!less.has(n));
-  if(n!==undefined)return{go:'aprender',n,h:LESSONS[n].t,p:`Um devocional curto em vídeo (${LESSONS[n].m}), para ver com calma.`,b:'Ver o devocional'};
+  const n=(trail?LESSONS.map((x,i)=>i).filter(i=>i!==12):BETRAYED.includes(k)?[0,12,13,...ANYLOSS]:ANYLOSS).find(n=>!less.has(n));
+  if(n!==undefined)return{go:'aprender',n,h:LESSONS[n].t,p:`Um devocional curto em ${LESSONS[n].video?'vídeo':'áudio'} (${LESSONS[n].m}), no seu tempo.`,b:'Abrir o devocional'};
   return{go:'lamento',h:'Conte a Deus como você está',p:'Uma frase sincera já é uma oração.',b:'Orar agora'};
 }
 function drawNext(){
