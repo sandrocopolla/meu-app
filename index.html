@@ -136,6 +136,7 @@ label{font-weight:700;display:block;margin:14px 0 6px}
 .ov.night .ctrl button{background:#b9b4a2;color:#06080c}.ov.night button.quiet{background:transparent;color:#8f8b7d;border:1px solid #3a3f4a}
 .ov.night .help{color:#8f8b7d}.ov.night .help a{color:#b9b4a2}
 .ov.night .cap{transition:opacity 2.5s;min-height:7em}.ov.night .cap cite{display:block;font-size:16px;margin-top:12px;color:#8f8b7d}
+#ntVerse{font-family:Fraunces,Georgia,serif;font-size:21px;line-height:1.4;margin:0}#ntVerse cite{display:block;font-size:15px;margin-top:6px;color:#8f8b7d}
 .ov.night.dim .cap{color:#7d796c}
 .sosbtn{background:#d9534a;color:#fff;font-weight:800;letter-spacing:.02em;padding:8px 18px}
 .soscard{background:#fbe3df;color:#3a1714;border-radius:22px;padding:clamp(18px,3vw,28px);display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:space-between}
@@ -407,10 +408,11 @@ footer{padding:24px max(5vw,16px);color:var(--soft);font-size:14px;text-align:ce
   <header><strong id="ntT" style="font-family:Fraunces,serif;font-size:20px">Para a noite</strong><button class="quiet" id="ntX" type="button">Fechar</button></header>
   <div class="stage">
     <div class="opts" id="ntOpts">
-      <p style="margin:0">Deite-se. Escolha o som, coloque o aparelho de lado e só ouça. Se o sono não vier, tudo bem: descansar na presença de Deus já é descanso.</p>
+      <p id="ntVerse"></p>
+      <p style="margin:0">Deite-se, escolha o som e só ouça. Se o sono não vier, tudo bem.</p>
       <fieldset><legend>Som</legend><div class="chips" id="ntSound"><button type="button" data-v="fundo">Música suave</button><button type="button" data-v="chuva">Chuva</button><button type="button" data-v="foco">Focus</button><button type="button" data-v="">Sem fundo</button></div></fieldset>
       <fieldset><legend>Desligar depois de</legend><div class="chips" id="ntMin"><button type="button" data-v="15">15 min</button><button type="button" data-v="30">30 min</button><button type="button" data-v="60">1 hora</button></div></fieldset>
-      <fieldset><legend>Começar com uma oração falada</legend><div class="chips" id="ntVoice"><button type="button" data-v="1">Sim</button><button type="button" data-v="">Não</button></div></fieldset>
+      <fieldset><legend>Começar com uma oração falada (2 min)</legend><div class="chips" id="ntVoice"><button type="button" data-v="1">Sim</button><button type="button" data-v="">Não</button></div></fieldset>
     </div>
     <p class="cap" id="ntCap" hidden></p>
     <div class="ctrl"><button type="button" id="ntGo">Começar</button></div>
@@ -426,6 +428,8 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // telefones de ajuda citados nos textos viram links de ligação
 const tel=h=>h.replace(/Disque 100|192 \(SAMU\)/g,m=>`<a href="tel:${m.match(/\d{3}/)[0]}">${m}</a>`);
+// número do dia no horário da pessoa (não em UTC, que viraria às 21h no Brasil)
+const dayNum=(d=new Date())=>Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const fmt=t=>new Date(t).toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'});
 
@@ -496,9 +500,20 @@ const VERSES=[
 ['Por que você está assim tão triste, ó minha alma? Por que está assim tão perturbada dentro de mim? Ponha a sua esperança em Deus! Pois ainda o louvarei.','Salmo 42.5','O salmista conversa com a própria alma e a chama de volta à esperança.'],
 ['Ele enxugará dos seus olhos toda lágrima. Não haverá mais morte, nem tristeza, nem choro, nem dor.','Apocalipse 21.4','O luto não terá a última palavra. Deus mesmo enxugará as lágrimas do seu povo.'],
 ['Eu sou a ressurreição e a vida. Aquele que crê em mim, ainda que morra, viverá.','João 11.25','Cristo venceu a morte. Nele, a morte não é o fim.'],
-['Lancem sobre ele toda a sua ansiedade, porque ele tem cuidado de vocês.','1 Pedro 5.7','Você pode entregar a Deus o que não consegue carregar.']];
-const v=VERSES[Math.floor(Date.now()/864e5)%VERSES.length];
-$('dv').textContent='“'+v[0]+'”';$('dr').textContent=v[1];$('dm').textContent=v[2];
+['Lancem sobre ele toda a sua ansiedade, porque ele tem cuidado de vocês.','1 Pedro 5.7','Você pode entregar a Deus o que não consegue carregar.'],
+['Venham a mim, todos os que estão cansados e sobrecarregados, e eu lhes darei descanso.','Mateus 11.28','Jesus não espera que você melhore para vir. Ele chama os cansados.'],
+['Registra, tu mesmo, o meu lamento; recolhe as minhas lágrimas em teu odre; acaso não estão anotadas em teu livro?','Salmo 56.8','Nenhuma lágrima sua passa despercebida por Deus.'],
+['Nunca o deixarei, nunca o abandonarei.','Hebreus 13.5','Pessoas podem se afastar. Deus permanece.'],
+['Confiem nele em todos os momentos, ó povo; derramem diante dele o coração, pois ele é o nosso refúgio.','Salmo 62.8','Você não precisa chegar arrumado. Pode derramar tudo diante dele.'],
+['Basta a cada dia o seu próprio mal.','Mateus 6.34','Hoje, pense só em hoje. O amanhã também está nas mãos do Pai.'],
+['O Senhor é o meu pastor; de nada terei falta.','Salmo 23.1','O Pastor conhece o caminho, mesmo quando você não enxerga o próximo passo.'],
+['Tu és o Deus que me vê.','Gênesis 16.13','Hagar estava sozinha no deserto, e Deus a viu. Ele também vê você.'],
+['O próprio Espírito intercede por nós com gemidos inexprimíveis.','Romanos 8.26','Se hoje faltarem palavras para orar, o Espírito ora por você.'],
+['Como um pai tem compaixão de seus filhos, assim o Senhor tem compaixão dos que o temem.','Salmo 103.13','Deus conhece os seus limites e trata você com compaixão.'],
+['O meu socorro vem do Senhor, que fez os céus e a terra.','Salmo 121.2','Quem sustenta o universo também sustenta você neste dia.'],
+['O choro pode persistir uma noite, mas de manhã irrompe a alegria.','Salmo 30.5','A noite pode ser longa, mas não é para sempre.'],
+['A paz de Deus, que excede todo o entendimento, guardará o coração e a mente de vocês em Cristo Jesus.','Filipenses 4.7','Essa paz não depende de entender tudo. Ela guarda você em Cristo.']];
+function drawVerse(){const v=VERSES[dayNum()%VERSES.length];$('dv').textContent='“'+v[0]+'”';$('dr').textContent=v[1];$('dm').textContent=v[2]}
 
 /* ---------- humor ---------- */
 const MOODS=[['Muito difícil',1],['Pesado',2],['Oscilando',3],['Um pouco melhor',4],['Com paz',5]];
@@ -757,7 +772,7 @@ function render(){
   const ls=entries.filter(e=>e.type==='lament').sort((a,b)=>b.at-a.at);
   $('noLam').hidden=!!ls.length;
   $('lams').innerHTML=ls.map(o=>`<article class="entry"><div class="meta"><span>${esc(fmt(o.at))}</span><button type="button" data-del="${esc(o.id)}">Apagar</button></div><dl>${LAM.filter(([k])=>o[k]).map(([k,t])=>`<dt>${t}</dt><dd>${esc(o[k])}</dd>`).join('')}</dl></article>`).join('');
-  drawSteps();drawLesson();drawTrail();drawNext();drawDiary();
+  drawSteps();drawLesson();drawTrail();drawNext();drawDiary();drawVerse();
 }
 addEventListener('claude:export',e=>e.detail.setRows('#lams',entries.filter(x=>x.type==='lament').map(o=>({Data:fmt(o.at),Senhor:o.l1||'','O que pesa':o.l2||'','O que eu peço':o.l3||'','Eu confio':o.l4||''}))));
 
@@ -765,15 +780,33 @@ addEventListener('claude:export',e=>e.detail.setRows('#lams',entries.filter(x=>x
 const NIGHT=[
 ['Em paz me deito e logo adormeço.','Salmo 4.8'],
 ['Venham a mim, todos os que estão cansados e sobrecarregados, e eu lhes darei descanso.','Mateus 11.28'],
-['De onde me vem o socorro? O meu socorro vem do Senhor, que fez os céus e a terra.','Salmo 121.1-2'],
 ['O protetor de Israel não dormirá; ele está sempre alerta!','Salmo 121.4'],
 ['O Senhor é o meu pastor; de nada terei falta.','Salmo 23.1'],
-['Mesmo quando eu andar por um vale de trevas e morte, não temerei perigo algum, pois tu estás comigo.','Salmo 23.4'],
-['Registra, tu mesmo, o meu lamento; recolhe as minhas lágrimas em teu odre.','Salmo 56.8'],
-['Nem as trevas são escuras para ti. A noite brilhará como o dia, pois para ti as trevas são luz.','Salmo 139.12'],
 ['Lancem sobre ele toda a sua ansiedade, porque ele tem cuidado de vocês.','1 Pedro 5.7'],
+['O Senhor está perto dos que têm o coração quebrantado e salva os de espírito abatido.','Salmo 34.18'],
 ['Nunca o deixarei, nunca o abandonarei.','Hebreus 13.5'],
-['As suas misericórdias são inesgotáveis. Renovam-se cada manhã.','Lamentações 3.22-23']];
+['Nem as trevas são escuras para ti. A noite brilhará como o dia, pois para ti as trevas são luz.','Salmo 139.12'],
+['Basta a cada dia o seu próprio mal.','Mateus 6.34'],
+['Como um pai tem compaixão de seus filhos, assim o Senhor tem compaixão dos que o temem.','Salmo 103.13'],
+['Mesmo quando eu andar por um vale de trevas e morte, não temerei perigo algum, pois tu estás comigo.','Salmo 23.4'],
+['Tu és o Deus que me vê.','Gênesis 16.13'],
+['A paz de Deus, que excede todo o entendimento, guardará o coração e a mente de vocês em Cristo Jesus.','Filipenses 4.7'],
+['Registra, tu mesmo, o meu lamento; recolhe as minhas lágrimas em teu odre.','Salmo 56.8'],
+['O meu socorro vem do Senhor, que fez os céus e a terra.','Salmo 121.2'],
+['Bem-aventurados os que choram, pois serão consolados.','Mateus 5.4'],
+['Derramem diante dele o coração, pois ele é o nosso refúgio.','Salmo 62.8'],
+['O próprio Espírito intercede por nós com gemidos inexprimíveis.','Romanos 8.26'],
+['As suas misericórdias são inesgotáveis. Renovam-se cada manhã.','Lamentações 3.22-23'],
+['Ele sabe do que somos formados; lembra-se de que somos pó.','Salmo 103.14'],
+['Volta-te para mim e tem misericórdia de mim, pois estou só e aflito.','Salmo 25.16'],
+['Ele enxugará dos seus olhos toda lágrima.','Apocalipse 21.4'],
+['O choro pode persistir uma noite, mas de manhã irrompe a alegria.','Salmo 30.5'],
+['Ponha a sua esperança em Deus! Pois ainda o louvarei; ele é o meu Salvador e o meu Deus.','Salmo 42.5'],
+['Ainda que me abandonem pai e mãe, o Senhor me acolherá.','Salmo 27.10']];
+// a noite vira ao meio-dia, para não trocar o versículo de madrugada. São 25 noites diferentes;
+// o passo 7 faz com que duas noites seguidas não repitam nenhum versículo
+const nightList=()=>{const n=dayNum(new Date(Date.now()-432e5));return[0,1,2,3,4,5,6].map(i=>NIGHT[(n+i*7)%NIGHT.length])};
+let nList=nightList();
 const nt=$('nt'),nSnd=new Audio(),nVoz=new Audio();nSnd.loop=true;nSnd.preload=nVoz.preload='none';
 const nOpt={ntSound:'fundo',ntMin:'30',ntVoice:'1'};
 let nOn=false,nEnd=0,nTm=0,nTick=0,nFocus=null;
@@ -783,8 +816,8 @@ for(const k in nOpt)$(k).onclick=e=>{const b=e.target.closest('button');if(b){nO
 function nVerse(i){
   const c=$('ntCap');c.style.opacity=0;
   nTm=setTimeout(()=>{
-    if(i>=NIGHT.length){c.textContent='Descanse. O Senhor está com você.';nt.classList.add('dim');c.style.opacity=1;return}
-    c.innerHTML=`${esc(NIGHT[i][0])}<cite>${esc(NIGHT[i][1])}</cite>`;c.style.opacity=1;
+    if(i>=nList.length){c.textContent='Descanse. O Senhor está com você.';nt.classList.add('dim');c.style.opacity=1;return}
+    c.innerHTML=`${esc(nList[i][0])}<cite>${esc(nList[i][1])}</cite>`;c.style.opacity=1;
     nTm=setTimeout(()=>nVerse(i+1),32000);
   },2600);
 }
@@ -801,7 +834,7 @@ function nStart(){
   $('ntOpts').hidden=$('ntHelp').hidden=true;$('ntCap').hidden=false;$('ntCap').textContent='';
   $('ntGo').textContent='Parar';$('ntGo').className='quiet';
   if(nOpt.ntVoice){// voz sem música embutida (as gravações da trilha têm fundo misturado)
-    nVoz.src='audio/4-orar.mp3';nVoz.volume=.7;nVoz.play().catch(()=>{})}
+    nVoz.src='audio/noite-oracao.mp3';nVoz.volume=.7;nVoz.play().catch(()=>{})}
   if(nOpt.ntSound){nSnd.src='audio/'+nOpt.ntSound+'.mp3';nSnd.volume=nVol();nSnd.play().catch(()=>{})}
   nTick=setInterval(nCheck,1000);nVerse(0);
 }
@@ -811,7 +844,9 @@ function nStop(){
 }
 function nOpen(){
   if(!nt.hidden)return;
-  nFocus=document.activeElement;drawNOpt();nt.hidden=false;document.body.style.overflow='hidden';$('ntX').focus();
+  nFocus=document.activeElement;drawNOpt();nList=nightList();
+  $('ntVerse').innerHTML=`${esc(nList[0][0])}<cite>${esc(nList[0][1])}</cite>`;
+  nt.hidden=false;document.body.style.overflow='hidden';$('ntX').focus();
 }
 function nHide(){if(nt.hidden)return;nStop();nt.hidden=true;document.body.style.overflow='';nFocus?.focus?.()}
 function nClose(){nHide();history.replaceState(null,'','#inicio');route()}
