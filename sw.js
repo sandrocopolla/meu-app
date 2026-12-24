@@ -1,6 +1,6 @@
 // Entre Lágrimas: funciona sem internet depois da primeira visita.
 // Ao mudar algo no app, aumente a versão abaixo para os aparelhos baixarem a nova.
-const V = 'el-v13';
+const V = 'el-v14';
 // Vídeos, áudios, imagens: não muda com a versão, para ninguém ter de baixar tudo de novo.
 // Se trocar o conteúdo de um desses arquivos, dê a ele um nome novo.
 const M = 'el-midia-1';
@@ -14,7 +14,7 @@ const SHELL = [
   'audio/inspire.mp3', 'audio/segure.mp3', 'audio/solte.mp3', 'audio/fundo.mp3'
 ];
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(V).then(c => c.addAll(SHELL.map(x => new Request(x, { cache: 'no-cache' })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k !== M).map(k => caches.delete(k)))).then(() => self.clients.claim()));
@@ -29,7 +29,7 @@ self.addEventListener('fetch', e => {
   if (r.headers.has('range')) return;
   if (r.mode === 'navigate') {
     // página: tenta a rede (para pegar atualizações), senão usa a cópia guardada
-    e.respondWith(fetch(r).then(res => { const c = res.clone(); caches.open(V).then(x => x.put('index.html', c)); return res; })
+    e.respondWith(fetch(r.url, { cache: 'no-cache' }).then(res => { if (!res.ok) return res; const c = res.clone(); caches.open(V).then(x => x.put('index.html', c)); return res; })
       .catch(() => caches.match('index.html')));
     return;
   }

@@ -24,3 +24,5 @@ Sem login e sem cadastro. O app guarda, só no aparelho, quais devocionais e dia
 É um site estático (HTML, áudios e vídeos), publicado pelo GitHub Pages. Pode ser instalado no celular ("Adicionar à tela inicial") e funciona sem internet depois da primeira visita (`sw.js`). Em Mais, "Usar sem internet" baixa também os vídeos e os áudios.
 
 Ao alterar o app, aumente a versão `V` em `sw.js` para os aparelhos baixarem a nova versão. Vídeos, áudios, e imagens ficam guardados entre versões: se trocar um desses arquivos, dê a ele um nome novo.
+
+Pedidos de oração e contato: hoopterapia@gmail.com
