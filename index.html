@@ -408,9 +408,9 @@ footer{padding:24px max(5vw,16px);color:var(--soft);font-size:14px;text-align:ce
   <div class="stage">
     <div class="opts" id="ntOpts">
       <p style="margin:0">Deite-se. Escolha o som, coloque o aparelho de lado e só ouça. Se o sono não vier, tudo bem: descansar na presença de Deus já é descanso.</p>
-      <fieldset><legend>Som</legend><div class="chips" id="ntSound"><button type="button" data-v="chuva">Chuva</button><button type="button" data-v="fundo">Música suave</button><button type="button" data-v="">Silêncio</button></div></fieldset>
+      <fieldset><legend>Som</legend><div class="chips" id="ntSound"><button type="button" data-v="fundo">Música suave</button><button type="button" data-v="chuva">Chuva</button><button type="button" data-v="foco">Focus</button><button type="button" data-v="">Sem fundo</button></div></fieldset>
       <fieldset><legend>Desligar depois de</legend><div class="chips" id="ntMin"><button type="button" data-v="15">15 min</button><button type="button" data-v="30">30 min</button><button type="button" data-v="60">1 hora</button></div></fieldset>
-      <fieldset><legend>Começar com uma reflexão falada (1 min)</legend><div class="chips" id="ntVoice"><button type="button" data-v="1">Sim</button><button type="button" data-v="">Não</button></div></fieldset>
+      <fieldset><legend>Começar com uma oração falada</legend><div class="chips" id="ntVoice"><button type="button" data-v="1">Sim</button><button type="button" data-v="">Não</button></div></fieldset>
     </div>
     <p class="cap" id="ntCap" hidden></p>
     <div class="ctrl"><button type="button" id="ntGo">Começar</button></div>
@@ -775,7 +775,7 @@ const NIGHT=[
 ['Nunca o deixarei, nunca o abandonarei.','Hebreus 13.5'],
 ['As suas misericórdias são inesgotáveis. Renovam-se cada manhã.','Lamentações 3.22-23']];
 const nt=$('nt'),nSnd=new Audio(),nVoz=new Audio();nSnd.loop=true;nSnd.preload=nVoz.preload='none';
-const nOpt={ntSound:'chuva',ntMin:'30',ntVoice:'1'};
+const nOpt={ntSound:'fundo',ntMin:'30',ntVoice:'1'};
 let nOn=false,nEnd=0,nTm=0,nTick=0,nFocus=null;
 const nVol=()=>nVoz.paused?.5:.15;
 function drawNOpt(){for(const k in nOpt)[...$(k).children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===nOpt[k]))}
@@ -800,7 +800,8 @@ function nStart(){
   nOn=true;nEnd=Date.now()+nOpt.ntMin*6e4;
   $('ntOpts').hidden=$('ntHelp').hidden=true;$('ntCap').hidden=false;$('ntCap').textContent='';
   $('ntGo').textContent='Parar';$('ntGo').className='quiet';
-  if(nOpt.ntVoice){nVoz.src='audio/trilha/dia27.mp3';nVoz.volume=.7;nVoz.play().catch(()=>{})}
+  if(nOpt.ntVoice){// voz sem música embutida (as gravações da trilha têm fundo misturado)
+    nVoz.src='audio/4-orar.mp3';nVoz.volume=.7;nVoz.play().catch(()=>{})}
   if(nOpt.ntSound){nSnd.src='audio/'+nOpt.ntSound+'.mp3';nSnd.volume=nVol();nSnd.play().catch(()=>{})}
   nTick=setInterval(nCheck,1000);nVerse(0);
 }
