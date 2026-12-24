@@ -6,7 +6,7 @@ Um espaço cristão para acolher quem chora e ensinar sobre o luto à luz da Bí
 
 - **Impacto**: áudio guiado de respiração e oração para o momento da notícia.
 - **Suas lágrimas**: acolhimento para cada tipo de perda, com áudio.
-- **Devocionais**: 20 no total: 8 vídeos curtos com legenda e 12 em áudio com texto.
+- **Devocionais**: 20 vídeos curtos, com narração, legenda, música suave e o texto para ler.
 - **Orar**: roteiro de lamento inspirado nos Salmos. As orações ficam só no aparelho da pessoa.
 - **30 dias**: um passo por dia, em texto e áudio.
 - **Diário**: uma pergunta em cada devocional e em cada um dos 30 dias, com espaço para escrever. As respostas ficam reunidas na aba Orar.
