@@ -121,6 +121,9 @@ label{font-weight:700;display:block;margin:14px 0 6px}
 .tips div{background:var(--card);border-radius:16px;padding:14px 18px}
 .tips.no div{border-left:4px solid var(--rose)}.tips.yes div{border-left:4px solid var(--ol)}
 /* SOS */
+.next{display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:space-between;border-left:5px solid var(--ol)}
+.next>div{flex:1 1 280px}.next h2{margin:0 0 .25em}.next p{margin:0}.next .eye{font-weight:700;color:var(--ol);font-size:15px;margin-bottom:4px}
+#day,#lesson,#loss{scroll-margin-top:130px}
 .sosbtn{background:#d9534a;color:#fff;font-weight:800;letter-spacing:.02em;padding:8px 18px}
 .soscard{background:#fbe3df;color:#3a1714;border-radius:22px;padding:clamp(18px,3vw,28px);display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:space-between}
 :root[data-theme=dark] .soscard{background:#3a1d1a;color:#fbe3df}
@@ -198,6 +201,7 @@ footer{padding:24px max(5vw,16px);color:var(--soft);font-size:14px;text-align:ce
     <div><h2>Acabou de receber a notícia?</h2><p>Aperte o botão. Uma voz calma vai respirar com você e conduzir seu coração a Cristo. Cerca de 3 minutos. Se puder, use fones.</p></div>
     <button type="button" id="sosHome">Impacto</button>
   </div></div>
+  <div class="band" style="padding-bottom:0"><div class="wrap card next" id="next" aria-live="polite"></div></div>
   <div class="band" style="padding-bottom:0"><div class="wrap">
     <h2>Que perda você está vivendo?</h2>
     <p class="muted">Toda perda é luto: a morte, mas também a separação, a traição, o abandono e a violência. Escolha a sua.</p>
@@ -627,6 +631,46 @@ $('day').onclick=e=>{
   const a=e.target.closest('a[data-lesson]');if(a&&+a.dataset.lesson>=0){cur=+a.dataset.lesson;drawSteps();drawLesson()}
 };
 
+/* ---------- seu próximo passo ---------- */
+// Guarda a perda escolhida só para sugerir o passo certo. "violencia" nunca é guardada:
+// outra pessoa pode ter acesso ao aparelho.
+function pickLoss(k){
+  if(k==='violencia'){if(entries.some(e=>e.id==='loss'))del('loss');return}
+  if(entries.find(e=>e.id==='loss')?.k!==k)put({id:'loss',type:'loss',k,at:Date.now()});
+}
+// a trilha e alguns devocionais falam da morte de alguém; para outras perdas, só os que servem a todos
+const ANYLOSS=[0,1,2,5,7];
+function nextStep(){
+  const days=dayDone(),less=doneSet(),death=entries.find(e=>e.id==='loss')?.k==='morte',trail=death||days.size>0||!!trStart();
+  if(trail){
+    const i=DAYS.findIndex((x,n)=>!days.has(n));
+    if(i>=0)return{go:'trilha',n:i,h:`Dia ${i+1}: ${DAYS[i].t}`,p:'Um versículo, uma reflexão curta e uma oração. Se preferir ouvir, é cerca de 1 minuto.',b:`Abrir o dia ${i+1}`};
+  }
+  const n=(trail?LESSONS.map((x,i)=>i):ANYLOSS).find(n=>!less.has(n));
+  if(n!==undefined)return{go:'aprender',n,h:LESSONS[n].t,p:`Um devocional curto em vídeo (${LESSONS[n].m}), para ver com calma.`,b:'Ver o devocional'};
+  return{go:'lamento',h:'Conte a Deus como você está',p:'Uma frase sincera já é uma oração.',b:'Orar agora'};
+}
+function drawNext(){
+  const x=nextStep(),now=new Date().toDateString();
+  const rest=entries.some(e=>(e.type==='day'||e.type==='lesson')&&new Date(e.at).toDateString()===now);
+  $('next').innerHTML=rest
+    ?`<div><p class="eye">Seu passo de hoje</p><h2>Por hoje, já basta</h2><p>Você deu o passo de hoje. Descanse: o Senhor cuida de você. Se quiser seguir, o próximo é “${esc(x.h)}”.</p></div><a class="btnl gh" href="#${x.go}">Continuar mesmo assim</a>`
+    :`<div><p class="eye">Seu próximo passo</p><h2>${esc(x.h)}</h2><p>${esc(x.p)}</p></div><a class="btnl" href="#${x.go}">${esc(x.b)}</a>`;
+}
+$('next').onclick=e=>{
+  if(!e.target.closest('a'))return;
+  const x=nextStep();
+  if(x.go==='trilha'){dcur=x.n;drawTrail()}
+  if(x.go==='aprender'){cur=x.n;drawSteps();drawLesson()}
+  const box={trilha:'day',aprender:'lesson'}[x.go];
+  // depois que a navegação mostrar a tela, vai direto ao conteúdo
+  if(box)addEventListener('hashchange',()=>$(box).scrollIntoView(),{once:true});
+};
+$('homeLoss').addEventListener('click',e=>{const a=e.target.closest('a');if(a)pickLoss(a.hash.split('/')[1])});
+$('lsteps').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pickLoss(LOSSES[+b.dataset.i].id)});
+// app aberto de um dia para o outro: atualiza o passo ao voltar
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
+
 /* ---------- lamento ---------- */
 const LAM=[['l1','Senhor'],['l2','O que pesa'],['l3','O que eu peço'],['l4','Ainda assim, eu confio']];
 $('lamForm').onsubmit=e=>{
@@ -652,7 +696,7 @@ function render(){
   const ls=entries.filter(e=>e.type==='lament').sort((a,b)=>b.at-a.at);
   $('noLam').hidden=!!ls.length;
   $('lams').innerHTML=ls.map(o=>`<article class="entry"><div class="meta"><span>${esc(fmt(o.at))}</span><button type="button" data-del="${esc(o.id)}">Apagar</button></div><dl>${LAM.filter(([k])=>o[k]).map(([k,t])=>`<dt>${t}</dt><dd>${esc(o[k])}</dd>`).join('')}</dl></article>`).join('');
-  drawSteps();drawLesson();drawTrail();
+  drawSteps();drawLesson();drawTrail();drawNext();
 }
 addEventListener('claude:export',e=>e.detail.setRows('#lams',entries.filter(x=>x.type==='lament').map(o=>({Data:fmt(o.at),Senhor:o.l1||'','O que pesa':o.l2||'','O que eu peço':o.l3||'','Eu confio':o.l4||''}))));
 
