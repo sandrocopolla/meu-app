@@ -7,13 +7,17 @@ Um espaço cristão para acolher quem chora e ensinar sobre o luto à luz da Bí
 - **Impacto**: áudio guiado de respiração e oração para o momento da notícia.
 - **Suas lágrimas**: acolhimento para cada tipo de perda, com áudio.
 - **Devocionais**: 20 vídeos curtos, com narração, legenda, música suave e o texto para ler.
-- **Orar**: roteiro de lamento inspirado nos Salmos. As orações ficam só no aparelho da pessoa.
+- **Orar**: roteiro de lamento inspirado nos Salmos. Sem campos para escrever.
 - **30 dias**: um passo por dia, em texto e áudio.
-- **Diário**: uma pergunta em cada devocional e em cada um dos 30 dias, com espaço para escrever. As respostas ficam reunidas na aba Orar.
+- **Pedido de oração**: abre o e-mail da pessoa para enviar um pedido a hoopterapia@gmail.com.
 - **Noite**: tela escura, versículos lentos e som (música, chuva ou focus) que desliga sozinho.
 - **Ajuda**: igreja local, contatos de emergência e orientações.
 
 Citações bíblicas: Nova Versão Internacional (NVI).
+
+## Privacidade
+
+Sem login e sem cadastro. O app guarda, só no aparelho, quais devocionais e dias foram concluídos. Não guarda o que a pessoa sente, ora ou qual perda está vivendo.
 
 ## Como funciona
 
