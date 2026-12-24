@@ -2,311 +2,283 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Entre Lágrimas</title>
 <link rel="artifact-thumbnail" href="thumb.jpg">
-<meta name="claude:search" content="Entre Lágrimas é um espaço cristão para acolher quem está de luto, por morte ou por qualquer outra perda (separação, traição, abandono, violência), e ensinar sobre o luto à luz da Bíblia. Tem um botão Impacto com áudio guiado de respiração para o momento da notícia. A pessoa acompanha vinte devocionais em vídeo, ora com um roteiro de lamento inspirado nos Salmos, segue uma trilha diária para os primeiros 30 dias, lê palavras de acolhimento para cada tipo de perda, tem um modo noite para dormir, encontra contatos de ajuda e pode enviar um pedido de oração por e-mail. Não pede cadastro. Visual de amanhecer sobre colinas, em tons de rosa, dourado e oliva; parecido com um devocional ou estudo bíblico guiado.">
+<meta name="claude:search" content="Entre Lágrimas é um espaço cristão para acolher quem está de luto, por morte ou por qualquer outra perda (separação, traição, abandono, violência), e ensinar sobre o luto à luz da Bíblia. Tem um botão Impacto com áudio guiado de respiração para o momento da notícia. A pessoa acompanha vinte devocionais em vídeo, ora com um roteiro de lamento inspirado nos Salmos, segue uma trilha diária para os primeiros 30 dias, lê palavras de acolhimento para cada tipo de perda, lê a Bíblia completa (Bíblia Livre), tem um modo noite para dormir, encontra contatos de ajuda e pode enviar um pedido de oração por e-mail. Não pede cadastro. Visual de paisagem com uma oliveira que muda do amanhecer à noite, em tons de oliva, pêssego e creme; parecido com um devocional ou estudo bíblico guiado.">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#2e3a22">
+<meta name="theme-color" content="#f7f4ec" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#151812" media="(prefers-color-scheme:dark)">
 <meta name="description" content="Um espaço cristão para acolher quem chora: luto, separação, traição, abandono, solidão e outras perdas.">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Entre Lágrimas">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
 @font-face{font-family:'Fraunces';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/fraunces.woff2) format('woff2')}
 @font-face{font-family:'Nunito Sans';font-style:normal;font-weight:200 1000;font-display:swap;src:url(fonts/nunito-sans.woff2) format('woff2')}
+@font-face{font-family:'Literata';font-style:normal;font-weight:200 900;font-display:swap;src:url(fonts/literata.woff2) format('woff2')}
 </style>
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#16181a);--card:light-dark(#f5f2ec,#212427);--ink:light-dark(#23201d,#efebe4);
---soft:light-dark(#5f5952,#b5aea4);--line:light-dark(#e2dcd2,#34383c);--ol:light-dark(#4f6132,#b8cc8f);
---olbg:light-dark(#e9eedd,#262d1c);--rose:light-dark(#b5675a,#e0a092);--deep:light-dark(#2e3a22,#0f120c)}
+--bg:light-dark(#f7f4ec,#151812);--card:light-dark(#ffffff,#1f231b);--ink:light-dark(#2a2c22,#ece9df);
+--soft:light-dark(#5f6155,#adae9f);--line:light-dark(#e3decf,#343a2d);--ol:light-dark(#4a5c2f,#bccb95);
+--olbg:light-dark(#e9edda,#283020);--peach:light-dark(#f9e6d5,#38291f);--peachink:light-dark(#4b2a1c,#f6dcc8);
+--clay:light-dark(#a24b37,#e6a08a);--claybtn:#a24b37;--deep:#2c3721;
+--sh:light-dark(0 1px 2px #4a3f2a12,0 0 0 1px #ffffff08);--sh2:light-dark(0 10px 30px #4a3f2a1f,0 0 0 1px #ffffff0a);
+--r:20px;--serif:Fraunces,Georgia,serif;--read:Literata,Georgia,serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.65 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1;margin:0 0 .45em}
-h1{font-size:clamp(34px,5vw,50px)}h2{font-size:clamp(26px,3.4vw,34px)}h3{font-size:21px}
-p{margin:0 0 1em;max-width:68ch}
-a{color:var(--ol)}
-.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1100px;margin:0 auto}
-header{background:var(--deep);color:#f3efe6;position:sticky;top:0;z-index:5}
-header .wrap{display:flex;align-items:center;gap:12px;padding:8px max(5vw,16px);flex-wrap:wrap}
-.logo{font-family:Fraunces,serif;font-size:24px;margin-right:auto;color:#f3efe6;text-decoration:none}
-nav{display:flex;gap:4px;overflow-x:auto;max-width:100%}
-nav a{color:#dfe5d2;text-decoration:none;padding:10px 14px;border-radius:99px;white-space:nowrap;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center;flex-shrink:0}
-nav a[aria-current]{background:#f3efe6;color:#2e3a22}
-@media(max-width:760px){nav{-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent);padding-right:40px}}
-a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
-section.view{display:none}section.view.on{display:block}
-.hero{position:relative;color:#2a221c;padding:0;overflow:hidden;background:#f6d9c4}
-.hero svg{display:block;width:100%;height:clamp(300px,52vh,480px)}
-.hero .txt{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-start;padding:clamp(22px,4vw,48px) max(5vw,16px)}
-.hero .txt>div{max-width:620px}
-.hero p{font-size:18px}
-.verse{font-family:Fraunces,serif;font-size:clamp(20px,2.4vw,24px);line-height:1.35}
-cite{display:block;font-style:normal;font-weight:700;font-size:15px;color:var(--soft);margin-top:6px}
-.hero cite{color:#5b4636}
-button{font:inherit;font-weight:700;border:0;border-radius:99px;padding:10px 20px;min-height:44px;cursor:pointer;background:var(--ol);color:var(--bg)}
-button.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
-button.dark{background:#2e3a22;color:#f3efe6}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:450;letter-spacing:-.015em;line-height:1.15;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(33px,4.4vw,46px)}h2{font-size:clamp(25px,3vw,31px)}h3{font-size:21px}
+p{margin:0 0 1em;max-width:66ch;text-wrap:pretty}a{color:var(--ol);text-underline-offset:3px}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.i.f{fill:currentColor;stroke:none}
+.wrap{max-width:1080px;margin:0 auto}.band{padding:clamp(24px,4vw,52px) max(5vw,18px)}
+.muted{color:var(--soft);font-size:15.5px}.small{font-size:14.5px;line-height:1.5}.intro{color:var(--soft);font-size:18px}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
+button,.btnl{font:inherit;font-weight:700;border:0;border-radius:99px;padding:12px 24px;min-height:50px;cursor:pointer;background:var(--ol);color:var(--bg);display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;transition:transform .15s,background .2s}
+button:active,.btnl:active{transform:scale(.98)}
+button.ghost,.btnl.gh{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
 button:disabled{opacity:.5;cursor:default}
-input,textarea{font:inherit;font-size:16px;width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
-textarea{min-height:110px;resize:vertical}
-label{font-weight:700;display:block;margin:14px 0 6px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
-.card{background:var(--card);border-radius:22px;padding:clamp(18px,3vw,28px)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
-.chips button{background:var(--bg);color:var(--ink);font-weight:600;font-size:15px;border:2px solid var(--line);text-align:left;border-radius:14px}
-.chips button[aria-pressed=true]{background:var(--ol);color:var(--bg);border-color:var(--ol)}
-.muted{color:var(--soft);font-size:15px}
-.reply{background:var(--olbg);border-radius:16px;padding:14px 18px;margin-top:12px}
-/* trilha */
-.path{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;align-items:start}
-@media(max-width:760px){.path{grid-template-columns:minmax(0,1fr)}}
-.steps{display:grid;gap:8px}
-.steps .wk{font-size:13px;font-weight:700;color:var(--soft);margin-top:8px}
-.steps button{display:flex;gap:12px;align-items:center;text-align:left;background:var(--card);color:var(--ink);border-radius:16px;padding:12px 14px;font-weight:600}
-.steps button b{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:2px solid var(--line);font-size:14px}
-.steps button.done b{background:var(--ol);border-color:var(--ol);color:var(--bg)}
-.steps button[aria-current]{outline:2px solid var(--ol)}
-.prog{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin:6px 0 16px}
-.prog span{display:block;height:100%;background:var(--ol);border-radius:9px}
-.lesson blockquote{margin:18px 0;padding:14px 18px;border-radius:16px;background:var(--olbg)}
-.lesson blockquote p{margin:0;font-family:Fraunces,serif;font-size:19px;line-height:1.4}
-.lesson .q{border:2px dashed var(--line);border-radius:16px;padding:14px 18px;margin-top:18px}
-.dv{width:100%;aspect-ratio:16/9;border-radius:16px;background:#1f2a17;display:block;margin:6px 0 14px}
-.tx summary{cursor:pointer;font-weight:700;color:var(--ol);min-height:44px;display:flex;align-items:center}
-.lesson ul{padding-left:1.2em;max-width:68ch}
-/* lamento */
-.lam{counter-reset:s}
-.lam .st{background:var(--card);border-radius:18px;padding:16px 18px;margin-bottom:12px}
-.lam .st h3{margin-bottom:.2em}
-.entry{background:var(--card);border-radius:18px;padding:16px 20px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.card{background:var(--card);border-radius:var(--r);padding:clamp(20px,3vw,30px);box-shadow:var(--sh)}
+.eye{font-size:14.5px;font-weight:700;color:var(--soft);margin:0 0 4px}
+cite{display:block;font-style:normal;font-weight:700;font-size:15px;color:var(--soft);margin-top:10px}
+cite a{color:inherit;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent)}
+/* topo */
+header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:background .3s,color .3s}
+header.top .wrap{display:flex;align-items:center;gap:8px;padding:10px max(5vw,18px);min-height:64px;max-width:none}
+.logo{display:flex;align-items:center;gap:9px;font-family:var(--serif);font-size:22px;letter-spacing:-.01em;margin-right:auto;color:var(--ink);text-decoration:none;white-space:nowrap}
+.logo svg{width:22px;height:30px;flex:none}
+.sosbtn{order:9;min-height:44px;padding:8px 16px;background:var(--peach);color:var(--peachink);font-size:15.5px;gap:7px}.sosbtn .i{width:20px;height:20px}
+#nav{display:flex;gap:2px}
+#nav a{color:var(--soft);text-decoration:none;padding:10px 12px;border-radius:99px;font-weight:650;font-size:15px;white-space:nowrap}
+#nav a:hover{color:var(--ink)}#nav a[aria-current]{background:var(--olbg);color:var(--ol)}
+body[data-v=inicio]:not(.desceu) header.top{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+body[data-v=inicio]:not(.desceu) .logo{color:#fff;text-shadow:0 1px 10px #0006}
+body[data-v=inicio]:not(.desceu) #nav a{color:#fff;text-shadow:0 1px 8px #0007}body[data-v=inicio]:not(.desceu) #nav a[aria-current]{background:#0004}
+#tabs{display:none}
+section.view{display:none}section.view.on{display:block;animation:surge .35s ease-out}
+@keyframes surge{from{opacity:0}to{opacity:1}}
+/* hoje */
+.hero{position:relative;isolation:isolate;margin-top:-64px;min-height:min(80svh,660px);display:flex;align-items:flex-end;color:#fff;background:#2c3721;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0d120a59 0,#0d120a00 24%,#0d120a26 42%,#0d120ab8 74%,#0d120ad9 100%)}
+.hero .txt{width:100%;padding:120px max(5vw,20px) 76px;text-shadow:0 1px 14px #0008}.hero .txt>div{max-width:1080px;margin:0 auto}
+.hero h1{font:700 16px/1.4 "Nunito Sans",sans-serif;letter-spacing:0;margin:0 0 12px}
+.hero .verse{font-family:var(--serif);font-weight:400;letter-spacing:-.012em;font-size:clamp(27px,3.6vw,42px);line-height:1.22;margin:0;max-width:24ch;text-wrap:balance}
+.hero .verse.lg{font-size:clamp(23px,2.9vw,33px);max-width:30ch}
+.hero cite{color:#fff;font-size:15.5px;margin-top:12px}.hero .refl{margin:8px 0 0;font-size:16.5px;line-height:1.5;color:#f3efe4;max-width:52ch}
+.stack{display:grid;gap:36px}.stack>*{margin:0}
+.home{padding-top:0}
+.soscard{position:relative;margin-top:-44px;width:100%;justify-content:flex-start;text-align:left;gap:16px;padding:16px 18px;border-radius:var(--r);background:var(--peach);color:var(--peachink);box-shadow:var(--sh2);font-weight:400}
+.soscard .o{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--claybtn);color:#fff}
+.soscard span span{display:block;font-size:15.5px;line-height:1.4}.soscard strong{display:block;font-family:var(--serif);font-weight:500;font-size:20px;line-height:1.2;margin-bottom:3px}
+.soscard>.i{margin-left:auto;opacity:.6}
+.capa{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:290px;border-radius:24px;overflow:hidden;color:#fff;text-decoration:none;padding:24px;background:#2c3721;box-shadow:var(--sh2)}
+.capa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s}
+.capa:hover img{transform:scale(1.02)}
+.capa::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0d120a1a 20%,#0d120ab3 66%,#0d120ae0)}
+.capa h2{margin:0 0 6px;font-size:clamp(26px,3vw,34px)}.capa p{margin:0;color:#f1ede2;font-size:16px;line-height:1.45}.capa .eye{color:#f8dcc0;margin-bottom:6px}
+.capa .ir{display:inline-flex;align-items:center;gap:9px;align-self:flex-start;margin-top:16px;background:#fffdf7;color:#2a2c22;border-radius:99px;padding:11px 22px 11px 18px;font-weight:700}.capa .ir .i{width:20px;height:20px}
+.next .calma{background:var(--olbg);border-radius:24px;padding:26px 24px}.next .calma p{margin:0 0 6px}
+.ltypes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.ltypes a{display:flex;align-items:center;gap:12px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:650;line-height:1.25;border-radius:16px;padding:14px 16px;min-height:68px;box-shadow:var(--sh)}
+.ltypes .i{color:var(--ol)}.ltypes a[aria-current]{background:var(--olbg)}
+.moods{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:18px;max-width:640px}
+.moods button{flex-direction:column;justify-content:flex-start;gap:8px;background:none;color:var(--soft);padding:0;border-radius:16px;font-size:14px;font-weight:650;line-height:1.2}
+.moods b{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--ol);transition:background .2s,color .2s}.moods .i{width:27px;height:27px}
+.moods [aria-pressed=true]{color:var(--ink)}.moods [aria-pressed=true] b{background:var(--ol);color:var(--bg)}
+.reply{background:var(--olbg);border-radius:16px;padding:18px 20px;margin-top:18px;animation:surge .4s}
+/* listas */
+.seg{display:flex;background:color-mix(in srgb,var(--line) 60%,transparent);border-radius:99px;padding:4px;margin:0 0 24px;max-width:420px}
+.seg a,.seg button{flex:1;min-height:44px;padding:8px 14px;border-radius:99px;display:grid;place-items:center;text-decoration:none;font-weight:700;font-size:16px;color:var(--soft);background:none}
+.seg [aria-current],.seg [aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+.path{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start}
+.prog{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin:8px 0 20px}.prog span{display:block;height:100%;background:var(--ol);border-radius:9px;transition:width .5s}
+.steps{display:grid;gap:4px}#steps button{margin:0 -8px}.steps h3{font-size:20px;margin:20px 0 6px}.steps h3:first-child{margin-top:0}
+.steps button{justify-content:flex-start;text-align:left;gap:14px;background:none;color:var(--ink);border-radius:18px;padding:8px;font-weight:650;line-height:1.3}
+.steps button>span{flex:1}.steps small{display:block;font-weight:400;font-size:14.5px;color:var(--soft);margin-top:3px}
+.steps button[aria-current]{background:var(--card);box-shadow:var(--sh)}
+.th{position:relative;width:116px;aspect-ratio:16/10;border-radius:13px;overflow:hidden;flex:none;background:var(--line)}.th img{width:100%;height:100%;object-fit:cover;display:block}
+.ok{width:28px;height:28px;border-radius:50%;background:var(--olbg);color:var(--ol);display:grid;place-items:center;flex:none}.ok .i{width:17px;height:17px;stroke-width:2.5}
+#lsteps button{background:var(--card);box-shadow:var(--sh);padding:14px 16px;min-height:62px;margin-bottom:4px}#lsteps .i{color:var(--ol)}#lsteps button[aria-current]{background:var(--olbg)}
+/* leitura */
+.back{display:none}.det{scroll-margin-top:80px}
+.lesson>p,.tx p{font-family:var(--read);font-size:18.5px;line-height:1.7}.lesson>p.eye{font:700 14.5px/1.5 "Nunito Sans",sans-serif}
+.lesson h2{font-size:clamp(28px,3.2vw,36px)}
+.lesson blockquote,.loss blockquote{margin:20px 0 24px;padding:0}
+.lesson blockquote p{margin:0;font-family:var(--serif);font-weight:400;font-size:25px;line-height:1.32;letter-spacing:-.01em;color:var(--ol)}
+.vw{position:relative;margin:0 0 22px;border-radius:18px;overflow:hidden;background:#1a2013;aspect-ratio:16/9}
+.dv{width:100%;height:100%;display:block;object-fit:cover}.vw.on .dv{object-fit:contain}
+.vplay{position:absolute;inset:0;width:100%;height:100%;border-radius:0;background:linear-gradient(#0d120a1f,#0d120a66);color:#fff}
+.vplay b{width:76px;height:76px;border-radius:50%;background:#fffdf7;color:#2c3721;display:grid;place-items:center;padding-left:4px;box-shadow:0 8px 30px #0006}.vplay .i{width:34px;height:34px}.vw.on .vplay{display:none}
+.tx summary,.acc summary{cursor:pointer;font-weight:700;min-height:52px;display:flex;align-items:center;gap:10px;list-style:none}
+.tx summary::-webkit-details-marker,.acc summary::-webkit-details-marker{display:none}
+.tx summary{color:var(--ol)}summary .i{transition:transform .25s}details[open]>summary .i.v{transform:rotate(180deg)}
+.q{background:var(--peach);color:var(--peachink);border-radius:18px;padding:20px 22px;margin-top:20px}.q p{margin:6px 0 0;font-family:var(--read);font-size:18.5px;line-height:1.6}
+.step{background:var(--olbg);border-radius:18px;padding:20px 22px;margin-top:20px}.step p{margin:6px 0 0}
+.day .pray{margin:24px 0 0;font-style:normal}.pray strong{display:block;font:700 16px/1.5 "Nunito Sans",sans-serif;margin-bottom:4px}
+.listen{display:flex;align-items:center;gap:14px;margin:4px 0 22px;padding:12px 18px 12px 12px;border-radius:99px;background:var(--olbg)}
+.pp{width:54px;height:54px;min-height:54px;padding:0;border-radius:50%;flex:none}.pp .i{width:26px;height:26px}
+.pt{flex:1}.pt strong{display:block;line-height:1.2}.pc{font-variant-numeric:tabular-nums;min-width:2.6em;text-align:right}
+.pt input{-webkit-appearance:none;appearance:none;width:100%;border:0;padding:0;height:26px;background:transparent;display:block;margin:0;cursor:pointer}
+.pt input::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(90deg,var(--ol) var(--k,0%),light-dark(#c7d1b0,#46523a) var(--k,0%))}
+.pt input::-moz-range-track{height:5px;border-radius:5px;background:light-dark(#c7d1b0,#46523a)}.pt input::-moz-range-progress{height:5px;border-radius:5px;background:var(--ol)}
+.pt input::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:var(--ol);margin-top:-5px}.pt input::-moz-range-thumb{width:15px;height:15px;border:0;border-radius:50%;background:var(--ol)}
+.tips{display:grid;gap:14px;margin:12px 0 0}.tips div{position:relative;padding-left:36px}
+.tips .i{position:absolute;left:0;top:2px;color:var(--ol)}.tips.no .i{color:var(--clay)}
+.loss h3{margin-top:30px}.loss .safe h3{margin-top:0}
+.safe{background:var(--peach);color:var(--peachink);border-radius:18px;padding:20px 22px;margin:0 0 20px}.safe ul{margin:0;padding-left:20px}.safe li{margin:4px 0}.safe a{color:inherit}
+.safe .calln{padding:12px 8px;margin:0 -8px;font-weight:800;font-size:18px}
+/* 30 dias */
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:8px}
+.days button{aspect-ratio:1;min-height:0;padding:0;border-radius:50%;background:var(--card);color:var(--ink);box-shadow:var(--sh);font-size:16px}
+.days button.done{background:var(--olbg);color:var(--ol)}.days .i{width:19px;height:19px;stroke-width:2.4}
+.days button.today{box-shadow:inset 0 0 0 2px var(--clay)}
+.days .wk{grid-column:1/-1;margin-top:14px}.days .wk strong{display:block;font:450 19px/1.3 var(--serif)}
+#trGo{width:100%;margin-bottom:6px}
+/* orar */
+.or{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}.saved{display:grid;gap:28px}
+.lam{position:relative;isolation:isolate;overflow:hidden;border-radius:26px;background:#2b2f3a;color:#fff;padding:24px;min-height:540px;display:flex;flex-direction:column;box-shadow:var(--sh2)}
+.lam>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;z-index:-2}
+.lam::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#14161cb3,#14161c99 45%,#14161cd9)}
+.lam .st{flex:1;display:flex;flex-direction:column;justify-content:center;animation:surge .5s}.lam .st h2{font-size:32px;margin-bottom:10px}.lam .st p{color:#efeae0;margin:0;max-width:44ch}
+.lam blockquote{margin:26px 0 0;padding:0}.lam blockquote p{font:400 27px/1.3 var(--serif);color:#fbdcc0}
+.lam .muted{color:#e6e0d4}.lam button{background:#fffdf7;color:#2a2c22}.lam button.ghost{background:#ffffff1c;color:#fff;box-shadow:none}
+.pd{display:flex;gap:6px;margin-bottom:14px}.pd i{flex:1;height:4px;border-radius:5px;background:#ffffff40;transition:background .4s}.pd i.on{background:#fbdcc0}
+.pedido .o{width:48px;height:48px;border-radius:50%;background:var(--olbg);color:var(--ol);display:grid;place-items:center;margin-bottom:14px}.pedido p.small{margin:16px 0 0}
+.list{display:grid;gap:14px;margin-top:14px}.entry{background:var(--card);border-radius:18px;padding:16px 20px}
 .entry .meta{font-size:14px;color:var(--soft);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .entry dl{margin:.4em 0 0}.entry dt{font-weight:700;font-size:14px;color:var(--soft);margin-top:8px}.entry dd{margin:0;white-space:pre-wrap}
-.entry button{padding:4px 12px;min-height:36px;font-size:14px;background:transparent;color:var(--soft);border:1px solid var(--line)}
-.list{display:grid;gap:14px;margin-top:14px}
-/* trilha 30 dias */
-.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.days button{aspect-ratio:1;min-height:40px;padding:0;border-radius:50%;background:var(--card);color:var(--ink);border:2px solid var(--line);font-weight:700;font-size:15px}
-.days button.done{background:var(--ol);border-color:var(--ol);color:var(--bg)}
-.days button.today{border-color:var(--rose)}
-.days button[aria-current]{outline:3px solid var(--ol);outline-offset:2px}
-.days .wk{grid-column:1/-1;font-size:13px;font-weight:700;color:var(--soft);margin-top:6px;text-transform:uppercase;letter-spacing:.04em}
-.day .step{background:var(--olbg);border-radius:16px;padding:14px 18px;margin-top:16px}
-.day .listen{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 14px;padding:10px 14px;border-radius:16px;background:var(--olbg)}
-.day .listen strong{font-size:.95rem}
-.day .listen audio{flex:1;min-width:220px;height:40px}
-.day .pray{font-style:italic;margin-top:16px;padding-left:14px;border-left:3px solid var(--line)}
-.day blockquote{margin:16px 0;padding:14px 18px;border-radius:16px;background:var(--olbg)}
-.day blockquote p{font-family:Fraunces,serif;font-size:20px;margin:0 0 6px}
+.entry button{padding:4px 14px;min-height:40px;font-size:14px;background:transparent;color:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
+/* bíblia */
+.pass{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 36px}
+.pass a{background:var(--card);border-radius:16px;padding:14px 16px;text-decoration:none;color:var(--ink);box-shadow:var(--sh);line-height:1.35;font-size:15.5px}.pass strong{display:block;font:500 18px/1.3 var(--serif);color:var(--ol)}
+.books{display:grid;grid-template-columns:repeat(3,1fr);column-gap:28px}.books a{display:flex;justify-content:space-between;align-items:center;min-height:52px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);font-weight:600}.books span{color:var(--soft);font-weight:400;font-size:15px}
+.caps{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:10px}.caps a{aspect-ratio:1;display:grid;place-items:center;background:var(--card);border-radius:16px;color:var(--ink);text-decoration:none;font-weight:700;box-shadow:var(--sh)}
+.bback{display:inline-flex;align-items:center;gap:4px;min-height:48px;font-weight:700;text-decoration:none;margin-left:-6px}
+.cap1{max-width:680px;margin:0 auto}.cap1 .hd{display:flex;align-items:center;justify-content:space-between}
+.aa{background:var(--card);color:var(--ink);box-shadow:var(--sh);padding:8px 14px;min-height:44px}
+.vs{font-family:var(--read);font-size:calc(19px*var(--z,1));line-height:1.75;margin-top:18px}
+.vs p{margin:0 0 .5em;max-width:none;border-radius:10px}.vs sup{font:700 12.5px/0 "Nunito Sans",sans-serif;color:var(--clay);margin-right:5px}
+.vs p.tit{color:var(--soft);font-size:.88em;margin-bottom:1em}.vs p.hit{background:var(--peach);box-shadow:0 0 0 8px var(--peach)}
+.pn{display:flex;justify-content:space-between;gap:10px;margin:32px 0 20px}
 /* ajuda */
-.sos{background:var(--rose);color:#fff}
-.sos a{color:#fff}
-.big{font-family:Fraunces,serif;font-size:clamp(40px,7vw,60px);line-height:1}
-.contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:18px}
-.contacts .call{display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;margin-bottom:8px}
-.contacts .call span{font-family:"Nunito Sans",sans-serif;font-size:16px;font-weight:700;background:#fff;color:#3a1714;border-radius:99px;padding:14px 20px}
-.safe .calln{padding:12px 8px;margin:0 -8px;font-weight:800;font-size:18px}
-.contacts>div{background:#ffffff2a;border-radius:18px;padding:16px}
-.tips{display:grid;gap:10px;margin-top:12px}
-.tips div{background:var(--card);border-radius:16px;padding:14px 18px}
-.tips.no div{border-left:4px solid var(--rose)}.tips.yes div{border-left:4px solid var(--ol)}
-/* SOS */
-.next{display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:space-between;border-left:5px solid var(--ol)}
-.next>div{flex:1 1 280px}.next h2{margin:0 0 .25em}.next p{margin:0}.next .eye{font-weight:700;color:var(--ol);font-size:15px;margin-bottom:4px}
-.det{scroll-margin-top:80px}
-.nightcard{background:#141a26;color:#e4e2d6;display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:space-between}
-.nightcard>div{flex:1 1 280px}.nightcard h2{margin:0 0 .25em}.nightcard p{margin:0}.nightcard .btnl{background:#d9c79a;color:#141a26}
-/* noite: tela quase preta, para não despertar */
-.ov.night{background:#06080c;color:#b9b4a2}
-.ov.night .opts{display:grid;gap:18px;max-width:460px;width:100%;text-align:left}
-.ov.night fieldset{border:0;margin:0;padding:0}.ov.night legend{font-weight:700;padding:0;margin-bottom:8px}
-.ov.night .chips{margin:0}.ov.night .chips button{background:transparent;color:#b9b4a2;border-color:#3a3f4a}
-.ov.night .chips button[aria-pressed=true]{background:#b9b4a2;color:#06080c;border-color:#b9b4a2}
-.ov.night .ctrl button{background:#b9b4a2;color:#06080c}.ov.night button.quiet{background:transparent;color:#8f8b7d;border:1px solid #3a3f4a}
-.ov.night .help{color:#8f8b7d}.ov.night .help a{color:#b9b4a2}
-.ov.night .cap{transition:opacity 2.5s;min-height:7em}.ov.night .cap cite{display:block;font-size:16px;margin-top:12px;color:#8f8b7d}
-#ntVerse{font-family:Fraunces,Georgia,serif;font-size:21px;line-height:1.4;margin:0}#ntVerse cite{display:block;font-size:15px;margin-top:6px;color:#8f8b7d}
-.ov.night.dim .cap{color:#7d796c}
-.sosbtn{background:#d9534a;color:#fff;font-weight:800;letter-spacing:.02em;padding:8px 18px}
-.soscard{background:#fbe3df;color:#3a1714;border-radius:22px;padding:clamp(18px,3vw,28px);display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:space-between}
-:root[data-theme=dark] .soscard{background:#3a1d1a;color:#fbe3df}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .soscard{background:#3a1d1a;color:#fbe3df}}
-.soscard h2{margin:0 0 .2em}.soscard p{margin:0}
-.soscard button{background:#d9534a;color:#fff;font-size:20px;padding:16px 34px;min-height:60px;box-shadow:0 6px 0 #a8352e}
-.ov{position:fixed;inset:0;z-index:50;background:#1f2a17;color:#f3efe6;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:max(16px,env(safe-area-inset-top)) max(5vw,16px) max(16px,env(safe-area-inset-bottom));overflow-y:auto;text-align:center}
-.ov header{all:unset;display:flex;justify-content:space-between;align-items:center;width:100%;max-width:760px}
+.call{display:flex;align-items:center;gap:16px;background:var(--card);border-radius:18px;padding:16px 18px;text-decoration:none;color:var(--ink);box-shadow:var(--sh);line-height:1.4;font-size:15.5px}
+.call b{font:450 34px/1 var(--serif);width:62px;flex:none;color:var(--clay)}.call strong{display:block;font-size:17px}.call>span{flex:1}
+.call em{font-style:normal;font-weight:700;background:var(--claybtn);color:#fff;border-radius:99px;padding:11px 18px;font-size:16px;display:inline-flex;gap:7px;align-items:center}.call em .i{width:18px;height:18px}
+.calls{display:grid;gap:10px;margin:16px 0 36px}
+.acc{border-top:1px solid var(--line)}.acc:last-of-type{border-bottom:1px solid var(--line)}.acc summary{min-height:68px;font:450 21px/1.25 var(--serif);justify-content:space-between}.acc>div{padding:0 0 26px}
+/* mais */
+.menu{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);margin:0 0 28px;overflow:hidden}
+.menu a{display:flex;gap:16px;align-items:center;color:var(--ink);text-decoration:none;padding:15px 18px;position:relative}
+.menu a+a::before{content:"";position:absolute;top:0;left:76px;right:0;border-top:1px solid var(--line)}
+.menu .o{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--olbg);color:var(--ol);flex:none}.menu .o.c{background:var(--peach);color:var(--clay)}
+.menu span{flex:1;font-size:15px;line-height:1.4;color:var(--soft)}.menu strong{display:block;color:var(--ink);font-size:17px}.menu>a>.i{color:var(--soft);width:20px;height:20px}
+.off{margin-bottom:28px}.off .prog{margin:14px 0}
+footer{padding:28px max(5vw,18px) 36px;color:var(--soft);font-size:14.5px;text-align:center}footer a{color:inherit}
+/* telas cheias */
+.ov{position:fixed;inset:0;z-index:50;background:#12170f;color:#f6f1e6;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:max(16px,env(safe-area-inset-top)) max(5vw,18px) max(18px,env(safe-area-inset-bottom));overflow-y:auto;text-align:center;isolation:isolate}
+#ov::before{content:"";position:fixed;inset:0;z-index:-2;background:url(img/manha.jpg) 50% 40%/cover;opacity:calc(.12 + .5*var(--k,0));transition:opacity 6s}
+#ov::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,#12170f8c,#12170fa6 50%,#12170fcc)}
+.ov header{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;max-width:760px;text-align:left}.ov header strong{font:450 20px/1.25 var(--serif)}
+.ov button.x{background:#ffffff1f;color:inherit;width:48px;height:48px;min-height:48px;padding:0;flex:none}
 .ov .stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;width:100%;max-width:760px;padding:16px 0}
-.ov .orb{width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff4d8,#e6c98f 60%,#c9a35c);box-shadow:0 0 70px #e6c98f66;transition:transform 4s ease-in-out;flex:none;margin:40px 0}
-.ov .orb.big{transform:scale(1.8)}
-.ov .cap{font-family:Fraunces,Georgia,serif;font-size:clamp(20px,3vw,26px);line-height:1.4;max-width:34em;min-height:4.2em;white-space:pre-line}
-.ov .ctrl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.ov .ctrl button{background:#e6c98f;color:#1f2a17}
-.ov .ctrl button.ghost{background:transparent;color:#f3efe6;border:2px solid #ffffff44}
-.ov .help{font-size:15px;color:#d6dcc8;max-width:760px}
-.ov .help strong{color:#fff;font-size:18px}
-.ov .pdots{display:flex;gap:6px}.ov .pdots i{width:28px;height:5px;border-radius:3px;background:#ffffff2a}.ov .pdots i.on{background:#e6c98f}
-.ov .after{text-align:left;max-width:520px;display:grid;gap:10px}
-.ov .after div{background:#ffffff14;border-radius:14px;padding:12px 16px}
-@media(prefers-reduced-motion:reduce){.ov .orb{transition:none}}
-footer{padding:24px max(5vw,16px);color:var(--soft);font-size:14px;text-align:center}
-.ltypes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin-top:14px}
-.ltypes a{display:block;background:var(--card);color:var(--ink);text-decoration:none;font-weight:700;border-radius:16px;padding:14px 18px;border-left:4px solid var(--ol)}
-.ltypes a:hover{background:var(--olbg)}
-.safe{background:var(--rose);color:#fff;border-radius:18px;padding:16px 20px;margin:4px 0 18px}
-.safe h3{margin:0 0 8px;color:#fff}.safe a{color:#fff}
-.safe ul{margin:0;padding-left:20px}.safe li{margin:4px 0}
-.loss h3{margin-top:20px}
-.loss .listen,.lesson .listen{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 14px;padding:10px 14px;border-radius:16px;background:var(--olbg)}
-.loss .listen strong,.lesson .listen strong{font-size:.95rem}.loss .listen audio,.lesson .listen audio{flex:1;min-width:220px;height:40px}
-.btnl{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border-radius:99px;font-weight:700;text-decoration:none;background:var(--ol);color:var(--bg)}
-.btnl.gh{background:transparent;color:var(--ink);border:2px solid var(--line)}
-/* ===== interface ===== */
-html{-webkit-text-size-adjust:100%}button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.small{font-size:14px;margin:10px 0 0}.intro{color:var(--soft)}
-#tabs{display:none}
-.hero .txt{position:relative;inset:auto;padding-bottom:clamp(125px,17vw,200px)}
-.hero svg{position:absolute;inset:0;height:100%}
-h1,h2{text-wrap:balance}.hero h1{margin-bottom:.6em}.hero .eye{font-size:14px;font-weight:700;color:#5b4636;margin:0 0 4px}
-.hero .verse{margin:0;font-size:clamp(21px,2.6vw,27px)}.hero .refl{font-size:16px;margin:10px 0 0;color:#4a3a2d}
-.stack{display:grid;gap:20px}.stack>*{margin:0}
-.next{border:0;background:var(--deep);color:#f3efe6;border-radius:22px;padding:clamp(20px,3vw,32px)}
-:root[data-theme=dark] .next{background:#2a3320}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .next{background:#2a3320}}
-.next .eye{color:#cdd8b4}.next p{color:#dfe5d2}.next .btnl{background:#f3efe6;color:#2e3a22}.next .btnl.gh{background:transparent;color:#f3efe6;border-color:#ffffff55}
-.soscard button{font-size:18px;padding:12px 28px;min-height:52px;box-shadow:none}
-#lossBox h2{margin-bottom:.2em}
-.ltypes{grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}
-.ltypes a{border:2px solid transparent;display:flex;align-items:center;min-height:56px;line-height:1.3}
-.ltypes a[aria-current]{border-color:var(--ol);background:var(--olbg)}
-.steps button.vid{padding:8px;gap:14px}.steps .vid img{width:96px;height:54px;border-radius:10px;object-fit:cover;flex:none;background:var(--line)}
-.steps button span{flex:1;line-height:1.3}.steps small{display:block;font-weight:400;font-size:14px;color:var(--soft);margin-top:2px}
-.steps button.vid b{width:28px;height:28px;margin-right:6px}
-.back{display:none}
-.lesson .q{border:0;background:var(--bg);padding:18px}
-.tips div{border-left:0!important;padding:14px 18px 14px 46px;position:relative}
-.lesson .tips div{background:var(--bg)}
-.tips div::before{position:absolute;left:18px;top:14px;font-weight:800;content:"✓";color:var(--ol)}.tips.no div::before{content:"✕";color:var(--rose)}
-.listen{display:flex;align-items:center;gap:14px;margin:6px 0 16px;padding:12px 16px 12px 12px;border-radius:16px;background:var(--olbg)}
-.loss .listen,.lesson .listen,.day .listen{flex-wrap:nowrap;padding:12px 16px 12px 12px;gap:14px}
-.pp{width:52px;height:52px;min-height:52px;padding:0;border-radius:50%;display:grid;place-items:center;flex:none}.pp svg{width:26px;height:26px;fill:currentColor}
-.pt{flex:1}.pt strong{display:block;line-height:1.2}.pc{font-variant-numeric:tabular-nums;min-width:2.6em;text-align:right}
-.pt input{-webkit-appearance:none;appearance:none;border:0;padding:0;height:26px;background:transparent;display:block;margin:0;cursor:pointer}
-.pt input::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(90deg,var(--ol) var(--k,0%),light-dark(#c9d3b2,#46523a) var(--k,0%))}
-.pt input::-moz-range-track{height:5px;border-radius:5px;background:light-dark(#c9d3b2,#46523a)}.pt input::-moz-range-progress{height:5px;border-radius:5px;background:var(--ol)}
-.pt input::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:var(--ol);margin-top:-5px}.pt input::-moz-range-thumb{width:15px;height:15px;border:0;border-radius:50%;background:var(--ol)}
-#trGo{margin:0 0 14px}
-.pedido h2{margin-bottom:.3em}.pedido p{margin:0}.pedido p.small{margin-top:14px}.lam blockquote{margin:16px 0 0;padding:16px 18px;border-radius:16px;background:var(--olbg)}.lam blockquote p{margin:0;font-family:Fraunces,serif;font-size:21px}
-.or{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:start}
-.lam .st{background:none;padding:0;margin:0}.lam .st h2{margin:0 0 .2em}.lam .st[data-st]{min-height:190px}
-.pd{display:flex;gap:6px;margin-bottom:14px}.pd i{flex:1;height:5px;border-radius:5px;background:var(--line)}.pd i.on{background:var(--ol)}
-.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.menu{display:grid;gap:10px;margin-top:8px}
-.menu a{display:flex;gap:16px;align-items:center;background:var(--card);color:var(--ink);text-decoration:none;border-radius:18px;padding:16px 18px}
-.menu svg{width:28px;height:28px;flex:none;stroke:var(--ol)}.menu strong{display:block;font-size:18px;line-height:1.3}.menu span{color:var(--soft);font-size:15px;line-height:1.4}.menu strong{color:var(--ink)}
-.menu svg,#tabs svg{fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:760px){
-  header #nav{display:none}header .wrap{padding-top:max(8px,env(safe-area-inset-top))}
-  body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
-  #tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:0;overflow:visible;-webkit-mask-image:none;mask-image:none;padding:0 4px env(safe-area-inset-bottom);position:fixed;inset:auto 0 0;z-index:6;max-width:none;background:var(--bg);border-top:1px solid var(--line)}
-  #tabs a{flex-direction:column;justify-content:center;gap:3px;min-height:64px;padding:6px 0;border-radius:0;font-size:12.5px;font-weight:600;color:var(--soft);line-height:1.1}
-  #tabs svg{width:26px;height:26px;stroke:currentColor}
-  #tabs a[aria-current]{background:none;color:var(--ol);font-weight:800}#tabs a[aria-current] svg{stroke-width:2.3}
-  h1{font-size:32px}h2{font-size:25px}
-  .band.home{padding-top:18px}.stack{gap:16px}
-  .soscard{flex-wrap:nowrap;gap:12px;padding:16px}.soscard h2{font-size:19px}.soscard p{font-size:15px;line-height:1.4}.soscard button{padding:12px 18px;font-size:16px;flex:none}
-  .ltypes{grid-template-columns:1fr 1fr;gap:8px}.ltypes a{padding:10px 14px;font-size:15.5px}
-  .next .btnl,.nightcard .btnl{width:100%;justify-content:center}.next>div,.nightcard>div{flex-basis:100%}
-  /* no celular: a lista e o conteúdo são telas separadas */
+.ov .orb{width:112px;height:112px;border-radius:50%;background:radial-gradient(circle at 42% 38%,#fffaf0,#fbdcb4 55%,#eeb27c);box-shadow:0 0 0 16px #fbdcb41c,0 0 0 34px #fbdcb40f,0 0 90px #fbcf9a80;transition:transform 4s ease-in-out;flex:none;margin:56px 0}
+.ov .orb.big{transform:scale(1.45)}
+.ov .cap{font-family:var(--serif);font-weight:400;font-size:clamp(21px,3vw,27px);line-height:1.4;max-width:32em;min-height:4.2em;white-space:pre-line;margin:0}
+.ov .ctrl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.ov .ctrl button{background:#fffdf7;color:#2a2c22;min-width:132px}.ov .ctrl button.ghost{background:#ffffff1f;color:#fff;box-shadow:none}
+.ov .help{font-size:15.5px;color:#e6e2d6;max-width:52ch;margin:16px auto 0}
+.ov .pdots{display:flex;gap:6px}.ov .pdots i{width:26px;height:4px;border-radius:3px;background:#ffffff33;transition:background .6s}.ov .pdots i.on{background:#fbdcb4}
+.ov .after{text-align:left;max-width:520px;display:grid;gap:10px}.ov .after div{background:#ffffff1f;border-radius:16px;padding:14px 18px}.ov .after a{color:#fbdcb4}
+.ov.night{background:#06080c;color:#b9b4a2}
+.ov.night .opts{display:grid;gap:22px;max-width:460px;width:100%;text-align:left}
+.ov.night fieldset{border:0;margin:0;padding:0}.ov.night legend{font-weight:700;padding:0;margin-bottom:10px}
+.ov.night .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.ov.night .chips.t3{grid-template-columns:repeat(3,1fr)}.ov.night .chips.t2{grid-template-columns:repeat(2,1fr)}
+.ov.night .chips button{background:#12151c;color:#a8a392;border-radius:16px;padding:10px 6px;font-size:15px;font-weight:650;line-height:1.2}
+#ntSound button{flex-direction:column;gap:7px;min-height:82px}
+.ov.night .chips button[aria-pressed=true]{background:#d8c7a0;color:#06080c}
+.ov.night .ctrl button{background:#d8c7a0;color:#06080c}.ov.night .ctrl button.quiet{background:transparent;color:#8f8b7d;box-shadow:inset 0 0 0 1px #3a3f4a}
+.ov.night button.x{background:#12151c;color:#a8a392}
+.ov.night .help{color:#8f8b7d}.ov.night .help a{color:#b9b4a2}
+.ov.night .cap{transition:opacity 2.5s;min-height:7em}.ov.night .cap cite{font-size:16px;margin-top:12px;color:#8f8b7d}
+#ntVerse{font-family:var(--serif);font-size:23px;line-height:1.35;margin:0}#ntVerse cite{color:#8f8b7d;font-family:"Nunito Sans",sans-serif}
+.ov.night.dim .cap{color:#7d796c}
+@media(max-width:1180px){#nav{overflow-x:auto}#nav a{padding:10px 9px;font-size:14.5px}}
+@media(max-width:960px){
+  #nav{display:none}header.top .wrap{padding-top:max(10px,env(safe-area-inset-top))}
+  body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+  #tabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;inset:auto 0 0;z-index:6;padding:0 4px env(safe-area-inset-bottom);background:color-mix(in srgb,var(--card) 94%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 -1px 0 var(--line)}
+  #tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:66px;font-size:12.5px;font-weight:650;color:var(--soft);line-height:1.1;text-decoration:none}
+  #tabs a[aria-current]{color:var(--ol);font-weight:800}#tabs a[aria-current] .i{stroke-width:2.3}
+  .path,.or{grid-template-columns:minmax(0,1fr)}
   .view:not(.open) .det{display:none}
-  .view.open .path>div:first-child,.view.open h1,.view.open .intro{display:none}
-  .view.open .band{padding-top:6px}
-  .view.open .det .card{background:none;padding:0;border-radius:0}
-  .view.open .lesson .q,.view.open .tips div{background:var(--card)}
-  .back{display:inline-flex;align-items:center;min-height:48px;font-weight:700;text-decoration:none;font-size:16px}
-  .steps button[aria-current]{outline:0}
-  .view.open p:has(>#markDone),.view.open p:has(>#dayDone){flex-direction:column}
-  .dv{border-radius:14px}
-  .or{display:grid;grid-template-columns:minmax(0,1fr)}
-  .contacts{gap:10px}.contacts>div{padding:14px}
+  .view.open .path>div:first-child,.view.open h1:not(#bib h1),.view.open .intro,.view.open .seg{display:none}
+  .view.open .band{padding-top:2px}.view.open .det .card{background:none;box-shadow:none;padding:0;border-radius:0}
+  .back{display:inline-flex;align-items:center;gap:4px;min-height:50px;font-weight:700;text-decoration:none;margin-left:-6px}
+  .steps button[aria-current],#lsteps button[aria-current]{background:none;box-shadow:none}#lsteps button[aria-current]{background:var(--card);box-shadow:var(--sh)}
+  .lesson>.acts{flex-direction:column}.lesson>.acts>*{width:100%}
+  .books{grid-template-columns:1fr 1fr;column-gap:22px}
 }
+@media(max-width:640px){
+  .stack{gap:34px}.ltypes,.pass{grid-template-columns:1fr 1fr}
+  .ltypes a{flex-direction:column;align-items:flex-start;gap:10px;font-size:16px}.ltypes a:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row;align-items:center}
+  .seg{max-width:none}#moodBox{padding-inline:14px}#moodBox>h2,#moodBox>.muted{padding-inline:6px}.moods{gap:4px}.moods button{font-size:13px}
+  .acts .btnl,.acts button{flex:1 1 auto}
+  .call em span{display:none}.call em{padding:14px}.call{gap:12px;padding:14px 16px}
+  .logo{font-size:20px}.capa{min-height:320px}
+}
+@media(max-width:360px){.sosbtn .i{display:none}.soscard{gap:12px;padding:14px}.call b{width:52px;font-size:30px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-  <a class="logo" href="#inicio">Entre Lágrimas</a>
-  <button class="sosbtn" id="sosTop" type="button" aria-label="Impacto: acabei de receber uma notícia difícil">Impacto</button>
+<!-- Ícones: Lucide (licença ISC), https://lucide.dev/license -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-a-large-small" viewBox="0 0 24 24"><path d="m15 16 2.536-7.328a1.02 1.02 1 0 1 1.928 0L22 16" /><path d="M15.697 14h5.606" /><path d="m2 16 4.039-9.69a.5.5 0 0 1 .923 0L11 16" /><path d="M3.304 13h6.392" /></symbol><symbol id="i-armchair" viewBox="0 0 24 24"><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3" /><path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z" /><path d="M5 18v2" /><path d="M19 18v2" /></symbol><symbol id="i-audio-lines" viewBox="0 0 24 24"><path d="M2 10v3" /><path d="M6 6v11" /><path d="M10 3v18" /><path d="M14 8v7" /><path d="M18 5v13" /><path d="M22 10v3" /></symbol><symbol id="i-baby" viewBox="0 0 24 24"><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5" /><path d="M15 12h.01" /><path d="M19.38 6.813A9 9 0 0 1 20.8 10.2a2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1" /><path d="M9 12h.01" /></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16" /><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol><symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /><path d="M8 13h.01" /><path d="M12 13h.01" /><path d="M16 13h.01" /><path d="M8 17h.01" /><path d="M12 17h.01" /><path d="M16 17h.01" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol><symbol id="i-circle-play" viewBox="0 0 24 24"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /><circle cx="12" cy="12" r="10" /></symbol><symbol id="i-cloud-rain" viewBox="0 0 24 24"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" /><path d="M16 14v6" /><path d="M8 14v6" /><path d="M12 16v6" /></symbol><symbol id="i-cloud-rain-wind" viewBox="0 0 24 24"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" /><path d="m9.2 22 3-7" /><path d="m9 13-3 7" /><path d="m17 13-3 7" /></symbol><symbol id="i-cloud-sun" viewBox="0 0 24 24"><path d="M12 2v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="M20 12h2" /><path d="m19.07 4.93-1.41 1.41" /><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128" /><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6" /></symbol><symbol id="i-cloudy" viewBox="0 0 24 24"><path d="M17.5 12a1 1 0 1 1 0 9H9.006a7 7 0 1 1 6.702-9z" /><path d="M21.832 9A3 3 0 0 0 19 7h-2.207a5.5 5.5 0 0 0-10.72.61" /></symbol><symbol id="i-door-open" viewBox="0 0 24 24"><path d="M10 21H2" /><path d="M10 3H7a2 2 0 0 0-2 2v16" /><path d="M14 12h.01" /><path d="M19 21V5a2 2 0 0 0-1.675-1.974l-6.163-1.013A1 1 0 0 0 10 3v18a1 1 0 0 0 1.124.992z" /><path d="M22 21h-3" /></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></symbol><symbol id="i-droplet" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7" /></symbol><symbol id="i-feather" viewBox="0 0 24 24"><path d="M14.086 18.412A2 2 0 0 1 12.67 19H5v-7.672a2 2 0 0 1 .586-1.414L11.75 3.75a6 6 0 1 1 8.49 8.49z" /><path d="M16 8 2 22" /><path d="M17.488 15H9" /></symbol><symbol id="i-flower-2" viewBox="0 0 24 24"><path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1" /><circle cx="12" cy="8" r="2" /><path d="M12 10v12" /><path d="M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5" /><path d="M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5" /></symbol><symbol id="i-hand-heart" viewBox="0 0 24 24"><path d="M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16" /><path d="m14.45 13.39 5.05-4.694C20.196 8 21 6.85 21 5.75a2.75 2.75 0 0 0-4.797-1.837.276.276 0 0 1-.406 0A2.75 2.75 0 0 0 11 5.75c0 1.2.802 2.248 1.5 2.946L16 11.95" /><path d="m2 15 6 6" /><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a1 1 0 0 0-2.75-2.91" /></symbol><symbol id="i-heart-crack" viewBox="0 0 24 24"><path d="M12.409 5.824c-.702.792-1.15 1.496-1.415 2.166l2.153 2.156a.5.5 0 0 1 0 .707l-2.293 2.293a.5.5 0 0 0 0 .707L12 15" /><path d="M13.508 20.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5a5.5 5.5 0 0 1 9.591-3.677.6.6 0 0 0 .818.001A5.5 5.5 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5z" /></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol><symbol id="i-music" viewBox="0 0 24 24"><path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19" /><circle cx="18" cy="16" r="3" /><circle cx="6" cy="19" r="3" /></symbol><symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1" /><rect x="5" y="3" width="5" height="18" rx="1" /></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></symbol><symbol id="i-sunrise" viewBox="0 0 24 24"><path d="M12 3v6" /><path d="M16 17a4 4 0 0 0-8 0" /><path d="m19.07 9.93-1.41 1.41" /><path d="M2 17h2" /><path d="M20 17h2" /><path d="M22 21H2" /><path d="m4.93 9.93 1.41 1.41" /><path d="m9 6 3-3 3 3" /></symbol><symbol id="i-unlink" viewBox="0 0 24 24"><path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13" /><path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11" /><path d="M17 20v2" /><path d="M2 7h2" /><path d="M20 17h2" /><path d="M7 2v2" /></symbol><symbol id="i-volume-x" viewBox="0 0 24 24"><path d="M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.7.7 0 0 0 11 19.298z" /><path d="m16.5 14.5 5-5" /><path d="m16.5 9.5 5 5" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol></svg>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#inicio"><svg viewBox="0 0 22 30" aria-hidden="true"><defs><clipPath id="gt"><path d="M11 0c4 7 11 13 11 19.500a11 10.500 0 0 1-22 0C0 13 7 7 11 0z"/></clipPath></defs><g clip-path="url(#gt)"><path fill="#f8d3b2" d="M0 0h22v30H0z"/><circle cx="11" cy="20" r="4.500" fill="#fff1d2"/><path fill="#98a478" d="M0 20q6-2 11-.5t11 0V30H0z"/><path fill="#5d6f3b" d="M0 24q6-1.500 11-.3t11-.2V30H0z"/></g></svg>Entre Lágrimas</a>
+  <button class="sosbtn" id="sosTop" type="button" aria-label="Impacto: acabei de receber uma notícia difícil"><svg class="i" aria-hidden="true"><use href="#i-hand-heart"/></svg>Impacto</button>
   <nav id="nav" aria-label="Menu principal">
-    <a href="#inicio">Hoje</a>
-    <a href="#perdas">Suas lágrimas</a>
-    <a href="#aprender">Devocionais</a>
-    <a href="#lamento">Orar</a>
-    <a href="#trilha">30 dias</a>
-    <a href="#noite">Noite</a>
-    <a href="#ajuda">Ajuda</a>
+    <a href="#inicio">Hoje</a><a href="#aprender">Devocionais</a><a href="#trilha">30 dias</a><a href="#lamento">Orar</a><a href="#biblia">Bíblia</a><a href="#perdas">Suas lágrimas</a><a href="#noite">Noite</a><a href="#ajuda">Ajuda</a><a href="#mais">Mais</a>
   </nav>
 </div></header>
 <nav id="tabs" aria-label="Menu">
-  <a href="#inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V20h-5.5v-5h-5v5H4z"/></svg>Hoje</a>
-  <a href="#aprender"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="3"/><path d="m10.5 9.5 4 2.5-4 2.5z"/></svg>Devocionais</a>
-  <a href="#trilha"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>30 dias</a>
-  <a href="#lamento"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19.5 6 15 15.5 5.5a2.1 2.1 0 0 1 3 3L9 18z"/><path d="M13 20h6"/></svg>Orar</a>
-  <a href="#mais"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7.5h14M5 12h14M5 16.5h14"/></svg>Mais</a>
+  <a href="#inicio"><svg class="i" aria-hidden="true"><use href="#i-house"/></svg>Hoje</a><a href="#aprender"><svg class="i" aria-hidden="true"><use href="#i-circle-play"/></svg>Devocionais</a><a href="#lamento"><svg class="i" aria-hidden="true"><use href="#i-hand-heart"/></svg>Orar</a><a href="#biblia"><svg class="i" aria-hidden="true"><use href="#i-book-open"/></svg>Bíblia</a><a href="#mais"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg>Mais</a>
 </nav>
 
 <main>
 <!-- HOJE -->
 <section class="view" id="v-inicio">
   <div class="hero">
-    <svg viewBox="0 0 1200 480" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Amanhecer sobre colinas">
-      <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dccb"/><stop offset=".7" stop-color="#f7c9a3"/><stop offset="1" stop-color="#f4b27f"/></linearGradient>
-        <radialGradient id="sun"><stop offset="0" stop-color="#fff4d8"/><stop offset=".45" stop-color="#ffe0a3" stop-opacity=".9"/><stop offset="1" stop-color="#ffd08a" stop-opacity="0"/></radialGradient>
-      </defs>
-      <rect width="1200" height="480" fill="url(#sky)"/>
-      <circle cx="880" cy="350" r="230" fill="url(#sun)"/>
-      <circle cx="880" cy="350" r="62" fill="#fff1d2"/>
-      <path d="M0 330 C180 290 320 300 470 320 S760 300 900 312 1100 290 1200 300 V480 H0Z" fill="#c9a68f" opacity=".75"/>
-      <path d="M0 365 C150 335 300 345 430 360 S700 350 840 362 1060 340 1200 352 V480 H0Z" fill="#9aa27a"/>
-      <path d="M0 405 C200 372 360 388 520 400 S820 384 980 398 1120 390 1200 394 V480 H0Z" fill="#6f7f4b"/>
-      <path d="M0 448 C220 420 420 436 620 444 S980 428 1200 438 V480 H0Z" fill="#4c5c30"/>
-      <path d="M690 455 c12 -20 28 -20 40 0 z M760 450 c8 -14 20 -14 28 0z" fill="#3c4a24"/>
-    </svg>
+    <img id="ceu" alt="">
     <div class="txt"><div>
-      <h1>Há consolo para quem chora</h1>
-      <p class="eye">Palavra para hoje</p>
+      <h1 id="ola">Há consolo para quem chora</h1>
       <p class="verse" id="dv"></p><cite id="dr"></cite>
       <p class="refl" id="dm"></p>
     </div></div>
   </div>
-
   <div class="band home"><div class="wrap stack" id="home">
-    <div class="soscard">
-      <div><h2>Acabou de receber a notícia?</h2><p>Uma voz calma respira e ora com você. Cerca de 3 minutos.</p></div>
-      <button type="button" id="sosHome">Impacto</button>
-    </div>
+    <button type="button" class="soscard" id="sosHome"><span class="o"><svg class="i" aria-hidden="true"><use href="#i-hand-heart"/></svg></span><span><strong>Acabou de receber a notícia?</strong><span>Uma voz calma respira e ora com você, por 3 minutos.</span></span><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
     <div id="lossBox">
       <h2>Que perda você está vivendo?</h2>
-      <p class="muted">Toda perda é luto. Escolha a sua para ler uma palavra pensada para ela.</p>
+      <p class="muted">Toda perda é luto. Há uma palavra para a sua.</p>
       <div class="ltypes" id="homeLoss"></div>
     </div>
     <div class="next" id="next" aria-live="polite"></div>
     <div class="card" id="moodBox">
       <h2>Como está o seu coração hoje?</h2>
       <p class="muted">Não existe resposta certa. Chorar não é falta de fé.</p>
-      <div class="chips" id="moods"></div>
+      <div class="moods" id="moods"></div>
       <div class="reply" id="moodReply" role="status" hidden></div>
     </div>
-    <div class="card nightcard" id="nightBand">
-      <div><h2>Não consegue dormir?</h2><p>Tela escura, a Palavra bem devagar e um som suave que desliga sozinho.</p></div>
-      <a class="btnl" href="#noite">Abrir a noite</a>
-    </div>
+    <a class="capa" id="nightBand" href="#noite"><img src="img/noite.jpg" alt="" loading="lazy"><h2>Não consegue dormir?</h2><p>A Palavra bem devagar e um som suave que desliga sozinho.</p><span class="ir"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg>Abrir a noite</span></a>
   </div></div>
 </section>
 
@@ -314,10 +286,10 @@ h1,h2{text-wrap:balance}.hero h1{margin-bottom:.6em}.hero .eye{font-size:14px;fo
 <section class="view" id="v-perdas">
   <div class="band"><div class="wrap">
     <h1>Suas lágrimas</h1>
-    <p class="intro">O luto não vem só com a morte. Escolha o que você está vivendo. Deus vê cada uma dessas dores.</p>
+    <p class="intro">O luto não vem só com a morte. Deus vê cada uma dessas dores.</p>
     <div class="path">
       <div><div class="steps" id="lsteps"></div></div>
-      <div class="det"><a class="back" href="#perdas">‹ Todas as perdas</a><article class="card lesson loss" id="loss"></article></div>
+      <div class="det"><a class="back" href="#perdas"><svg class="i" aria-hidden="true"><use href="#i-chevron-left"/></svg>Todas as perdas</a><article class="card lesson loss" id="loss"></article></div>
     </div>
   </div></div>
 </section>
@@ -325,15 +297,16 @@ h1,h2{text-wrap:balance}.hero h1{margin-bottom:.6em}.hero .eye{font-size:14px;fo
 <!-- APRENDER -->
 <section class="view" id="v-aprender">
   <div class="band"><div class="wrap">
-    <h1>Devocionais para o coração enlutado</h1>
-    <p class="intro">Vinte vídeos de pouco mais de um minuto. Cada um termina com uma oração e uma pergunta para levar no coração. Veja no seu tempo.</p>
+    <h1>Devocionais</h1>
+    <div class="seg"><a href="#aprender" aria-current="page">Vídeos</a><a href="#trilha">30 dias</a></div>
+    <p class="intro">Vídeos de pouco mais de um minuto, com uma oração no final. Veja no seu tempo.</p>
     <div class="path">
       <div>
         <div class="muted" id="progTxt"></div>
         <div class="prog"><span id="progBar" style="width:0"></span></div>
         <div class="steps" id="steps"></div>
       </div>
-      <div class="det"><a class="back" href="#aprender">‹ Todos os devocionais</a><article class="card lesson" id="lesson"></article></div>
+      <div class="det"><a class="back" href="#aprender"><svg class="i" aria-hidden="true"><use href="#i-chevron-left"/></svg>Todos os devocionais</a><article class="card lesson" id="lesson"></article></div>
     </div>
   </div></div>
 </section>
@@ -341,10 +314,10 @@ h1,h2{text-wrap:balance}.hero h1{margin-bottom:.6em}.hero .eye{font-size:14px;fo
 <!-- LAMENTO -->
 <section class="view" id="v-lamento">
   <div class="band"><div class="wrap">
-    <h1>Orar com lamento</h1>
-    <p class="intro">Nos Salmos, quem sofre leva a dor a Deus com sinceridade e termina firmando a confiança nele. Ore em quatro passos, em voz alta ou em silêncio, no seu tempo.</p>
+    <h1>Orar</h1>
+    <p class="intro">Uma oração em quatro passos, como nos Salmos: levar a dor a Deus e descansar nele. Em voz alta ou em silêncio.</p>
     <div class="or">
-      <div class="lam card" id="lamForm">
+      <div class="lam" id="lamForm"><img src="img/ocaso.jpg" alt="" loading="lazy">
         <div class="pd" id="lamDots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
         <p class="muted" id="lamStep" aria-live="polite" style="margin:0 0 6px"></p>
           <div class="st" data-st="1"><h2>Volte-se para Deus</h2><p>“Até quando, Senhor?” (Sl 13.1). Comece falando com ele, pelo nome.</p><blockquote><p>Pai, eu venho a ti…</p></blockquote></div>
@@ -355,11 +328,11 @@ h1,h2{text-wrap:balance}.hero h1{margin-bottom:.6em}.hero .eye{font-size:14px;fo
         <p class="muted" id="lamMsg" role="status" style="margin:10px 0 0"></p>
       </div>
       <div class="saved">
-      <div class="card pedido"><h2>Quer que alguém ore por você?</h2>
-      <p>Envie o seu pedido de oração por e-mail. Conte só o que se sentir à vontade e, se falar de outra pessoa, não precisa dizer o nome dela.</p>
-      <div class="acts"><a class="btnl" href="mailto:hoopterapia@gmail.com?subject=Pedido%20de%20ora%C3%A7%C3%A3o">Enviar pedido de oração</a><button type="button" class="ghost" data-copy="hoopterapia@gmail.com">Copiar o e-mail</button></div>
+      <div class="card pedido"><span class="o"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg></span><h2>Quer que alguém ore por você?</h2>
+      <p>Envie o seu pedido por e-mail. Conte só o que se sentir à vontade e, se falar de outra pessoa, não precisa dizer o nome dela.</p>
+      <div class="acts"><a class="btnl" href="mailto:hoopterapia@gmail.com?subject=Pedido%20de%20ora%C3%A7%C3%A3o">Enviar pedido</a><button type="button" class="ghost" data-copy="hoopterapia@gmail.com">Copiar o e-mail</button></div>
       <p class="muted small">hoopterapia@gmail.com<br>Não é um atendimento de emergência. Se houver perigo agora, ligue <a href="tel:192">192 (SAMU)</a> ou <a href="tel:190">190 (Polícia)</a>.</p></div>
-        <div id="old" hidden><h2 style="margin-top:32px">Suas anotações antigas</h2>
+        <div id="old" hidden><h2>Suas anotações antigas</h2>
           <p class="muted">O app não guarda mais textos. O que você já tinha escrito continua só neste aparelho. Copie o que quiser e apague quando preferir.</p>
           <div class="list" id="lams"></div></div>
       </div>
@@ -371,7 +344,8 @@ h1,h2{text-wrap:balance}.hero h1{margin-bottom:.6em}.hero .eye{font-size:14px;fo
 <section class="view" id="v-trilha">
   <div class="band"><div class="wrap">
     <h1>Os primeiros 30 dias</h1>
-    <p class="intro">Um passo por dia, em cerca de cinco minutos. Se perder um dia, tudo bem: continue de onde parou. Esta trilha fala da morte de alguém querido; para outras perdas, veja <a href="#perdas">Suas lágrimas</a>.</p>
+    <div class="seg"><a href="#aprender">Vídeos</a><a href="#trilha" aria-current="page">30 dias</a></div>
+    <p class="intro">Um passo por dia, em cinco minutos. Se perder um dia, tudo bem. Esta trilha fala da morte de alguém querido; para outras perdas, veja <a href="#perdas">Suas lágrimas</a>.</p>
     <div class="path">
       <div>
         <div class="muted" id="trTxt"></div>
@@ -380,92 +354,63 @@ h1,h2{text-wrap:balance}.hero h1{margin-bottom:.6em}.hero .eye{font-size:14px;fo
         <div class="days" id="days"></div>
         <p id="trStartBox" style="margin-top:16px"></p>
       </div>
-      <div class="det"><a class="back" href="#trilha">‹ Todos os dias</a><article class="card day lesson" id="day"></article></div>
+      <div class="det"><a class="back" href="#trilha"><svg class="i" aria-hidden="true"><use href="#i-chevron-left"/></svg>Todos os dias</a><article class="card day lesson" id="day"></article></div>
     </div>
   </div></div>
 </section>
+
+<!-- BÍBLIA -->
+<section class="view" id="v-biblia"><div class="band"><div class="wrap" id="bib"></div></div></section>
 
 <!-- AJUDA -->
-<section class="view" id="v-ajuda">
-  <div class="band sos"><div class="wrap">
-    <h1>Ajuda agora</h1>
-    <h2>Se você pensa em tirar a própria vida</h2>
-    <p>Sua vida é preciosa para Deus. Não fique sozinho com esse pensamento. Peça ajuda agora.</p>
-    <div class="contacts">
-      <div><a class="big call" href="tel:192" aria-label="Ligar para 192, SAMU">192<span>Ligar</span></a><strong>SAMU</strong><br>Ligue agora. Atende 24 horas, de graça, também em crise emocional.</div>
-      <div><a class="big call" href="tel:190" aria-label="Ligar para 190, Polícia">190<span>Ligar</span></a><strong>Polícia</strong><br>Se houver perigo imediato.</div>
-      <div><div class="big">✆</div><strong>Seu pastor</strong><br>Ligue para ele ou para alguém de confiança e não fique sozinho agora.</div>
-    </div>
-    <h2 style="margin-top:28px">Se você ou uma criança sofre violência</h2>
-    <p>Não é culpa sua, e pedir ajuda não é falta de fé.</p>
-    <div class="contacts">
-      <div><a class="big call" href="tel:180" aria-label="Ligar para 180, Central de Atendimento à Mulher">180<span>Ligar</span></a><strong>Central de Atendimento à Mulher</strong><br>24h, gratuito e sigiloso. Orienta e encaminha.</div>
-      <div><a class="big call" href="tel:100" aria-label="Ligar para 100, Disque Direitos Humanos">100<span>Ligar</span></a><strong>Disque Direitos Humanos</strong><br>Denúncia de violência contra crianças, adolescentes, idosos e pessoas com deficiência. Pode ser anônima.</div>
-      <div><a class="big call" href="tel:190" aria-label="Ligar para 190, Polícia">190<span>Ligar</span></a><strong>Polícia</strong><br>Se a agressão está acontecendo ou vai acontecer agora.</div>
-    </div>
-    <p style="margin-top:14px">Você também pode procurar a Delegacia da Mulher ou o Conselho Tutelar da sua cidade.</p>
-  </div></div>
-  <div class="band"><div class="wrap">
-    <h2>Procure uma igreja bíblica e cristã</h2>
-    <p>Deus não quer que você atravesse este vale sozinho. Ele nos deu a igreja para chorar com os que choram (Rm 12.15) e para levar as cargas uns dos outros (Gl 6.2). Este app pode acompanhar você, mas não substitui uma igreja local.</p>
-    <div class="tips yes">
-      <div>Uma igreja onde a Bíblia é pregada com fidelidade, e Jesus Cristo, crucificado e ressuscitado, está no centro.</div>
-      <div>Onde o batismo e a Ceia do Senhor são ministrados como Cristo ordenou, e há pastores e presbíteros que cuidam das pessoas.</div>
-      <div>Onde você é acolhido na sua dor, sem promessas de prosperidade nem culpa por “falta de fé”.</div>
-    </div>
-    <p style="margin-top:14px">Se você já tem uma igreja, procure hoje o seu pastor e conte como você está. Se ainda não tem, peça a um amigo cristão que indique uma e vá ao próximo culto. Você não precisa chegar forte; só precisa chegar.</p>
-  </div></div>
-  <div class="band"><div class="wrap grid">
-    <div>
-      <h2>Não carregue isso sozinho</h2>
-      <p>Deus nos deu a igreja para chorar com os que choram (Rm 12.15). Procure seu pastor ou os presbíteros da sua igreja e conte como você está.</p>
-      <div class="tips yes">
-        <div>Se a tristeza, meses depois, ainda impede você de dormir, comer ou trabalhar, procure também um médico. Cuidar do corpo também é mordomia.</div>
-        <div>Se você se isolou de todos ou perdeu o interesse por tudo, peça ajuda a alguém de confiança hoje.</div>
-        <div>Se surgirem pensamentos de morrer ou de “ir junto”, ligue <a href="tel:192">192 (SAMU)</a> agora e avise alguém próximo e o seu pastor.</div>
-      </div>
-    </div>
-    <div>
-      <h2>Para quem quer ajudar</h2>
-      <p>Evite frases que machucam, ainda que bem-intencionadas:</p>
-      <div class="tips no">
-        <div>“Deus precisava de mais um anjo.” Pessoas não se tornam anjos, e a frase faz Deus parecer cruel.</div>
-        <div>“Você precisa ser forte” ou “já está na hora de superar.” O luto tem seu tempo (Ec 3.4).</div>
-        <div>“Tudo acontece por um motivo”, dito como resposta pronta. A verdade da providência consola, mas não deve calar o choro.</div>
-        <div>Para quem foi traído ou abandonado: “o que você fez para isso acontecer?”. O pecado é de quem o cometeu.</div>
-        <div>Para quem sofre violência: “ore mais e aguente” ou “volte para casa e se submeta”. Primeiro, ajude a pessoa a ficar em segurança.</div>
-      </div>
-      <p style="margin-top:14px">Prefira:</p>
-      <div class="tips yes">
-        <div>Estar presente em silêncio, como os amigos de Jó nos primeiros sete dias (Jó 2.13).</div>
-        <div>“Eu sinto muito. Estou orando por você.” E ore de verdade.</div>
-        <div>Ajuda concreta: uma refeição, uma carona, lembrar das datas difíceis.</div>
-      </div>
-    </div>
-  </div></div>
-</section>
+<section class="view" id="v-ajuda"><div class="band"><div class="wrap" style="max-width:760px">
+  <h1>Ajuda agora</h1>
+  <h2>Se você pensa em tirar a própria vida</h2>
+  <p>Sua vida é preciosa para Deus. Não fique sozinho com esse pensamento. Ligue agora e chame o seu pastor ou alguém de confiança.</p>
+  <div class="calls"><a class="call" href="tel:192" aria-label="Ligar para 192, SAMU"><b>192</b><span><strong>SAMU</strong>24 horas, de graça, também em crise emocional.</span><em><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><span>Ligar</span></em></a><a class="call" href="tel:190" aria-label="Ligar para 190, Polícia"><b>190</b><span><strong>Polícia</strong>Se houver perigo imediato.</span><em><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><span>Ligar</span></em></a></div>
+  <h2>Se você ou uma criança sofre violência</h2>
+  <p>Não é culpa sua, e pedir ajuda não é falta de fé.</p>
+  <div class="calls"><a class="call" href="tel:190" aria-label="Ligar para 190, Polícia"><b>190</b><span><strong>Polícia</strong>Se a agressão está acontecendo ou vai acontecer agora.</span><em><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><span>Ligar</span></em></a><a class="call" href="tel:180" aria-label="Ligar para 180, Central de Atendimento à Mulher"><b>180</b><span><strong>Central de Atendimento à Mulher</strong>24 horas, gratuito e sigiloso. Orienta e encaminha.</span><em><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><span>Ligar</span></em></a><a class="call" href="tel:100" aria-label="Ligar para 100, Disque Direitos Humanos"><b>100</b><span><strong>Disque Direitos Humanos</strong>Violência contra crianças, adolescentes, idosos e pessoas com deficiência. Pode ser anônimo.</span><em><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><span>Ligar</span></em></a></div>
+  <p class="muted">Você também pode procurar a Delegacia da Mulher ou o Conselho Tutelar da sua cidade.</p>
+  <h2 style="margin-top:36px">Você não precisa carregar isso sozinho</h2>
+  <details class="acc" open><summary>Procure uma igreja bíblica e cristã<svg class="i v" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><div><p>Deus não quer que você atravesse este vale sozinho. Ele nos deu a igreja para chorar com os que choram (Rm 12.15) e para levar as cargas uns dos outros (Gl 6.2). Este app pode acompanhar você, mas não substitui uma igreja local.</p><div class="tips yes">      <div><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Uma igreja onde a Bíblia é pregada com fidelidade, e Jesus Cristo, crucificado e ressuscitado, está no centro.</div>
+      <div><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Onde o batismo e a Ceia do Senhor são ministrados como Cristo ordenou, e há pastores e presbíteros que cuidam das pessoas.</div>
+      <div><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Onde você é acolhido na sua dor, sem promessas de prosperidade nem culpa por “falta de fé”.</div></div><p style="margin:16px 0 0">Se você já tem uma igreja, procure hoje o seu pastor e conte como você está. Se ainda não tem, peça a um amigo cristão que indique uma e vá ao próximo culto. Você não precisa chegar forte; só precisa chegar.</p></div></details>
+  <details class="acc"><summary>Quando procurar um médico ou alguém de confiança<svg class="i v" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><div><div class="tips yes">        <div><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Se a tristeza, meses depois, ainda impede você de dormir, comer ou trabalhar, procure também um médico. Cuidar do corpo também é mordomia.</div>
+        <div><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Se você se isolou de todos ou perdeu o interesse por tudo, peça ajuda a alguém de confiança hoje.</div>
+        <div><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Se surgirem pensamentos de morrer ou de “ir junto”, ligue <a href="tel:192">192 (SAMU)</a> agora e avise alguém próximo e o seu pastor.</div></div></div></details>
+  <details class="acc"><summary>Para quem quer ajudar alguém<svg class="i v" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><div><p>Evite frases que machucam, ainda que bem-intencionadas:</p><div class="tips no">        <div><svg class="i" aria-hidden="true"><use href="#i-x"/></svg>“Deus precisava de mais um anjo.” Pessoas não se tornam anjos, e a frase faz Deus parecer cruel.</div>
+        <div><svg class="i" aria-hidden="true"><use href="#i-x"/></svg>“Você precisa ser forte” ou “já está na hora de superar.” O luto tem seu tempo (Ec 3.4).</div>
+        <div><svg class="i" aria-hidden="true"><use href="#i-x"/></svg>“Tudo acontece por um motivo”, dito como resposta pronta. A verdade da providência consola, mas não deve calar o choro.</div>
+        <div><svg class="i" aria-hidden="true"><use href="#i-x"/></svg>Para quem foi traído ou abandonado: “o que você fez para isso acontecer?”. O pecado é de quem o cometeu.</div>
+        <div><svg class="i" aria-hidden="true"><use href="#i-x"/></svg>Para quem sofre violência: “ore mais e aguente” ou “volte para casa e se submeta”. Primeiro, ajude a pessoa a ficar em segurança.</div></div><p style="margin:22px 0 0"><strong>Prefira</strong></p><div class="tips yes">        <div><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Estar presente em silêncio, como os amigos de Jó nos primeiros sete dias (Jó 2.13).</div>
+        <div><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>“Eu sinto muito. Estou orando por você.” E ore de verdade.</div>
+        <div><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Ajuda concreta: uma refeição, uma carona, lembrar das datas difíceis.</div></div></div></details>
+</div></div></section>
 
 <!-- MAIS -->
-<section class="view" id="v-mais">
-  <div class="band"><div class="wrap">
-    <h1>Mais</h1>
-    <div class="menu">
-      <a href="#ajuda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4h3l1.5 4-2 1.5a11 11 0 0 0 5.5 5.5l1.5-2 4 1.5v3a2 2 0 0 1-2 2A15.5 15.5 0 0 1 4.500 6a2 2 0 0 1 2-2z"/></svg><span><strong>Ajuda</strong>Telefones de emergência, igreja e como ajudar alguém</span></a>
-      <a href="#perdas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4s6 6.300 6 10.500a6 6 0 0 1-12 0C6 10.300 12 4 12 4z"/></svg><span><strong>Suas lágrimas</strong>Uma palavra para cada tipo de perda</span></a>
-      <a href="#noite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/></svg><span><strong>Noites sem dormir</strong>Oração, versículos e um som suave</span></a>
-    </div>
-    <div style="margin-top:20px"><div class="card pedido"><h2>Quer que alguém ore por você?</h2>
-      <p>Envie o seu pedido de oração por e-mail. Conte só o que se sentir à vontade e, se falar de outra pessoa, não precisa dizer o nome dela.</p>
-      <div class="acts"><a class="btnl" href="mailto:hoopterapia@gmail.com?subject=Pedido%20de%20ora%C3%A7%C3%A3o">Enviar pedido de oração</a><button type="button" class="ghost" data-copy="hoopterapia@gmail.com">Copiar o e-mail</button></div>
-      <p class="muted small">hoopterapia@gmail.com<br>Não é um atendimento de emergência. Se houver perigo agora, ligue <a href="tel:192">192 (SAMU)</a> ou <a href="tel:190">190 (Polícia)</a>.</p></div></div>
-    <h2 style="margin-top:32px">Sua privacidade</h2>
-    <p>Este app não pede cadastro, login nem dados pessoais. Ele não guarda o que você sente, ora ou qual perda está vivendo. Neste aparelho ficam só os devocionais e os dias que você marcou como concluídos. Se você enviar um pedido de oração, ele vai pelo seu próprio e-mail.</p>
-  </div></div>
-</section>
+<section class="view" id="v-mais"><div class="band"><div class="wrap" style="max-width:760px">
+  <h1>Mais</h1>
+  <div class="menu">
+    <a href="#ajuda"><span class="o c"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></span><span><strong>Ajuda agora</strong>Telefones de emergência e igreja</span><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
+    <a href="#perdas"><span class="o"><svg class="i" aria-hidden="true"><use href="#i-droplet"/></svg></span><span><strong>Suas lágrimas</strong>Uma palavra para cada tipo de perda</span><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
+    <a href="#trilha"><span class="o"><svg class="i" aria-hidden="true"><use href="#i-calendar-days"/></svg></span><span><strong>Os primeiros 30 dias</strong>Um passo por dia, para ler ou ouvir</span><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
+    <a href="#noite"><span class="o"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg></span><span><strong>Noites sem dormir</strong>Oração, versículos e um som suave</span><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
+    <a href="mailto:hoopterapia@gmail.com?subject=Pedido%20de%20ora%C3%A7%C3%A3o"><span class="o"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg></span><span><strong>Pedido de oração</strong>hoopterapia@gmail.com</span><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
+  </div>
+  <div class="card off" id="off" hidden>
+    <h2>Usar sem internet</h2>
+    <p id="offTxt">A Bíblia, os textos e o Impacto já ficam no aparelho. Baixe também os vídeos e os áudios (cerca de 225 MB). De preferência, no Wi-Fi.</p>
+    <div class="prog" id="offP" hidden><span id="offBar" style="width:0"></span></div>
+    <button type="button" id="offGo"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span>Baixar tudo</span></button>
+  </div>
+  <details class="acc"><summary>Sua privacidade<svg class="i v" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><div><p>Este app não pede cadastro, login nem dados pessoais. Ele não guarda o que você sente, ora ou qual perda está vivendo. Neste aparelho ficam só os devocionais e os dias que você marcou como concluídos, e o tamanho da letra da Bíblia. Se você enviar um pedido de oração, ele vai pelo seu próprio e-mail.</p></div></details>
+  <details class="acc"><summary>Sobre e créditos<svg class="i v" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><div><p>Entre Lágrimas não substitui o cuidado pastoral nem o acompanhamento médico.</p><p>Citações nos devocionais: Bíblia Sagrada, Nova Versão Internacional®, NVI®. Copyright © 1993, 2000, 2011 by Biblica, Inc.® Todos os direitos reservados.</p><p>Aba Bíblia: <a href="https://sites.google.com/site/biblialivre/">Bíblia Livre</a>, © 2018 Diego Santos, Mario Sérgio e Marco Teles, sob a licença <a href="https://creativecommons.org/licenses/by/3.0/br/">Creative Commons Atribuição 3.0 Brasil</a>. Texto sem as notas e com pequenas correções de digitação.</p><p style="margin:0">Ícones: <a href="https://lucide.dev/license">Lucide</a>. Letras: Fraunces, Literata e Nunito Sans.</p></div></details>
+</div></div></section>
 </main>
 
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovT" hidden>
-  <header><strong id="ovT" style="font-family:Fraunces,serif;font-size:20px">Respire. Você não está sozinho.</strong><button class="ghost" id="ovX" type="button" style="color:#f3efe6;border:2px solid #ffffff44;background:transparent">Fechar</button></header>
+  <header><strong id="ovT">Respire. Você não está sozinho.</strong><button class="x" id="ovX" type="button" aria-label="Fechar"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></header>
   <div class="stage">
     <div class="pdots" id="pdots"></div>
     <div class="orb" id="sorb"></div>
@@ -473,7 +418,7 @@ h1,h2{text-wrap:balance}.hero h1{margin-bottom:.6em}.hero .eye{font-size:14px;fo
     <div class="after" id="after" hidden>
       <div>Beba um copo de água e sente-se num lugar seguro.</div>
       <div>Chame alguém agora: um familiar, um amigo ou o seu pastor.</div>
-      <div>Quando conseguir, ore com o <a href="#lamento" data-close style="color:#e6c98f">roteiro de lamento</a> ou siga a trilha dos <a href="#trilha" data-close style="color:#e6c98f">primeiros 30 dias</a>.</div>
+      <div>Quando conseguir, <a href="#lamento" data-close>ore em quatro passos</a> ou siga a trilha dos <a href="#trilha" data-close>primeiros 30 dias</a>.</div>
     </div>
     <div class="ctrl"><button type="button" id="ovP">Pausar</button><button type="button" class="ghost" id="ovS">Pular</button></div>
   </div>
@@ -481,14 +426,14 @@ h1,h2{text-wrap:balance}.hero h1{margin-bottom:.6em}.hero .eye{font-size:14px;fo
 </div>
 
 <div class="ov night" id="nt" role="dialog" aria-modal="true" aria-labelledby="ntT" hidden>
-  <header><strong id="ntT" style="font-family:Fraunces,serif;font-size:20px">Para a noite</strong><button class="quiet" id="ntX" type="button">Fechar</button></header>
+  <header><strong id="ntT">Para a noite</strong><button class="x" id="ntX" type="button" aria-label="Fechar"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></header>
   <div class="stage">
     <div class="opts" id="ntOpts">
       <p id="ntVerse"></p>
       <p style="margin:0">Deite-se, escolha o som e só ouça. Se o sono não vier, tudo bem.</p>
-      <fieldset><legend>Som</legend><div class="chips" id="ntSound"><button type="button" data-v="fundo">Música suave</button><button type="button" data-v="chuva">Chuva</button><button type="button" data-v="foco">Focus</button><button type="button" data-v="">Sem fundo</button></div></fieldset>
-      <fieldset><legend>Desligar depois de</legend><div class="chips" id="ntMin"><button type="button" data-v="15">15 min</button><button type="button" data-v="30">30 min</button><button type="button" data-v="60">1 hora</button></div></fieldset>
-      <fieldset><legend>Começar com uma oração falada (2 min)</legend><div class="chips" id="ntVoice"><button type="button" data-v="1">Sim</button><button type="button" data-v="">Não</button></div></fieldset>
+      <fieldset><legend>Som</legend><div class="chips" id="ntSound"><button type="button" data-v="fundo"><svg class="i" aria-hidden="true"><use href="#i-music"/></svg>Música suave</button><button type="button" data-v="chuva"><svg class="i" aria-hidden="true"><use href="#i-cloud-rain"/></svg>Chuva</button><button type="button" data-v="foco"><svg class="i" aria-hidden="true"><use href="#i-audio-lines"/></svg>Focus</button><button type="button" data-v=""><svg class="i" aria-hidden="true"><use href="#i-volume-x"/></svg>Sem fundo</button></div></fieldset>
+      <fieldset><legend>Desligar depois de</legend><div class="chips t3" id="ntMin"><button type="button" data-v="15">15 min</button><button type="button" data-v="30">30 min</button><button type="button" data-v="60">1 hora</button></div></fieldset>
+      <fieldset><legend>Começar com uma oração falada (2 min)</legend><div class="chips t2" id="ntVoice"><button type="button" data-v="1">Sim</button><button type="button" data-v="">Não</button></div></fieldset>
     </div>
     <p class="cap" id="ntCap" hidden></p>
     <div class="ctrl"><button type="button" id="ntGo">Começar</button></div>
@@ -496,7 +441,7 @@ h1,h2{text-wrap:balance}.hero h1{margin-bottom:.6em}.hero .eye{font-size:14px;fo
   <p class="help" id="ntHelp">Algo não sai da cabeça? <a href="#lamento">Entregue a Deus em oração</a>. Se a noite pesar demais, acorde alguém de confiança. Você não vai incomodar.</p>
 </div>
 
-<footer>Citações bíblicas: Nova Versão Internacional (NVI). Entre Lágrimas não substitui o cuidado pastoral nem o acompanhamento médico. Em emergência, ligue <a href="tel:192">192 (SAMU)</a> ou <a href="tel:190">190 (Polícia)</a>.<br>Pedidos de oração: <a href="mailto:hoopterapia@gmail.com?subject=Pedido%20de%20ora%C3%A7%C3%A3o">hoopterapia@gmail.com</a> · <a href="#mais">Privacidade</a></footer>
+<footer>Em emergência, ligue <a href="tel:192">192 (SAMU)</a> ou <a href="tel:190">190 (Polícia)</a>.</footer>
 
 <script>
 {
@@ -510,13 +455,14 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 const fmt=t=>new Date(t).toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'});
 
 /* ---------- navegação ---------- */
-const views=['inicio','perdas','aprender','lamento','trilha','ajuda','mais'];
+const ic=(n,c='i')=>`<svg class="${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const views=['inicio','perdas','aprender','lamento','trilha','biblia','ajuda','mais'];
 let vNow='';
 // #aprender mostra a lista; #aprender/9 abre o devocional 9 (no celular, em tela própria)
 function route(){
   const [hv,sub]=location.hash.slice(1).split('/'),v=views.includes(hv)?hv:'inicio',same=v===vNow;vNow=v;
   views.forEach(x=>{$('v-'+x).classList.toggle('on',x===v);$('v-'+x).classList.toggle('open',x===v&&!!sub)});
-  const tab=['perdas','ajuda'].includes(v)?'mais':v;
+  const tab=['perdas','ajuda'].includes(v)?'mais':v==='trilha'?'aprender':v;document.body.dataset.v=v;
   document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));
   document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+tab));
   return{same,sub};
@@ -524,15 +470,17 @@ function route(){
 const pos={};
 addEventListener('hashchange',e=>{
   const old=(e.oldURL.split('#')[1]||'inicio');pos[old]=scrollY;
-  const h=location.hash.slice(1),{same,sub}=route();
+  const h=location.hash.slice(1),{same,sub}=route(),v=vNow;
   if(sub&&h.startsWith('aprender/'))openLesson(sub-1);
   if(sub&&h.startsWith('trilha/'))openDay(sub-1);
   if(h.startsWith('perdas'))drawLoss();
+  if(h.startsWith('biblia')){drawBib();if(h.split('/')[3])return}
   // ao voltar para a lista, fica onde a pessoa estava
-  if(same&&sub&&innerWidth>760){document.querySelector('.view.on .det').scrollIntoView({block:'nearest'});return}
+  if(same&&sub&&v!=='biblia'&&innerWidth>960){document.querySelector('.view.on .det').scrollIntoView({block:'nearest'});return}
   scrollTo(0,!sub&&old.startsWith(h+'/')?pos[h]||0:0);
 });
 const goTo=h=>{location.hash=h};
+const desce=()=>document.body.classList.toggle('desceu',scrollY>90);addEventListener('scroll',desce,{passive:true});
 
 /* ---------- tocador ---------- */
 const clock=t=>isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'';
@@ -540,7 +488,7 @@ function player(au,label){
   const el=document.createElement('div');el.className='listen';
   el.innerHTML=`<button type="button" class="pp"></button><div class="pt"><strong>${label}</strong><input type="range" min="0" max="1000" value="0" aria-label="Posição do áudio"></div><span class="muted pc"></span>`;
   const b=el.querySelector('.pp'),rg=el.querySelector('input'),c=el.querySelector('.pc');
-  const ui=()=>{const p=au.paused;b.innerHTML=p?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';b.setAttribute('aria-label',(p?'Ouvir: ':'Pausar: ')+label);
+  const ui=()=>{const p=au.paused;b.innerHTML=ic(p?'play':'pause','i f');b.setAttribute('aria-label',(p?'Ouvir: ':'Pausar: ')+label);
     const k=au.duration?au.currentTime/au.duration:0;rg.value=k*1000;rg.style.setProperty('--k',k*100+'%');rg.setAttribute('aria-valuetext',clock(au.currentTime)||'0:00');c.textContent=au.duration?clock(au.duration-au.currentTime):''};
   b.onclick=()=>au.paused?au.play().catch(()=>{c.textContent='Sem conexão'}):au.pause();
   rg.oninput=()=>{if(au.duration)au.currentTime=rg.value/1000*au.duration};
@@ -558,6 +506,38 @@ function put(e){entries=entries.filter(x=>x.id!==e.id).concat(e);save();render()
 function del(id){entries=entries.filter(x=>x.id!==id);save();render()}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;
   try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copiado'}catch(x){b.textContent=b.dataset.copy}});
+
+/* ---------- Bíblia Livre ---------- */
+const LIVROS=[["gn","Gênesis",50],["ex","Êxodo",40],["lv","Levítico",27],["nm","Números",36],["dt","Deuteronômio",34],["js","Josué",24],["jz","Juízes",21],["rt","Rute",4],["1sm","1 Samuel",31],["2sm","2 Samuel",24],["1rs","1 Reis",22],["2rs","2 Reis",25],["1cr","1 Crônicas",29],["2cr","2 Crônicas",36],["ed","Esdras",10],["ne","Neemias",13],["et","Ester",10],["jo","Jó",42],["sl","Salmos",150],["pv","Provérbios",31],["ec","Eclesiastes",12],["ct","Cantares",8],["is","Isaías",66],["jr","Jeremias",52],["lm","Lamentações",5],["ez","Ezequiel",48],["dn","Daniel",12],["os","Oseias",14],["jl","Joel",3],["am","Amós",9],["ob","Obadias",1],["jn","Jonas",4],["mq","Miqueias",7],["na","Naum",3],["hc","Habacuque",3],["sf","Sofonias",3],["ag","Ageu",2],["zc","Zacarias",14],["ml","Malaquias",4],["mt","Mateus",28],["mc","Marcos",16],["lc","Lucas",24],["joao","João",21],["at","Atos",28],["rm","Romanos",16],["1co","1 Coríntios",16],["2co","2 Coríntios",13],["gl","Gálatas",6],["ef","Efésios",6],["fp","Filipenses",4],["cl","Colossenses",4],["1ts","1 Tessalonicenses",5],["2ts","2 Tessalonicenses",3],["1tm","1 Timóteo",6],["2tm","2 Timóteo",4],["tt","Tito",3],["fm","Filemom",1],["hb","Hebreus",13],["tg","Tiago",5],["1pe","1 Pedro",5],["2pe","2 Pedro",3],["1jo","1 João",5],["2jo","2 João",1],["3jo","3 João",1],["jd","Judas",1],["ap","Apocalipse",22]];
+const DOR=[['sl',23,'O pastor no vale'],['sl',13,'Quando Deus parece longe'],['sl',34,'Perto de quem chora'],['sl',42,'A alma abatida'],['lm',3,'Esperança nas ruínas'],['joao',11,'Jesus diante do túmulo'],['joao',14,'A casa do Pai'],['rm',8,'Nada nos separa do seu amor'],['1co',15,'A ressurreição'],['2co',1,'O Deus que consola'],['1ts','4/13','Os que já partiram'],['ap',21,'Sem morte, sem dor']];
+const nomeB=(a,c)=>a==='sl'?'Salmo '+c:LIVROS.find(b=>b[0]===a)[1].replace(/^(\d) /,'$1\u00a0')+' '+c;
+// aspas dentro de aspas
+const asp=t=>'“'+esc(t).replace(/“/g,'‘').replace(/”/g,'’')+'”';
+// “Salmo 34.18” vira link para o capítulo
+function ref(t){const m=/^(.+?) (\d+)\.(\d+)/.exec(t),b=m&&LIVROS.find(b=>b[1]===(m[1]==='Salmo'?'Salmos':m[1]));return b?`<a href="#biblia/${b[0]}/${m[2]}/${m[3]}" title="Ler o capítulo na Bíblia">${esc(t)}</a>`:esc(t)}
+const LZ='el-letra',ZS=[1,1.15,1.3];let zi=0,test=0;try{zi=+localStorage.getItem(LZ)||0}catch(e){}
+const capB=b=>b[2]===1?`#biblia/${b[0]}/1`:`#biblia/${b[0]}`;
+async function drawBib(){
+  const [,a,c,v]=location.hash.slice(1).split('/'),el=$('bib'),k=LIVROS.findIndex(b=>b[0]===a),b=LIVROS[k];
+  if(!b){el.innerHTML=`<h1>Bíblia</h1><h2>Para a hora da dor</h2><div class="pass">${DOR.map(([a,c,t])=>`<a href="#biblia/${a}/${c}"><strong>${nomeB(a,String(c).split('/')[0])}</strong>${t}</a>`).join('')}</div>
+    <div class="seg" role="group" aria-label="Testamento"><button type="button" data-t="0" aria-pressed="${!test}">Antigo</button><button type="button" data-t="1" aria-pressed="${!!test}">Novo</button></div>
+    <div class="books">${LIVROS.slice(test?39:0,test?66:39).map(b=>`<a href="${capB(b)}">${b[1]}<span>${b[2]}</span></a>`).join('')}</div>`;return}
+  const n=+c;
+  if(!(n>=1&&n<=b[2])){el.innerHTML=`<a class="bback" href="#biblia">${ic('chevron-left')}Livros</a><h1>${b[1]}</h1><p class="muted">Escolha o capítulo.</p><div class="caps">${Array.from({length:b[2]},(_,i)=>`<a href="#biblia/${a}/${i+1}" aria-label="Capítulo ${i+1}">${i+1}</a>`).join('')}</div>`;return}
+  const here=location.hash;
+  let d;try{const r=await fetch('biblia/'+a+'.json');if(!r.ok)throw 0;d=await r.json()}catch(e){if(location.hash===here)el.innerHTML=`<a class="bback" href="#biblia">${ic('chevron-left')}Livros</a><h1>${nomeB(a,n)}</h1><p>Não consegui abrir este capítulo agora. Verifique a internet e tente de novo.</p><button type="button" data-re>Tentar de novo</button>`;return}
+  if(location.hash!==here)return;
+  const cap=d[n-1],tit=Array.isArray(cap[0])?cap.shift()[0]:'';
+  const pv=n>1?[a,n-1]:k?[LIVROS[k-1][0],LIVROS[k-1][2]]:0,nx=n<b[2]?[a,n+1]:LIVROS[k+1]?[LIVROS[k+1][0],1]:0;
+  el.innerHTML=`<div class="cap1"><div class="hd"><a class="bback" href="${b[2]===1?'#biblia':'#biblia/'+a}">${ic('chevron-left')}${b[2]===1?'Livros':b[1]}</a><button type="button" class="aa" data-aa aria-label="Mudar o tamanho da letra">${ic('a-large-small')}</button></div>
+    <h1>${nomeB(a,n)}</h1><div class="vs" style="--z:${ZS[zi]}">${tit?`<p class="tit">${esc(tit)}</p>`:''}${cap.map((t,i)=>`<p${i+1===+v?' class="hit"':''}><sup>${i+1}</sup>${esc(t)}</p>`).join('')}</div>
+    <div class="pn">${pv?`<a class="btnl gh" href="#biblia/${pv.join('/')}">${ic('chevron-left')}${nomeB(...pv)}</a>`:'<span></span>'}${nx?`<a class="btnl gh" href="#biblia/${nx.join('/')}">${nomeB(...nx)}${ic('chevron-right')}</a>`:''}</div>
+    <p class="muted small">Bíblia Livre. Os devocionais citam a NVI, por isso algumas palavras mudam.</p></div>`;
+  const hit=el.querySelector('.hit');if(hit&&+v>2)hit.scrollIntoView({block:'center'});else scrollTo(0,0);
+}
+$('bib').onclick=e=>{const t=e.target.closest('[data-t]');if(t){test=+t.dataset.t;const y=scrollY;drawBib();scrollTo(0,y)}
+  if(e.target.closest('[data-re]'))drawBib();
+  if(e.target.closest('[data-aa]')){zi=(zi+1)%ZS.length;document.querySelector('.vs').style.setProperty('--z',ZS[zi]);try{localStorage.setItem(LZ,zi)}catch(x){}}};
 
 /* ---------- versículos ---------- */
 const VERSES=[
@@ -582,7 +562,11 @@ const VERSES=[
 ['O meu socorro vem do Senhor, que fez os céus e a terra.','Salmo 121.2','Quem sustenta o universo também sustenta você neste dia.'],
 ['O choro pode persistir uma noite, mas de manhã irrompe a alegria.','Salmo 30.5','A noite pode ser longa, mas não é para sempre.'],
 ['A paz de Deus, que excede todo o entendimento, guardará o coração e a mente de vocês em Cristo Jesus.','Filipenses 4.7','Essa paz não depende de entender tudo. Ela guarda você em Cristo.']];
-function drawVerse(){const v=VERSES[dayNum()%VERSES.length];$('dv').textContent='“'+v[0]+'”';$('dr').textContent=v[1];$('dm').textContent=v[2]}
+function drawVerse(){const v=VERSES[dayNum()%VERSES.length];$('dv').textContent='“'+v[0]+'”';$('dv').classList.toggle('lg',v[0].length>95);$('dr').innerHTML=ref(v[1]);$('dm').textContent=v[2];
+  // a mesma oliveira, do amanhecer à noite
+  const h=new Date().getHours(),[c,o]=h<5?['noite','Boa noite']:h<12?['manha','Bom dia']:h<17?['tarde','Boa tarde']:h<19?['ocaso','Boa tarde']:h<21?['ocaso','Boa noite']:['noite','Boa noite'];
+  const src='img/'+c+'.jpg';if($('ceu').getAttribute('src')!==src)$('ceu').src=src;$('ola').textContent=o+'. Há consolo para quem chora.'}
+
 
 /* ---------- humor ---------- */
 const MOODS=[['Muito difícil',1],['Pesado',2],['Oscilando',3],['Um pouco melhor',4],['Com paz',5]];
@@ -592,7 +576,8 @@ const REPLY={
 3:['O luto vem em ondas. Isso é normal e não é falta de fé. O primeiro devocional fala disso.','#aprender/1','Ver o devocional'],
 4:['Graças a Deus por um dia um pouco mais leve. Se a tristeza voltar amanhã, tudo bem.','#aprender','Ver os devocionais'],
 5:['Que bom. A paz que vem de Deus pode conviver com a saudade (Fp 4.7).','#ajuda','Como ajudar outros']};
-$('moods').innerHTML=MOODS.map(([t,x])=>`<button type="button" data-v="${x}" aria-pressed="false">${t}</button>`).join('');
+const MI=['','cloud-rain-wind','cloud-rain','cloudy','cloud-sun','sun'];
+$('moods').innerHTML=MOODS.map(([t,x])=>`<button type="button" data-v="${x}" aria-pressed="false"><b>${ic(MI[x])}</b>${t}</button>`).join('');
 $('moods').onclick=e=>{const b=e.target.closest('button');if(!b)return;
   [...$('moods').children].forEach(x=>x.setAttribute('aria-pressed',x===b));
   const [t,h,l]=REPLY[b.dataset.v];
@@ -600,7 +585,7 @@ $('moods').onclick=e=>{const b=e.target.closest('button');if(!b)return;
 
 /* ---------- lições ---------- */
 const LESSONS=[
-{t:'Jesus chorou',video:'video/devocional-1.mp4',poster:'video/devocional-1.jpg',m:'1min16',v:['Jesus chorou.','João 11.35'],
+{t:'Jesus chorou',video:'video/devocional-1.mp4',m:'1min16',v:['Jesus chorou.','João 11.35'],
 s:['Talvez você esteja aqui porque a saudade apertou de novo. Ou porque alguém disse que você precisa ser forte… e você não consegue. Respire. Aqui, você não precisa ser forte.',
 'Quando Lázaro morreu, Jesus foi até Betânia. Ele sabia que, em poucos minutos, chamaria o amigo para fora do túmulo. Ainda assim, diante da dor de Marta e de Maria, a Bíblia diz apenas isto: “Jesus chorou.”',
 'O Filho eterno de Deus se fez verdadeiramente homem. Ele não fingiu ter um corpo, nem fingiu sentir. Ele conheceu o cansaço, a amizade… e o luto. Por isso, a Escritura nos diz que não temos um sumo sacerdote que não possa compadecer-se das nossas fraquezas (Hb 4.15).',
@@ -611,69 +596,70 @@ b:[
 'A morte é uma inimiga (1Co 15.26). Ela entrou no mundo pelo pecado (Rm 5.12) e não fazia parte da boa criação de Deus. Por isso a perda dói tanto: estamos sentindo o peso de algo que está errado no mundo.',
 'O luto não segue uma linha reta. Tristeza, saudade, cansaço, raiva e até alívio podem aparecer no mesmo dia, e dias bons podem ser seguidos de dias difíceis.'],
 q:'Onde você tem escondido a sua tristeza, achando que precisava ser forte?'},
-{t:"Lamentar também é orar",video:'video/devocional-2.mp4',poster:'video/devocional-2.jpg',m:'1min23',v:["Até quando, Senhor? Para sempre te esquecerás de mim? Até quando esconderás de mim o teu rosto?", "Salmo 13.1"],
+{t:"Lamentar também é orar",video:'video/devocional-2.mp4',m:'1min23',v:["Até quando, Senhor? Para sempre te esquecerás de mim? Até quando esconderás de mim o teu rosto?", "Salmo 13.1"],
 s:["Há dias em que orar parece impossível. As palavras bonitas não vêm, e tudo o que sobra é uma pergunta: até quando? Se é assim que você está, saiba que isso também pode ser levado a Deus.", "Davi orou assim: “Até quando, Senhor? Para sempre te esquecerás de mim? Até quando esconderás de mim o teu rosto?” Essas palavras estão na Bíblia. Deus mesmo as colocou ali, para nos ensinar a orar quando dói.", "Lamentar não é reclamar contra Deus. É reclamar a Deus. É continuar falando com ele, mesmo sem entender. O silêncio amargo nos afasta; o lamento honesto nos mantém perto. E repare: o mesmo salmo que começa com “até quando” termina dizendo: “Eu, porém, confio em teu amor.”", "Cristo também lamentou. Na cruz, ele clamou com as palavras de um salmo: “Meu Deus! Meu Deus! Por que me abandonaste?” Porque ele foi abandonado em nosso lugar, nós nunca seremos. A sua oração mais crua é ouvida por causa dele.", "Pai, eu não tenho palavras bonitas hoje. Até quando vai doer assim? Mesmo sem entender, eu trago esta dor a ti. Eu escolho confiar no teu amor. Em nome de Jesus. Amém."],
 q:"Se você pudesse escrever hoje o seu próprio “até quando, Senhor”, o que diria?"},
-{t:"Soberano e bom",video:'video/devocional-3.mp4',poster:'video/devocional-3.jpg',m:'1min19',v:["Aquele que não poupou o seu próprio Filho, mas o entregou por todos nós, como não nos dará juntamente com ele, e de graça, todas as coisas?", "Romanos 8.32"],
+{t:"Soberano e bom",video:'video/devocional-3.mp4',m:'1min19',v:["Aquele que não poupou o seu próprio Filho, mas o entregou por todos nós, como não nos dará juntamente com ele, e de graça, todas as coisas?", "Romanos 8.32"],
 s:["Talvez a pergunta que não sai da sua cabeça seja: por quê? Por que agora? Por que com quem eu amava? Não tenha medo dessa pergunta. Deus não se ofende com ela.", "Jesus disse que nem um pardal cai no chão sem o consentimento do Pai. A Bíblia ensina que Deus governa todas as coisas, até as que nos ferem. Isso não quer dizer que ele seja indiferente. Quer dizer que a sua perda não caiu num vazio sem sentido, nem escapou das mãos de quem te ama.", "Jó perdeu quase tudo, e nunca recebeu a explicação. Mas recebeu algo maior: o próprio Deus falando com ele. Às vezes não teremos o porquê. Mas temos o quem: um Pai que não poupou o próprio Filho, mas o entregou por nós.", "Se ele nos deu Cristo, podemos confiar nele no que não entendemos. A soberania de Deus não é uma resposta fria para calar o choro. É um lugar seguro para descansar enquanto choramos.", "Pai, eu não entendo os teus caminhos. Dói não saber o porquê. Mas eu sei que tu és bom, porque não poupaste o teu Filho por mim. Ajuda-me a descansar nas tuas mãos. Amém."],
 q:"Que pergunta você gostaria de entregar a Deus hoje, mesmo sem receber a resposta?"},
-{t:"Onde está quem partiu",video:'video/devocional-4.mp4',poster:'video/devocional-4.jpg',m:'1min19',v:["Temos, pois, confiança e preferimos estar ausentes do corpo e habitar com o Senhor.", "2 Coríntios 5.8"],
+{t:"Onde está quem partiu",video:'video/devocional-4.mp4',m:'1min19',v:["Temos, pois, confiança e preferimos estar ausentes do corpo e habitar com o Senhor.", "2 Coríntios 5.8"],
 s:["Quando alguém que amamos parte, surgem perguntas difíceis. Onde ele está agora? Ela está bem? Será que ainda me vê?", "A Bíblia nos dá uma esperança firme sobre quem morre em Cristo. Paulo escreveu que deixar o corpo é habitar com o Senhor. A alma do crente não fica vagando, nem se torna um anjo. Ela vai imediatamente para a presença de Jesus, e o corpo descansa, esperando a ressurreição.", "Por isso não procuramos falar com os mortos, nem buscar sinais deles. Deus nos chama a falar com ele: o Deus vivo, que guarda os que lhe pertencem. Podemos contar a ele a nossa saudade, e agradecer pela vida de quem partiu.", "E se você não tem certeza de como estava a fé de quem morreu, não precisa carregar esse peso sozinho. Entregue-o ao Deus que é justo e cheio de misericórdia. Abraão perguntou: “Não agirá com justiça o Juiz de toda a terra?” Você pode descansar no caráter dele.", "Senhor, eu sinto tanta falta. Obrigado pela vida que me deste para amar. Guarda o meu coração nas perguntas que não sei responder, e firma a minha esperança em ti. Amém."],
 q:"Pelo que, na vida de quem partiu, você pode agradecer a Deus hoje?"},
-{t:"Uma tristeza com esperança",video:'video/devocional-5.mp4',poster:'video/devocional-5.jpg',m:'1min10',v:["Irmãos, não queremos que vocês sejam ignorantes quanto aos que dormem, para que não se entristeçam como os outros que não têm esperança.", "1 Tessalonicenses 4.13"],
+{t:"Uma tristeza com esperança",video:'video/devocional-5.mp4',m:'1min10',v:["Irmãos, não queremos que vocês sejam ignorantes quanto aos que dormem, para que não se entristeçam como os outros que não têm esperança.", "1 Tessalonicenses 4.13"],
 s:["O cristão chora. Mas chora de um jeito diferente. Não porque dói menos, mas porque olha para a frente.", "Paulo escreveu: “Não queremos que vocês se entristeçam como os outros que não têm esperança.” Ele não proibiu a tristeza. Ele deu a ela um horizonte. Jesus morreu e ressuscitou. O túmulo dele está vazio, e isso muda tudo.", "Os que morreram em Cristo ressuscitarão. O corpo que foi sepultado com lágrimas será levantado em glória, sem dor e sem morte. E Paulo diz: assim estaremos com o Senhor para sempre. A despedida não é a última palavra. Haverá reencontro.", "Na vida e na morte, nós não pertencemos a nós mesmos, mas ao nosso fiel Salvador, Jesus Cristo. Esse é o nosso único consolo. E ele basta para hoje.", "Senhor Jesus, tu venceste a morte. Quando a saudade apertar, levanta os meus olhos para o dia da ressurreição. Ensina-me a chorar com esperança. Amém."],
 q:"Como seria, hoje, chorar olhando para a frente?"},
-{t:"Não chore sozinho",video:'video/devocional-6.mp4',poster:'video/devocional-6.jpg',m:'1min18',v:["Alegrem-se com os que se alegram; chorem com os que choram.", "Romanos 12.15"],
+{t:"Não chore sozinho",video:'video/devocional-6.mp4',m:'1min18',v:["Alegrem-se com os que se alegram; chorem com os que choram.", "Romanos 12.15"],
 s:["O luto tem um jeito de nos isolar. A gente não quer incomodar, não quer explicar, não quer que vejam a nossa fraqueza. Mas você não foi feito para atravessar este vale sozinho.", "Deus não nos salvou para sermos ilhas. Ele nos uniu num corpo, a igreja. A Bíblia diz: “Chorem com os que choram.” E também: quando um membro sofre, todos os outros sofrem com ele. A sua dor é também da sua igreja.", "Deixe-se ser cuidado. Aceite a refeição, a visita, a oração. Conte ao seu pastor como você está. E quando conseguir, volte à mesa do Senhor, e ouça a Palavra junto com os irmãos. Deus usa esses meios simples para sustentar o coração cansado.", "Receber amor também é um ato de fé. É admitir que precisamos de graça, e que Deus a envia, muitas vezes, pelas mãos de outras pessoas.", "Pai, eu tenho vontade de me esconder. Dá-me coragem para deixar outros perto de mim. Obrigado pela tua igreja. Usa os meus irmãos para me consolar. Amém."],
 q:"Quem você poderia procurar esta semana para contar como realmente está?"},
-{t:"Quando a saudade volta",video:'video/devocional-7.mp4',poster:'video/devocional-7.jpg',m:'1min10',v:["Tempo de chorar e tempo de rir, tempo de prantear e tempo de dançar.", "Eclesiastes 3.4"],
+{t:"Quando a saudade volta",video:'video/devocional-7.mp4',m:'1min10',v:["Tempo de chorar e tempo de rir, tempo de prantear e tempo de dançar.", "Eclesiastes 3.4"],
 s:["Às vezes você está bem, e de repente uma música, um cheiro, uma data… e a saudade volta com toda a força. Parece que tudo começou de novo.", "Não é retrocesso. É amor. O luto vem em ondas, e as datas especiais costumam trazer as maiores. A Bíblia diz que há tempo de chorar e tempo de rir. Os dois cabem numa mesma vida. Às vezes, num mesmo dia.", "Quando uma data difícil se aproximar, não espere que ela simplesmente passe. Prepare-se. Combine de estar com alguém. Separe um tempo para orar. Lembre com gratidão a vida de quem partiu, agradecendo a Deus, o doador de todo bem.", "E lembre: as misericórdias do Senhor se renovam a cada manhã. Haverá graça para aquele dia também, quando ele chegar. Não antes. Mas no dia certo.", "Senhor, tu conheces as datas que me doem. Quando elas chegarem, chega antes. Dá-me a graça daquele dia, e pessoas para estar comigo. Amém."],
 q:"Qual é a próxima data difícil para você, e com quem gostaria de passá-la?"},
-{t:"Consolados para consolar",video:'video/devocional-8.mp4',poster:'video/devocional-8.jpg',m:'1min19',v:["Ele nos consola em todas as nossas tribulações, para que, com a consolação que recebemos de Deus, possamos consolar os que estão passando por tribulações.", "2 Coríntios 1.4"],
+{t:"Consolados para consolar",video:'video/devocional-8.mp4',m:'1min19',v:["Ele nos consola em todas as nossas tribulações, para que, com a consolação que recebemos de Deus, possamos consolar os que estão passando por tribulações.", "2 Coríntios 1.4"],
 s:["Talvez você ainda esteja no meio do vale. Então ouça isto só como uma semente, para mais tarde. Um dia, a sua dor poderá se tornar um abraço para outra pessoa.", "Paulo escreveu que Deus nos consola em todas as nossas tribulações, para que, com a consolação que recebemos dele, possamos consolar os que estão sofrendo. O consolo de Deus não termina em nós. Ele passa por nós.", "Quem já atravessou o luto sabe o que ajuda: estar presente, falar pouco, orar junto, levar uma refeição, lembrar da pessoa meses depois, quando todos já esqueceram. Os amigos de Jó acertaram nos primeiros sete dias, em silêncio. Erraram quando começaram a explicar.", "Jesus é o grande consolador. Ele não nos explicou a dor de longe. Ele veio, ficou, e carregou o nosso sofrimento. Quando consolamos alguém, somos apenas pequenas mãos dele.", "Pai de misericórdias, obrigado por me consolar. No teu tempo, usa a minha história para acolher outros que choram. Faz de mim um lugar de descanso para alguém. Amém."],
 q:"Há alguém perto de você que também está de luto, e precisa da sua presença?"},
-{t:"O Deus que me vê",video:'video/devocional-9.mp4',poster:'video/devocional-9.jpg',m:'1min20',v:["Este foi o nome que ela deu ao Senhor, que lhe havia falado: “Tu és o Deus que me vê”.", "Gênesis 16.13"],
+{t:"O Deus que me vê",video:'video/devocional-9.mp4',m:'1min20',v:["Este foi o nome que ela deu ao Senhor, que lhe havia falado: “Tu és o Deus que me vê”.", "Gênesis 16.13"],
 s:["Há dores que ninguém percebe. Você sorri, responde que está tudo bem, e volta para casa carregando um peso que ninguém viu.", "Hagar conheceu essa solidão. Maltratada, grávida e sozinha, ela fugiu para o deserto. A Bíblia não diz que ela estivesse procurando Deus. Foi o Senhor quem a encontrou, junto a uma fonte. Chamou-a pelo nome e ouviu a sua aflição.", "Foi ali que ela disse: “Tu és o Deus que me vê.” O deserto ainda era deserto. Mas ela já não estava sozinha nele.", "Em Jesus, Deus chegou ainda mais perto. Ele parou por quem a multidão ignorava. Ele vê o que você esconde, e não se afasta. Hoje, você não precisa explicar nada. Ele já sabe.", "Senhor, tu me vês. Vês o que eu não consigo contar a ninguém. Encontra-me neste deserto e fica comigo. Amém."],
 q:"O que você gostaria que alguém visse na sua dor, e ainda não viu?"},
-{t:"Quando o corpo também sofre",video:'video/devocional-10.mp4',poster:'video/devocional-10.jpg',m:'1min25',v:["O anjo do Senhor voltou, tocou nele e disse: “Levante-se e coma, pois a sua viagem será muito longa”.", "1 Reis 19.7"],
+{t:"Quando o corpo também sofre",video:'video/devocional-10.mp4',m:'1min25',v:["O anjo do Senhor voltou, tocou nele e disse: “Levante-se e coma, pois a sua viagem será muito longa”.", "1 Reis 19.7"],
 s:["O luto não mora só no coração. Ele aparece no cansaço que não passa, na comida sem gosto, na noite mal dormida. Talvez o seu corpo esteja pedindo cuidado.", "Elias chegou ao fim das suas forças. Deitou-se debaixo de uma árvore e disse a Deus que não aguentava mais. E Deus não respondeu com uma bronca. Mandou um anjo com pão e água. Deixou que ele dormisse. E depois o alimentou de novo.", "Antes de falar com Elias, Deus cuidou do corpo de Elias. Ele sabe do que somos feitos. Comer, descansar e aceitar ajuda também é receber a bondade dele.", "O próprio Filho de Deus teve um corpo que sentiu fome e cansaço. Ele não despreza a sua fraqueza. Por hoje, talvez o passo de fé seja simples: um copo de água, uma refeição, um pouco de descanso.", "Pai, o meu corpo está cansado de sofrer. Dá-me o pão de hoje e o descanso de hoje. Ensina-me a receber o teu cuidado. Amém."],
 q:"Que cuidado simples o seu corpo está pedindo hoje?"},
-{t:"O peso dos “e se...”",video:'video/devocional-11.mp4',poster:'video/devocional-11.jpg',m:'1min24',v:["Como um pai tem compaixão de seus filhos, assim o Senhor tem compaixão dos que o temem; pois ele sabe do que somos formados; lembra-se de que somos pó.", "Salmo 103.13-14"],
+{t:"O peso dos “e se...”",video:'video/devocional-11.mp4',m:'1min24',v:["Como um pai tem compaixão de seus filhos, assim o Senhor tem compaixão dos que o temem; pois ele sabe do que somos formados; lembra-se de que somos pó.", "Salmo 103.13-14"],
 s:["E se eu tivesse chegado antes? E se eu tivesse falado diferente? E se eu tivesse percebido? A mente volta à mesma cena, muitas vezes, tentando mudar o final.", "Esses pensamentos costumam nascer do amor. Mas eles cobram de você algo que só Deus tem: saber tudo e poder tudo. Você não via o que hoje consegue ver. E a sua vida, e a de quem você ama, sempre esteve nas mãos de Deus, não nas suas.", "A Bíblia diz que o Senhor se lembra de que somos pó. Ele conhece os limites dos seus filhos, e olha para eles com compaixão de pai.", "E se houver uma culpa verdadeira, há também um lugar para levá-la. Na cruz, Jesus carregou o pecado de todos os que confiam nele. Volte-se para ele com arrependimento e fé, e você será perdoado por completo. Não precisa mais se castigar: o castigo já foi levado por outro.", "Pai, eu te entrego cada “e se”. O que foi limite, acolhe. O que foi pecado, perdoa, por causa de Jesus. Dá descanso à minha consciência. Amém."],
 q:"Qual “e se...” você precisa entregar a Deus hoje?"},
-{t:"A raiva que ninguém conta",video:'video/devocional-12.mp4',poster:'video/devocional-12.jpg',m:'1min28',v:["Confiem nele em todos os momentos, ó povo; derramem diante dele o coração, pois ele é o nosso refúgio.", "Salmo 62.8"],
+{t:"A raiva que ninguém conta",video:'video/devocional-12.mp4',m:'1min28',v:["Confiem nele em todos os momentos, ó povo; derramem diante dele o coração, pois ele é o nosso refúgio.", "Salmo 62.8"],
 s:["Pouca gente fala disso, mas o luto também pode trazer raiva. Raiva da doença, das pessoas, de si mesmo. Às vezes, até de Deus. E, logo depois, vem a culpa por sentir assim.", "O salmo não diz: arrume o coração e depois venha. Diz: derramem o coração. Tudo o que está dentro, do jeito que está. Os salmistas levaram a Deus até as palavras mais duras.", "A raiva guardada em silêncio vai se tornando amargura. A raiva levada a Deus encontra um refúgio, e ali pode, aos poucos, virar choro, e depois descanso.", "Levar a raiva a Deus não é dizer que ele errou. Ele é sempre bom e sempre justo, mesmo quando não entendemos os seus caminhos. É confiar nele o bastante para contar a verdade, e deixar que ele corrija e console o nosso coração.", "Senhor, há raiva em mim, e tu já sabes. Eu não quero escondê-la, nem ser dominado por ela. Perdoa o que nela é pecado, cura o que nela é dor, e guarda-me da amargura. Amém."],
 q:"O que tem deixado você com raiva, e que ainda não foi dito a Deus?"},
-{t:"Ferido por quem estava perto",video:'video/devocional-13.mp4',poster:'video/devocional-13.jpg',m:'1min26',v:["Se um inimigo me insultasse, eu poderia suportar; […] mas logo você, meu colega, meu companheiro, meu amigo chegado.", "Salmo 55.12-13"],
+{t:"Ferido por quem estava perto",video:'video/devocional-13.mp4',m:'1min26',v:["Se um inimigo me insultasse, eu poderia suportar; […] mas logo você, meu colega, meu companheiro, meu amigo chegado.", "Salmo 55.12-13"],
 s:["Há uma dor que vem justamente de quem deveria proteger. Quem conhecia a sua casa, a sua história, os seus medos. E, por isso, dói num lugar mais fundo.", "Davi conheceu essa ferida. Ele escreveu que, se fosse um inimigo, poderia suportar. Mas era um amigo chegado. A Bíblia não diminui a traição. Ela dá nome a ela.", "Jesus também passou por isso. Foi entregue por alguém que comia à sua mesa, e abandonado pelos amigos na pior noite. Quando você ora sobre a traição, ora a alguém que a conhece por dentro.", "Perdoar é entregar a justiça a Deus. Não é dizer que não foi nada. Quem foi perdoado em Cristo aprende, com a ajuda dele, a perdoar. Pode ser um caminho longo, e não obriga você a voltar para uma situação de perigo. Procure ajuda, e caminhe um passo de cada vez.", "Senhor Jesus, tu sabes o que é ser traído. Cuida desta ferida. Guarda-me do ódio, e põe perto de mim pessoas em quem eu possa confiar. Amém."],
 q:"O que essa ferida levou de você, e o que você quer pedir a Deus?"},
-{t:"O Pai que acolhe",video:'video/devocional-14.mp4',poster:'video/devocional-14.jpg',m:'1min17',v:["Ainda que me abandonem pai e mãe, o Senhor me acolherá.", "Salmo 27.10"],
+{t:"O Pai que acolhe",video:'video/devocional-14.mp4',m:'1min17',v:["Ainda que me abandonem pai e mãe, o Senhor me acolherá.", "Salmo 27.10"],
 s:["Quando alguém vai embora, uma pergunta costuma ficar: será que o problema sou eu? O abandono tem esse jeito cruel de falar sobre o nosso valor.", "O salmista imagina a perda mais profunda: ser deixado por pai e mãe. Ele não finge que isso não doeria. Mas afirma algo mais firme do que a dor: “o Senhor me acolherá.”", "Quem decide o seu valor não é quem partiu. Você foi criado à imagem de Deus. E todo aquele que recebe a Cristo, pela fé, é recebido na família do Pai, não por merecer, mas por graça.", "Na cruz, Jesus foi desamparado para que os seus nunca fossem. Por isso, quem está nele pode ter uma certeza: há uma porta que não vai se fechar, e um Pai que não vai embora.", "Pai, eu tenho medo de ser deixado outra vez. Acolhe-me em Cristo. Ensina o meu coração a morar no teu amor, que não vai embora. Amém."],
 q:"Que mentira o abandono contou sobre você? O que Deus diz?"},
-{t:"Só o dia de hoje",video:'video/devocional-15.mp4',poster:'video/devocional-15.jpg',m:'1min22',v:["Portanto, não se preocupem com o amanhã, pois o amanhã trará as suas próprias preocupações. Basta a cada dia o seu próprio mal.", "Mateus 6.34"],
+{t:"Só o dia de hoje",video:'video/devocional-15.mp4',m:'1min22',v:["Portanto, não se preocupem com o amanhã, pois o amanhã trará as suas próprias preocupações. Basta a cada dia o seu próprio mal.", "Mateus 6.34"],
 s:["Às vezes, o que mais pesa não é o dia de hoje. É imaginar todos os outros que vêm depois. Como vai ser o mês que vem? E o próximo ano?", "Jesus não disse que o amanhã seria fácil. Ele disse que o amanhã não precisa ser carregado hoje. Basta a cada dia o seu próprio mal. É uma palavra honesta: o dia tem o seu mal. Mas tem também a sua graça.", "No deserto, Deus deu o maná uma porção por dia. Quem tentava guardar para depois via estragar. O povo aprendeu a acordar e encontrar, de novo, o cuidado de Deus.", "Você não recebeu hoje a força para o ano inteiro. Recebeu a força para hoje. E o Pai que sustentou você até aqui já conhece o amanhã que você teme, e governa sobre ele.", "Pai, o futuro me assusta. Ajuda-me a viver só este dia. Dá-me o pão de hoje, a força de hoje, e descanso para esta noite. Amém."],
 q:"Que preocupação de amanhã você pode deixar com Deus, só por hoje?"},
-{t:"Quando faltam as palavras",video:'video/devocional-16.mp4',poster:'video/devocional-16.jpg',m:'1min18',v:["Da mesma forma o Espírito nos ajuda em nossa fraqueza, pois não sabemos como orar, mas o próprio Espírito intercede por nós com gemidos inexprimíveis.", "Romanos 8.26"],
+{t:"Quando faltam as palavras",video:'video/devocional-16.mp4',m:'1min18',v:["Da mesma forma o Espírito nos ajuda em nossa fraqueza, pois não sabemos como orar, mas o próprio Espírito intercede por nós com gemidos inexprimíveis.", "Romanos 8.26"],
 s:["Talvez você tenha parado de orar. Não por falta de vontade, mas porque as palavras acabaram. Você se ajoelha, ou se deita, e só vem o silêncio.", "Paulo não escreve como quem dá uma bronca. Ele se inclui: “não sabemos como orar.” Até um apóstolo conhecia essa fraqueza. E é justamente ali, na fraqueza, que o Espírito nos ajuda.", "Pense nisto: se você é de Cristo, mesmo quando só consegue suspirar, o Espírito Santo intercede por você. E Cristo, à direita do Pai, também intercede pelos seus. A sua oração não depende da força da sua voz.", "Por isso, o silêncio diante de Deus não é uma oração que falhou. Fique ali. Um suspiro serve. Uma lágrima serve. Se quiser, empreste as palavras de um salmo.", "Pai, eu não sei o que dizer. Que o teu Espírito interceda por mim. Ouve o que eu não consigo falar. Em nome de Jesus, amém."],
 q:"Se a sua oração de hoje fosse uma só palavra, qual seria?"},
-{t:"Fé pequena, Salvador grande",video:'video/devocional-17.mp4',poster:'video/devocional-17.jpg',m:'1min12',v:["Creio, ajude-me a vencer a minha incredulidade!", "Marcos 9.24"],
+{t:"Fé pequena, Salvador grande",video:'video/devocional-17.mp4',m:'1min12',v:["Creio, ajude-me a vencer a minha incredulidade!", "Marcos 9.24"],
 s:["A perda pode abalar coisas que pareciam firmes. Você ainda crê, mas agora com perguntas. E talvez tenha vergonha de contar isso a alguém.", "Um pai desesperado levou o filho a Jesus. Ele queria crer, mas estava cansado de sofrer. E fez uma das orações mais sinceras da Bíblia: “Creio, ajude-me a vencer a minha incredulidade!”", "Repare no que Jesus fez. Não o mandou embora até a fé crescer. Não pediu que voltasse quando tivesse certeza. Ele atendeu aquele homem, com a fé misturada que ele tinha.", "O que nos sustenta não é o tamanho da nossa fé. É quem segura a nossa mão. Uma fé fraca, agarrada a um Salvador forte, está segura. Leve a ele as suas dúvidas, e converse também com o seu pastor.", "Senhor Jesus, eu creio. Ajuda-me na minha incredulidade. Quando eu não conseguir segurar em ti, segura tu em mim. Amém."],
 q:"Que dúvida você tem vergonha de contar, e pode levar a Jesus?"},
-{t:"Um lugar vazio à mesa",video:'video/devocional-18.mp4',poster:'video/devocional-18.jpg',m:'1min18',v:["O Senhor está perto dos que têm o coração quebrantado e salva os de espírito abatido.", "Salmo 34.18"],
+{t:"Um lugar vazio à mesa",video:'video/devocional-18.mp4',m:'1min18',v:["O Senhor está perto dos que têm o coração quebrantado e salva os de espírito abatido.", "Salmo 34.18"],
 s:["Há datas em que a falta aparece mais. A mesa posta, as fotos, as músicas, todos falando em alegria. E, no meio de tudo, um lugar vazio.", "Você não precisa fingir festa. Pode participar um pouco e sair mais cedo. Pode chorar no meio do jantar. Pode dizer: este ano está difícil. A saudade não estraga a data. Ela conta o quanto foi importante.", "O Natal, a Páscoa, as festas da igreja não existem para quem está com a vida em ordem. Elas anunciam que Deus veio até um mundo que chora. Jesus nasceu entre gente simples e cansada, para ser Deus conosco e salvar o seu povo.", "Por isso, o Senhor não espera por você do lado da alegria. Ele está perto dos que têm o coração quebrantado. Perto da mesa. Perto do lugar vazio.", "Senhor, esta data dói. Senta-te comigo à mesa. Dá-me liberdade para chorar, e olhos para ver que tu estás perto. Amém."],
 q:"O que tornaria a próxima data um pouco mais leve para você?"},
-{t:"Venha como está",video:'video/devocional-19.mp4',poster:'video/devocional-19.jpg',m:'1min24',v:["Venham a mim, todos os que estão cansados e sobrecarregados, e eu lhes darei descanso.", "Mateus 11.28"],
+{t:"Venha como está",video:'video/devocional-19.mp4',m:'1min24',v:["Venham a mim, todos os que estão cansados e sobrecarregados, e eu lhes darei descanso.", "Mateus 11.28"],
 s:["Sofrer cansa. Cansa explicar, cansa ser forte, cansa responder que está melhorando. Talvez você esteja cansado até de estar cansado.", "Jesus olha para gente assim e diz: “Venham a mim.” Ele não disse: melhorem primeiro. Não disse: venham os fortes. Chamou todos os cansados e sobrecarregados.", "E o que ele promete é descanso. Ele também nos chama a segui-lo, mas o seu jugo é suave, porque ele é manso e humilde de coração. É assim que ele recebe você: sem pressa e sem dureza.", "Descansar nele não quer dizer que a dor acabou. Quer dizer que você não precisa comprar o amor de Deus. O que era preciso para sermos aceitos pelo Pai, Jesus já fez, na cruz e na ressurreição. Nós recebemos isso pela fé, de mãos vazias.", "Senhor Jesus, eu venho como estou. Cansado, sem força e sem respostas. Recebe-me, e dá-me o teu descanso. Amém."],
 q:"Que peso você está carregando e que não foi feito para carregar sozinho?"},
-{t:"Misericórdia para amanhã",video:'video/devocional-20.mp4',poster:'video/devocional-20.jpg',m:'1min18',v:["Graças ao grande amor do Senhor é que não somos consumidos, pois as suas misericórdias são inesgotáveis. Renovam-se cada manhã.", "Lamentações 3.22-23"],
+{t:"Misericórdia para amanhã",video:'video/devocional-20.mp4',m:'1min18',v:["Graças ao grande amor do Senhor é que não somos consumidos, pois as suas misericórdias são inesgotáveis. Renovam-se cada manhã.", "Lamentações 3.22-23"],
 s:["Essas palavras tão conhecidas não nasceram num dia bonito. Foram escritas no meio das ruínas de uma cidade destruída, por alguém que tinha chorado muito.", "O livro se chama Lamentações. Antes de falar de esperança, ele fala de lágrimas, de fome e de solidão. O autor não pulou a dor. Mas, no meio dela, decidiu lembrar de uma coisa.", "“As suas misericórdias são inesgotáveis. Renovam-se cada manhã.” Ele não diz que os problemas se foram. Diz que o amor de Deus pelo seu povo não acabou durante a noite.", "Amanhã, quando você acordar e se lembrar de tudo outra vez, a misericórdia já estará ali. Não porque você se esforçou, mas porque Deus é fiel. Jesus ressuscitou numa manhã assim, quando os seus ainda choravam.", "Pai, obrigado porque o teu amor não se gastou ontem. Eu te entrego esta noite, e espero pela tua misericórdia amanhã. Amém."],
 q:"Onde você percebeu, mesmo que pequena, a misericórdia de Deus nesta semana?"}];
 let cur=0;
 addEventListener('hashchange',()=>document.querySelectorAll('#lesson audio,#lesson video').forEach(m=>m.pause()));
+const dur=m=>m.replace('min',' min ')+' s';
 const doneSet=()=>new Set(entries.filter(e=>e.type==='lesson').map(e=>e.n));
 function drawSteps(){
   const d=doneSet();
-  $('steps').innerHTML=LESSONS.map((l,i)=>`<button type="button" data-i="${i}" class="vid ${d.has(i)?'done':''}" ${i===cur?'aria-current="true"':''}><img src="video/mini/${i+1}.jpg" alt="" width="96" height="54" loading="lazy"><span>${esc(l.t)}<small>${i+1} · ${l.m}</small></span>${d.has(i)?'<b aria-label="Concluído">✓</b>':''}</button>`).join('');
+  $('steps').innerHTML=LESSONS.map((l,i)=>(i===0?'<h3>Para começar</h3>':i===8?'<h3>Para toda forma de perda</h3>':'')+`<button type="button" data-i="${i}" ${i===cur?'aria-current="true"':''}><span class="th" style="flex:none"><img src="video/mini/${i+1}.jpg" alt="" loading="lazy"></span><span>${esc(l.t)}<small>${dur(l.m)}</small></span>${d.has(i)?`<b class="ok" role="img" aria-label="Concluído">${ic('check')}</b>`:''}</button>`).join('');
   $('progTxt').textContent=`${d.size} de ${LESSONS.length} devocionais concluídos`;
   $('progBar').style.width=(d.size/LESSONS.length*100)+'%';
 }
@@ -684,14 +670,17 @@ function drawLesson(){
   const mk=$('markDone');
   if(drawn.split(':')[0]===String(cur)&&mk){drawn=key;mk.className=d?'ghost':'';mk.textContent=d?'Concluído':'Marcar como concluído';return}
   drawn=key;
-  const body=l.s?`<blockquote><p>“${esc(l.v[0])}”</p><cite>${esc(l.v[1])}</cite></blockquote>${l.s.map(p=>`<p>${esc(p)}</p>`).join('')}`
-    :`<blockquote><p>“${esc(l.v[0])}”</p><cite>${esc(l.v[1])}</cite></blockquote>${l.b.map(p=>`<p>${esc(p)}</p>`).join('')}`;
-  $('lesson').innerHTML=`<p class="muted" style="margin:0 0 4px">Devocional ${cur+1} de ${LESSONS.length}${l.m?' · '+l.m:''}</p><h2>${esc(l.t)}</h2>
-  <video class="dv" controls playsinline preload="metadata" poster="${l.poster}" src="${l.video}"></video><details class="tx"><summary>Ler o texto do devocional</summary>${body}</details>
-  <div class="q"><strong>Para levar no coração</strong><p style="margin:6px 0 0">${esc(l.q)}</p></div>
-  <p style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
-   <button type="button" id="markDone" ${d?'class="ghost"':''}>${d?'Concluído':'Marcar como concluído'}</button>
-   ${cur<LESSONS.length-1?'<button type="button" class="ghost" id="nextL">Próximo devocional</button>':''}</p>`;
+  $('lesson').innerHTML=`<div class="vw"><video class="dv" playsinline preload="none" poster="video/mini/${cur+1}.jpg" src="${l.video}"></video><button type="button" class="vplay" aria-label="Assistir: ${esc(l.t)}"><b>${ic('play','i f')}</b></button></div>
+  <p class="eye">Devocional ${cur+1} de ${LESSONS.length} · ${dur(l.m)}</p><h2>${esc(l.t)}</h2>
+  <blockquote><p>${asp(l.v[0])}</p><cite>${ref(l.v[1])}</cite></blockquote>
+  <details class="tx"><summary>Ler o texto${ic('chevron-down','i v')}</summary>${l.s.map(p=>`<p>${esc(p)}</p>`).join('')}</details>
+  <div class="q"><strong>Para levar no coração</strong><p>${esc(l.q)}</p></div>
+  <div class="acts"><button type="button" id="markDone" ${d?'class="ghost"':''}>${d?'Concluído':'Marcar como concluído'}</button>
+   ${cur<LESSONS.length-1?'<button type="button" class="ghost" id="nextL">Próximo devocional</button>':''}</div>`;
+  const vw=$('lesson').querySelector('.vw'),v=vw.querySelector('video');
+  vw.querySelector('button').onclick=()=>v.play().catch(()=>{});
+  v.onplay=()=>{vw.classList.add('on');v.controls=true};
+  v.onerror=()=>{vw.classList.remove('on');if(!vw.nextElementSibling.matches('.semnet'))vw.insertAdjacentHTML('afterend','<p class="semnet muted">Sem internet para o vídeo agora. O texto está logo abaixo.</p>')};
 }
 function openLesson(i){if(!LESSONS[i])return;cur=i;drawSteps();drawLesson()}
 $('steps').onclick=e=>{const b=e.target.closest('button');if(b)goTo('aprender/'+(+b.dataset.i+1))};
@@ -708,6 +697,7 @@ const SAFE=`<div class="safe" role="note"><h3>Primeiro, a sua segurança</h3><ul
 <li>Perigo agora: ligue <a class="calln" href="tel:190" aria-label="Ligar para 190">190</a>.</li>
 <li>Violência contra a mulher: <a class="calln" href="tel:180" aria-label="Ligar para 180">180</a>, 24h, gratuito e sigiloso.</li>
 <li>Violência contra criança ou adolescente: <a class="calln" href="tel:100" aria-label="Ligar para 100">100</a>, ou o Conselho Tutelar.</li></ul></div>`;
+const LI={morte:'flower-2',separacao:'heart-crack',traicao:'unlink',abandono:'door-open',violencia:'shield',filhos:'baby',solidao:'armchair',fe:'cloud-sun',outras:'feather'};
 let lcur=0;
 const lossAud=document.createElement('audio');lossAud.preload='none';
 const lossPl=player(lossAud,'Ouvir este texto');
@@ -716,20 +706,20 @@ function drawLoss(){
   const id=location.hash.split('/')[1],k=LOSSES.findIndex(x=>x.id===id);
   if(k>=0)lcur=k;
   const L=LOSSES[lcur];
-  $('lsteps').innerHTML=LOSSES.map((x,i)=>`<button type="button" data-i="${i}" ${i===lcur?'aria-current="true"':''}><span>${esc(x.t)}</span></button>`).join('');
-  const li=a=>a.map(t=>`<div>${tel(esc(t))}</div>`).join('');
+  $('lsteps').innerHTML=LOSSES.map((x,i)=>`<button type="button" data-i="${i}" ${i===lcur?'aria-current="true"':''}>${ic(LI[x.id])}<span>${esc(x.t)}</span></button>`).join('');
+  const li=(a,n)=>a.map(t=>`<div>${ic(n)}${tel(esc(t))}</div>`).join('');
   $('loss').innerHTML=`<h2>${esc(L.t)}</h2><div id="lossListen"></div>${L.safe?SAFE:''}
-  <blockquote><p>“${esc(L.v[0])}”</p><cite>${esc(L.v[1])}</cite></blockquote>${L.s.map(p=>`<p>${tel(esc(p))}</p>`).join('')}
-  <h3>O que pode ajudar</h3><div class="tips yes">${li(L.yes)}</div>
-  <h3>Cuidado com</h3><div class="tips no">${li(L.no)}</div>
-  <div class="q"><strong>Ore comigo</strong><p style="margin:6px 0 0">${esc(L.p)}</p></div>
-  <p style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">${L.go?`<a class="btnl" href="${L.go[0]}">${esc(L.go[1])}</a>`:''}
-  <a class="btnl gh" href="#lamento">Orar com lamento</a></p>`;
+  <blockquote><p>${asp(L.v[0])}</p><cite>${ref(L.v[1])}</cite></blockquote>${L.s.map(p=>`<p>${tel(esc(p))}</p>`).join('')}
+  <h3>O que pode ajudar</h3><div class="tips yes">${li(L.yes,'check')}</div>
+  <h3>Cuidado com</h3><div class="tips no">${li(L.no,'x')}</div>
+  <div class="q"><strong>Ore comigo</strong><p>${esc(L.p)}</p></div>
+  <div class="acts">${L.go?`<a class="btnl" href="${L.go[0]}">${esc(L.go[1])}</a>`:''}
+  <a class="btnl gh" href="#lamento">Orar</a></div>`;
   const src='audio/perdas/'+L.id+'.mp3';
   if(lossAud.dataset.src!==src){lossAud.pause();lossAud.dataset.src=src;lossAud.src=src}
   $('lossListen').appendChild(lossPl);
 }
-$('homeLoss').innerHTML=LOSSES.map(x=>`<a href="#perdas/${x.id}">${esc(x.t)}</a>`).join('');
+$('homeLoss').innerHTML=LOSSES.map(x=>`<a href="#perdas/${x.id}">${ic(LI[x.id])}${esc(x.t)}</a>`).join('');
 $('lsteps').onclick=e=>{const b=e.target.closest('button');if(!b)return;goTo('perdas/'+LOSSES[+b.dataset.i].id)};
 drawLoss();
 
@@ -751,7 +741,7 @@ function drawTrail(){
   $('trTxt').textContent=td?`Hoje é o dia ${td} · ${d.size} de 30 concluídos`:`${d.size} de 30 dias concluídos`;
   $('trBar').style.width=(d.size/30*100)+'%';
   $('days').innerHTML=DAYS.map((x,i)=>{const w=WEEKS.find(w=>w[0]===i+1);
-    return (w?`<div class="wk">${w[1]}</div>`:'')+`<button type="button" data-i="${i}" class="${d.has(i)?'done':''} ${td===i+1?'today':''}" ${i===dcur?'aria-current="true"':''} aria-label="Dia ${i+1}: ${esc(x.t)}${d.has(i)?', concluído':''}">${d.has(i)?'✓':i+1}</button>`}).join('');
+    return (w?`<div class="wk"><strong>${w[1].split(' · ')[1]}</strong></div>`:'')+`<button type="button" data-i="${i}" class="${d.has(i)?'done':''} ${td===i+1?'today':''}" ${i===dcur?'aria-current="true"':''} aria-label="Dia ${i+1}: ${esc(x.t)}${d.has(i)?', concluído':''}">${d.has(i)?ic('check'):i+1}</button>`}).join('');
   {const g=td&&!d.has(td-1)?td-1:Math.max(0,DAYS.findIndex((x,i)=>!d.has(i)));$('trGo').href='#trilha/'+(g+1);$('trGo').textContent=(d.size?'Continuar no dia ':'Abrir o dia ')+(g+1);$('trGo').hidden=d.size===30}
   $('trStartBox').innerHTML=trStart()?`<span class="muted" style="font-size:14px">Você começou em ${esc(fmt(new Date(trStart().day+'T12:00')))}. <button type="button" class="ghost" id="trReset" style="min-height:36px;padding:4px 12px;font-size:14px">Recomeçar a contagem</button></span>`
     :`<button type="button" class="ghost" id="trBegin">Marcar hoje como o dia 1</button><br><span class="muted" style="font-size:14px">O app vai mostrar qual é o dia de hoje na trilha.</span>`;
@@ -761,16 +751,16 @@ function drawDay(){
   const i=dcur,x=DAYS[i],done=dayDone().has(i),key=i+':'+done;
   if(key===ddrawn)return;ddrawn=key;
   const wk=[...WEEKS].reverse().find(w=>w[0]<=i+1)[1];
-  $('day').innerHTML=`<p class="muted" style="margin:0 0 4px">Dia ${i+1} de 30 · ${esc(wk.split(' · ')[1])}</p><h2>${esc(x.t)}</h2>
+  $('day').innerHTML=`<p class="eye">Dia ${i+1} de 30 · ${esc(wk.split(' · ')[1])}</p><h2>${esc(x.t)}</h2>
   <div id="dayListen"></div>
-  <blockquote><p>“${esc(x.v[0])}”</p><cite>${esc(x.v[1])}</cite></blockquote>
+  <blockquote><p>${asp(x.v[0])}</p><cite>${ref(x.v[1])}</cite></blockquote>
   <p>${esc(x.r)}</p>
-  <div class="step"><strong>Passo de hoje</strong><p style="margin:6px 0 0">${esc(x.a)}</p>${x.link?`<p style="margin:10px 0 0"><a href="${x.link[0]}${x.link[1]>=0?'/'+(x.link[1]+1):''}">${esc(x.link[2])}</a></p>`:''}</div>
-  <div class="q"><strong>Para pensar diante de Deus</strong><p style="margin:6px 0 0">${esc(ASK[i])}</p></div>
-  <p class="pray"><strong style="font-style:normal">Ore comigo.</strong> ${esc(x.o)}</p>
-  <p style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
-   <button type="button" id="dayDone" ${done?'class="ghost"':''}>${done?'Dia concluído ✓':'Concluir o dia'}</button>
-   ${i<29?'<button type="button" class="ghost" id="dayNext">Próximo dia</button>':''}</p>`;
+  <div class="step"><strong>Passo de hoje</strong><p>${esc(x.a)}</p>${x.link?`<p style="margin:10px 0 0"><a href="${x.link[0]}${x.link[1]>=0?'/'+(x.link[1]+1):''}">${esc(x.link[2])}</a></p>`:''}</div>
+  <div class="q"><strong>Para pensar diante de Deus</strong><p>${esc(ASK[i])}</p></div>
+  <p class="pray"><strong>Ore comigo</strong>${esc(x.o)}</p>
+  <div class="acts">
+   <button type="button" id="dayDone" ${done?'class="ghost"':''}>${done?'Dia concluído':'Concluir o dia'}</button>
+   ${i<29?'<button type="button" class="ghost" id="dayNext">Próximo dia</button>':''}</div>`;
   const src='audio/trilha/dia'+String(i+1).padStart(2,'0')+'.mp3';
   if(dayAud.dataset.src!==src){dayAud.pause();dayAud.dataset.src=src;dayAud.src=src}
   $('dayListen').appendChild(dayPl);
@@ -801,7 +791,7 @@ function nextStep(){
     if(i>=0)return{go:'trilha',n:i,h:`Dia ${i+1}: ${DAYS[i].t}`,p:'Um versículo, uma reflexão curta e uma oração. Se preferir ouvir, é cerca de 1 minuto.',b:`Abrir o dia ${i+1}`};
   }
   const n=(trail?LESSONS.map((x,i)=>i).filter(i=>i!==12):BETRAYED.includes(k)?[0,12,13,...ANYLOSS]:ANYLOSS).find(n=>!less.has(n));
-  if(n!==undefined)return{go:'aprender',n,h:LESSONS[n].t,p:`Um devocional curto em vídeo (${LESSONS[n].m}), no seu tempo.`,b:'Abrir o devocional'};
+  if(n!==undefined)return{go:'aprender',n,h:LESSONS[n].t,p:`Vídeo de ${dur(LESSONS[n].m)}, no seu tempo.`,b:'Assistir'};
   return{go:'lamento',h:'Conte a Deus como você está',p:'Uma frase sincera já é uma oração.',b:'Orar agora'};
 }
 function drawNext(){
@@ -810,9 +800,10 @@ function drawNext(){
   $('homeLoss').querySelectorAll('a').forEach(a=>a.toggleAttribute('aria-current',a.hash.split('/')[1]===lk));
   const x=nextStep(),now=new Date().toDateString();
   const rest=entries.some(e=>(e.type==='day'||e.type==='lesson')&&new Date(e.at).toDateString()===now);
+  const to=`#${x.go}${x.n>=0?'/'+(x.n+1):''}`,im=x.go==='aprender'?`video/mini/${x.n+1}.jpg`:x.go==='trilha'?`video/mini/${x.n%20+1}.jpg`:'img/ocaso.jpg';
   $('next').innerHTML=rest
-    ?`<div><p class="eye">Seu passo de hoje</p><h2>Por hoje, já basta</h2><p>Você deu o passo de hoje. Descanse: o Senhor cuida de você. Se quiser seguir, o próximo é “${esc(x.h)}”.</p></div><a class="btnl gh" href="#${x.go}${x.n>=0?'/'+(x.n+1):''}">Continuar mesmo assim</a>`
-    :`<div><p class="eye">Seu próximo passo</p><h2>${esc(x.h)}</h2><p>${esc(x.p)}</p></div><a class="btnl" href="#${x.go}${x.n>=0?'/'+(x.n+1):''}">${esc(x.b)}</a>`;
+    ?`<div class="calma"><p class="eye">Seu passo de hoje</p><h2>Por hoje, já basta</h2><p>Você deu o passo de hoje. Descanse: o Senhor cuida de você.</p><a href="${to}">Seguir para “${esc(x.h)}”</a></div>`
+    :`<a class="capa" href="${to}"><img src="${im}" alt=""><p class="eye">Seu próximo passo</p><h2>${esc(x.h)}</h2><p>${esc(x.p)}</p><span class="ir">${ic(x.go==='aprender'?'play':x.go==='trilha'?'book-open':'hand-heart',x.go==='aprender'?'i f':'i')}${esc(x.b)}</span></a>`;
 }
 $('homeLoss').addEventListener('click',e=>{const a=e.target.closest('a');if(a)pickLoss(a.hash.split('/')[1])});
 $('lsteps').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pickLoss(LOSSES[+b.dataset.i].id)});
@@ -942,7 +933,7 @@ function bgFade(to,ms=1500){const from=bg.volume,t0=performance.now();(function 
 let si=0,ph=0,cyc=0,tm=null,paused=false,lastFocus=null;
 const ov=$('ov'),orb=$('sorb');
 $('pdots').innerHTML=SEQ.map(()=>'<i></i>').join('');
-function dots(){[...$('pdots').children].forEach((d,k)=>d.classList.toggle('on',k<=si))}
+function dots(){ov.style.setProperty('--k',Math.min(1,si/(SEQ.length-1)));[...$('pdots').children].forEach((d,k)=>d.classList.toggle('on',k<=si))}
 function play(src){au.src=src;return au.play()}
 function run(){
   clearTimeout(tm);dots();
@@ -983,8 +974,35 @@ $('ovP').onclick=()=>{
 };
 $('ovS').onclick=()=>{clearTimeout(tm);au.pause();paused=false;$('ovP').textContent='Pausar';si++;run()};
 
-route();render();
+route();render();desce();if(vNow==='biblia')drawBib();
 {const [h,n]=location.hash.slice(1).split('/');if(n&&h==='aprender')openLesson(n-1);if(n&&h==='trilha')openDay(n-1)}
+
+/* ---------- usar sem internet ---------- */
+const nn=(n,f)=>Array.from({length:n},(_,i)=>f(i+1));
+const MIDIA=[...nn(20,i=>`video/devocional-${i}.mp4`),...nn(20,i=>`video/mini/${i}.jpg`),...nn(30,i=>`audio/trilha/dia${String(i).padStart(2,'0')}.mp3`),...LOSSES.map(x=>`audio/perdas/${x.id}.mp3`),'audio/noite-oracao.mp3','audio/chuva.mp3','audio/foco.mp3',...LIVROS.map(b=>`biblia/${b[0]}.json`)];
+const CM='el-midia-1';let baixando=false;
+async function offline(){
+  if(!('caches' in window)||!('serviceWorker' in navigator)||window.Capacitor)return;
+  await navigator.serviceWorker.ready;
+  const c=await caches.open(CM),url=x=>new URL(x,location.href.split('#')[0]).href;
+  const falta=async()=>{const t=new Set((await c.keys()).map(r=>r.url));return MIDIA.filter(x=>!t.has(url(x)))};
+  const bt=$('offGo'),tx=bt.querySelector('span');
+  const pronto=()=>{$('offTxt').textContent='Tudo pronto: vídeos, áudios, textos e Bíblia funcionam sem internet neste aparelho.';bt.hidden=$('offP').hidden=true};
+  $('off').hidden=false;if(!(await falta()).length)pronto();
+  bt.onclick=async()=>{
+    if(baixando){baixando=false;return}
+    baixando=true;tx.textContent='Pausar';$('offP').hidden=false;navigator.storage?.persist?.();
+    let erro=0;
+    for(const x of await falta()){
+      if(!baixando)break;
+      try{const r=await fetch(x,{cache:'no-cache'});if(r.status!==200)throw 0;await c.put(url(x),r)}catch(e){erro=1;break}
+      const f=(await falta()).length;$('offBar').style.width=(100-f/MIDIA.length*100)+'%';$('offTxt').textContent=`Baixando ${MIDIA.length-f} de ${MIDIA.length}. Deixe o app aberto.`;
+    }
+    baixando=false;if(!(await falta()).length){pronto();return}
+    tx.textContent='Continuar';$('offTxt').textContent=erro?'O download parou. Verifique a internet e o espaço no aparelho. O que já baixou está guardado.':'Pausado. O que já baixou está guardado.';
+  };
+}
+offline().catch(()=>{});
 }
 </script>
 <script>
