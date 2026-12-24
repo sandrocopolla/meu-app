@@ -9,6 +9,8 @@ Um espaço cristão para acolher quem chora e ensinar sobre o luto à luz da Bí
 - **Devocionais**: 8 vídeos curtos com legenda.
 - **Orar**: roteiro de lamento inspirado nos Salmos. As orações ficam só no aparelho da pessoa.
 - **30 dias**: um passo por dia, em texto e áudio.
+- **Diário**: uma pergunta em cada devocional e em cada um dos 30 dias, com espaço para escrever. As respostas ficam reunidas na aba Orar.
+- **Noite**: tela escura, versículos lentos e som (chuva ou música) que desliga sozinho.
 - **Ajuda**: igreja local, contatos de emergência e orientações.
 
 Citações bíblicas: Nova Versão Internacional (NVI).
